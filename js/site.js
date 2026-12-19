@@ -5,6 +5,7 @@
   2. Menu            opening and closing
   3. Side bar        copies the color and name of the section beside it, and shows progress
   4. Reveals         text that rises into place the first time you see it
+  5. Videos          play while you can see them
 
   The home page also loads sideways.js, which uses root, calm, menu, rail, updateBar and
   updateBarOnScroll from this file, and drawing.js.
@@ -151,3 +152,17 @@ function revealByLine(paragraph) {
   // Once it has finished, go back to normal text so it can wrap again if the window changes size
   setTimeout(() => { paragraph.textContent = text; }, 1200 + lines.length * 90);
 }
+
+
+/* ========== 5. Videos ========== */
+
+// A video plays while you can see it and stops when you scroll past. It only downloads once it plays.
+// With less movement set, it waits until someone presses play.
+const player = new IntersectionObserver(entries => {
+  for (const { target: video, isIntersecting } of entries) {
+    if (!isIntersecting) video.pause();
+    else if (!calm.matches) video.play().catch(() => {}); // if the browser says no, the play button still works
+  }
+}, { threshold: .4 });
+
+document.querySelectorAll('video').forEach(video => player.observe(video));

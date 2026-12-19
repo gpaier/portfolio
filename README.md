@@ -16,7 +16,7 @@ To preview it, double-click `index.html`. Save a file, refresh the browser, and 
 | `css/home.css` | Home page, normal layout (phones and tablets) |
 | `css/home-wide.css` | Home page, sideways layout (wide screens) |
 | `css/pages.css` | Project pages and Outside work |
-| `js/site.js` | Menu, side bar, and text that rises into place |
+| `js/site.js` | Menu, side bar, text that rises into place, and videos |
 | `js/sideways.js` | Sideways scrolling on the home page, and the Datsun photo that changes |
 | `js/drawing.js` | Line drawing in the Outside work section |
 | `assets/` | Photos and logos the site uses |
@@ -105,8 +105,8 @@ anyone can read them on GitHub.
 The NOAA emblem, UCSB seal, Solar Turbines logo and Redwire logo belong to those organizations. They are here only to
 show who a project was for and where Gabe studied.
 
-The photos in `assets/redwire/` are public images from NASA and the Canadian Space Agency, except one. Each needs its
-credit underneath, and the page ends with a list of sources.
+The photos and the Mars video in `assets/redwire/` are public images from NASA and the Canadian Space Agency, except
+one. Each needs its credit wherever it is shown, and the page ends with a list of sources.
 
 The exception is `test-structure.jpg`, by Noah Webb for Fast Company. It needs written permission before it goes
 online.

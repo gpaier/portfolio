@@ -355,6 +355,7 @@
 
 /* Picture or number panel for each project */
 .shot {
+  position: relative;
   height: 58vw;
   margin-top: 14px;
   overflow: hidden;
@@ -375,6 +376,18 @@
 
 .shot.panel {
   background: var(--green);
+}
+
+/* Photo credit in the corner */
+.shot .credit {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 5px 10px;
+  background: var(--deep);
+  color: var(--paper);
+  font-size: 13px;
+  line-height: 1.3;
 }
 
 /* ========== 7. Outside work ========== */

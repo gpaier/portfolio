@@ -251,6 +251,13 @@
   aspect-ratio: 3 / 2;
 }
 
+.full video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #000;
+}
+
 /* Sources: the numbered list, and the small numbers in the text that link to it */
 .sources {
   margin: 0 0 24px;
