@@ -64,10 +64,10 @@
   <p class="lede">Test structures, ground equipment and flight hardware for roll-out solar arrays at Redwire Space.</p>
 
   <!-- First thing you see: a photo, a logo or a number -->
-  <div class="lead panel">
-    <span class="num">0.0010″</span>
-    <span>alignment to gravity on deployment test structures</span>
-  </div>
+  <figure class="lead full">
+    <img src="../assets/redwire/gateway-wing.jpg" alt="A Lunar Gateway solar wing fully unrolled along a test hall, with people in blue coats watching" width="1600" height="1067" style="object-position: 50% 25%">
+    <figcaption>A Lunar Gateway solar wing fully unrolled in a test at Redwire in Goleta, June 30, 2025, a year after my internship. Credit: <a href="https://images.nasa.gov/details/jsc2025e069609">NASA</a></figcaption>
+  </figure>
 
   <!-- Facts on the left (dt is the label, dd the answer), text on the right -->
   <div class="story">
@@ -75,26 +75,100 @@
       <dt>Company</dt><dd>Redwire Space</dd>
       <dt>Role</dt><dd>Mechanical Engineering Intern</dd>
       <dt>When</dt><dd>June 2023 to June 2024</dd>
-      <dt>Tools</dt><dd>SolidWorks, FARO laser tracker, Autodesk Eagle</dd>
+      <dt>Tools</dt><dd>SolidWorks, Fusion EAGLE, 3D printing, FARO laser tracker</dd>
     </dl>
 
+    <!-- The small numbers link to the list of sources at the bottom of the page -->
     <div>
+      <h2>The arrays</h2>
+      <p>My main project was the solar arrays for the Power and Propulsion Element (PPE). It is the module meant to power the Lunar Gateway, NASA’s planned space station around the Moon, and move it between orbits. Two wings supply all of its power, 60 kilowatts.<sup><a href="#source-1" aria-label="Source 1">1</a></sup> Each wing is about 60 feet long and 32 feet wide.<sup><a href="#source-2" aria-label="Source 2">2</a></sup></p>
+      <p>The wings launch rolled up, then unroll by themselves using energy stored in their composite booms, like a spring.<sup><a href="#source-1" aria-label="Source 1">1</a></sup></p>
+
       <h2>The problem</h2>
       <p>Roll-out solar arrays are built for zero gravity but have to be tested on Earth. If the test structure is even slightly out of line, gravity pulls on the panel and spoils the test.</p>
 
       <h2>The test interface</h2>
-      <p>I owned the design, start to finish, of the interface that connects the solar arrays to the test computers. The contacts are extremely delicate, so it had to protect them through more than 100 connections while staying affordable, reliable and easy to use.</p>
+      <p>I owned the design, start to finish, of the interface that connects the solar arrays to the test computers. It hooks up to the electrical connection that comes off the panel. That connection later goes to the PPE, where Redwire hands off to the next contractor.</p>
+      <p>I designed its circuit board in Fusion EAGLE. The board lines up the pogo pins, which are small spring-loaded contacts, and links them to one common connector for the test box that ran all the validation.</p>
+      <p>There are hundreds of connections to make, a handful to a dozen at a time depending on the setup, and the contacts are extremely delicate. The interface had to protect them while staying affordable, reliable and easy to use.</p>
+
+      <h2>Designed with the people who use it</h2>
+      <p>The technicians would be the ones using the test equipment, and they knew what it needed better than I did. So I asked them, made quick prototypes with 3D printing and my own circuit boards, and changed the design around what they told me.</p>
+      <ul>
+        <li>Reshaped it to be easier to handle.</li>
+        <li>Changed how it mounts to the 80/20 frame that holds the solar panel.</li>
+        <li>Changed the load on the spring.</li>
+        <li>Checked that the test process worked as planned. It had to be repeatable and quick, because it would be run many times.</li>
+      </ul>
+      <p>I think working with the people who will use a product is the best way to design it.</p>
+
+      <h2>The test structure</h2>
+      <p>The arrays are tested on a large C-shaped structure. I assembled it with the technicians, using a FARO laser tracker to line it up with gravity, then gave design feedback for the next one.</p>
 
       <h2>What else I did</h2>
       <ul>
-        <li>Built large deployment test structures, aligned them with a laser tracker, and gave design feedback for the next one.</li>
         <li>Designed a wing transport platform and boom holder assemblies for the Lunar Gateway wings, including the structural and safety factor analysis.</li>
-        <li>Designed, built and checked circuit boards for a 3D-printed prototype used to validate the array.</li>
-        <li>Redlined more than 50 engineering drawings so NASA’s documentation matched the hardware as built.</li>
+        <li>Redlined engineering drawings for both iROSA and the Lunar Gateway, marking where the hardware as built differed from the design.</li>
+        <li>Contributed to a few small pieces of flight hardware: bolts and dampers.</li>
       </ul>
 
-      <h2>The result</h2>
-      <p>The test interface is still in production use, and the test structures held perpendicular to gravity within 0.0010 inch.</p>
+      <!-- One result for each thing: dt is the thing, dd is how it turned out -->
+      <h2>The results</h2>
+      <dl>
+        <dt>Test interface</dt><dd>Used on the real Gateway wings, then adopted for other programs. As far as I know, it is still in use today.</dd>
+        <dt>Test structure</dt><dd>Held perpendicular to gravity within 0.0010 inch.</dd>
+        <dt>Wing transport platform and boom holders</dt><dd>Built and used. They met the safety codes and load-bearing standards.</dd>
+        <dt>Drawings</dt><dd>More than 50 corrected, so NASA’s records match the hardware as built.</dd>
+        <dt>The arrays themselves</dt><dd>The last iROSA pair is installed on the space station, and the Gateway wings are due to fly on a mission to Mars. There is more on both below.</dd>
+      </dl>
+
+      <h2>Where the Gateway wings are going</h2>
+      <p>In March 2026 NASA announced it would pause the Lunar Gateway and reuse what hardware it could.<sup><a href="#source-3" aria-label="Source 3">3</a></sup> The PPE is now the main body of Space Reactor-1 Freedom, a mission to Mars planned for late 2028.<sup><a href="#source-4" aria-label="Source 4">4</a></sup> Redwire says the two Gateway wings will fly on it.<sup><a href="#source-5" aria-label="Source 5">5</a></sup></p>
+    </div>
+  </div>
+
+  <!-- iROSA: the arrays on the International Space Station -->
+  <div class="step">
+    <div class="step-text">
+      <h2>iROSA, on the space station</h2>
+      <div>
+        <p class="when">Last pair installed October 29 and November 5, 2026</p>
+        <p>Redwire’s roll-out arrays also power the International Space Station, where they are called iROSA. Each one is 60 feet long and 20 feet wide, and makes more than 20 kilowatts.<sup><a href="#source-6" aria-label="Source 6">6</a></sup> As an intern I redlined engineering drawings for the last pair, which also kept NASA’s records up to date. Those two arrays were the seventh and eighth to be installed.<sup><a href="#source-7" aria-label="Source 7">7</a>, <a href="#source-8" aria-label="Source 8">8</a></sup> Together, the eight arrays raise the station’s power from 160 to about 215 kilowatts.<sup><a href="#source-8" aria-label="Source 8">8</a></sup></p>
+      </div>
+    </div>
+    <div class="pair">
+      <figure>
+        <img src="../assets/redwire/irosa-rolled.jpg" alt="Two rolled-up solar arrays stacked on a frame, hanging from yellow crane straps in a clean room" width="1600" height="1067" loading="lazy">
+        <figcaption>The last pair, rolled up at Kennedy Space Center, August 11, 2026. Credit: <a href="https://images.nasa.gov/details/KSC-20260811-PH-RCR01_0190">NASA/Clayton Rougelot</a></figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/redwire/irosa-carried.jpg" alt="An astronaut on the end of a robotic arm holding a rolled-up solar array, with Earth below" width="1600" height="1067" loading="lazy">
+        <figcaption>Astronaut Anil Menon carrying the eighth and final array, November 5, 2026. Credit: <a href="https://images.nasa.gov/details/iss075e0262250">Canadian Space Agency/Joshua Kutryk</a></figcaption>
+      </figure>
+    </div>
+    <figure class="full">
+      <img src="../assets/redwire/irosa-sunrise.jpg" alt="Sunrise light on roll-out solar arrays mounted over the space station’s older, larger arrays" width="1600" height="1067" loading="lazy">
+      <figcaption>Earlier iROSA arrays at sunrise, June 17, 2024. Credit: <a href="https://images.nasa.gov/details/iss071e196615">NASA</a></figcaption>
+    </figure>
+  </div>
+
+  <!-- Sources: the order has to match the small numbers in the text above -->
+  <div class="step">
+    <div class="step-text">
+      <h2>Sources</h2>
+      <div>
+        <ol class="sources">
+          <li id="source-1">NASA, <a href="https://www.nasa.gov/missions/station/impact-story-roll-out-solar-arrays/">Impact Story: Roll-Out Solar Arrays</a></li>
+          <li id="source-2">NASA and Maxar, <a href="https://ntrs.nasa.gov/citations/20205008138">slides on the Power and Propulsion Element</a>, 2020</li>
+          <li id="source-3">NASA, <a href="https://www.nasa.gov/news-release/nasa-unveils-initiatives-to-achieve-americas-national-space-policy/">NASA Unveils Initiatives to Achieve America’s National Space Policy</a>, March 24, 2026</li>
+          <li id="source-4">NASA, <a href="https://www.nasa.gov/general/nasa-locks-in-sr1-freedom-mission-architecture/">Teams Lock in Mission Architecture for NASA’s SR-1 Freedom</a>, November 2026</li>
+          <li id="source-5">Redwire, <a href="https://www.fool.com/earnings/call-transcripts/2026/08/13/redwire-rdw-q2-2026-earnings-call-transcript/">second quarter 2026 earnings call</a>, transcript by The Motley Fool, August 2026</li>
+          <li id="source-6">NASA, <a href="https://www.nasa.gov/blogs/spacestation/2021/06/25/second-of-the-new-solar-arrays-successfully-deployed/">Second of the New Solar Arrays Successfully Deployed</a>, June 25, 2021</li>
+          <li id="source-7">NASA, <a href="https://www.nasa.gov/blogs/spacestation/2026/10/29/spacewalkers-install-roll-out-solar-arrays-for-power-generation/">Spacewalkers Install Roll-Out Solar Array for Power Generation</a>, October 29, 2026</li>
+          <li id="source-8">NASA, <a href="https://www.nasa.gov/blogs/spacestation/2026/11/05/spacewalkers-install-final-roll-out-solar-array/">Spacewalkers Install Final Roll-Out Solar Array</a>, November 5, 2026</li>
+        </ol>
+        <p>I didn’t take the photos. They are public images from NASA and the Canadian Space Agency, credited under each one. Using them here does not mean that NASA, the Canadian Space Agency or Redwire endorses me or this site.</p>
+      </div>
     </div>
   </div>
 </main>

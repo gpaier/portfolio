@@ -100,7 +100,10 @@ The side bar and menu are written out in every page, so make the same change in 
 GitHub Pages shows whatever is on the `main` branch at gabepaier.com. Other branches are not shown on the site, but
 anyone can read them on GitHub.
 
-## Logos
+## Logos and photo credits
 
 The NOAA emblem, UCSB seal, Solar Turbines logo and Redwire logo belong to those organizations. They are here only to
 show who a project was for and where Gabe studied.
+
+The photos in `assets/redwire/` are public images from NASA and the Canadian Space Agency. Each needs its credit
+underneath, and the page ends with a list of sources.

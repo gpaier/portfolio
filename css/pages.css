@@ -63,7 +63,8 @@
   gap: 20px;
 }
 
-.pair img, img.lead {
+/* .full is one photo across the whole page, with a caption */
+.pair img, .full img, img.lead {
   width: 100%;
   height: clamp(260px, 42vw, 680px);
   object-fit: cover;
@@ -108,7 +109,7 @@
   margin-top: 0;
 }
 
-.story p, .story li {
+.story p, .story li, .story dd {
   max-width: 38em;
 }
 
@@ -118,6 +119,10 @@
 
 .story ul {
   padding-left: 1.1em;
+}
+
+.story p + ul, .story ul + p {
+  margin-top: 14px;
 }
 
 .story li + li {
@@ -229,6 +234,38 @@
 
 .photos .wide {
   grid-column: span 2;
+}
+
+/* A pair or a full photo inside a step (Redwire) */
+.step .pair, .step .full {
+  margin-top: 28px;
+}
+
+.step .pair img {
+  height: auto;
+  aspect-ratio: 3 / 2;
+}
+
+/* Sources: the numbered list, and the small numbers in the text that link to it */
+.sources {
+  margin: 0 0 24px;
+  padding-left: 1.4em;
+}
+
+.sources li {
+  max-width: 38em;
+  scroll-margin-top: calc(var(--rail) + 20px);
+}
+
+.sources li + li {
+  margin-top: 8px;
+}
+
+.case sup {
+  font-size: .7em;
+  line-height: 0;
+  margin-left: .15em;
+  white-space: nowrap;
 }
 
 /* ========== 4. Outside work ========== */
