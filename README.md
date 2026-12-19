@@ -1,41 +1,106 @@
 # gabepaier.com
 
-Plain HTML, CSS and one small script. No build step, no libraries.
+Gabe Paier's portfolio. Plain HTML, CSS and JavaScript: no libraries, and nothing to install or build.
 
-- `index.html`: home page
-- `projects/`: one page per project
-- `outside-work.html`: photography and other passions
-- `css/site.css`: all styles; colours are at the top
-- `js/site.js`: side bar, menu, small reveals, and the sideways scrolling on the home page (wide screens only)
-- `js/drawing.js`: the line drawing in the Outside work section
-- `assets/`: web-sized images used by the site
-- `images/`: original photos, not used by any page
+To preview it, double-click `index.html`. Save a file, refresh the browser, and you see the change.
 
-## Add a project
+## What is where
+
+| File or folder | What it does |
+| --- | --- |
+| `index.html` | Home page: intro, about, experience, skills, Datsun, projects, outside work, contact |
+| `outside-work.html` | Photography, mountains, water, making things |
+| `projects/` | One page per project |
+| `css/base.css` | Colors, fonts and basic text. **Start here to change the look.** |
+| `css/menu.css` | Side bar and menu |
+| `css/home.css` | Home page, normal layout (phones and tablets) |
+| `css/home-wide.css` | Home page, sideways layout (wide screens) |
+| `css/pages.css` | Project pages and Outside work |
+| `js/site.js` | Menu, side bar, and text that rises into place |
+| `js/sideways.js` | Sideways scrolling on the home page, and the Datsun photo that changes |
+| `js/drawing.js` | Line drawing in the Outside work section |
+| `assets/` | Photos and logos the site uses |
+| `images/` | Original photos. No page uses these. |
+| `Gabriel_Paier_Resume.pdf` | The resume every "Resume" link opens |
+| `CNAME` | Tells GitHub the site's address. Leave it alone. |
+
+Every CSS and JavaScript file starts with a short description and a numbered list of its sections.
+
+## How it fits together
+
+- **HTML** is the content: words, links and pictures.
+- **CSS** is the look. A rule like `.job { ... }` styles everything in the HTML with `class="job"`.
+- **JavaScript** is what moves. It mostly adds or removes a class, and the CSS does the rest:
+
+| Class | Added when |
+| --- | --- |
+| `.motion` | the visitor has not asked their device for less movement |
+| `.sideways` | the window is wide enough for the sideways layout |
+| `.seen` | something has come into view for the first time |
+| `.now` | an item in Outside work is the one being drawn |
+
+## Reading the CSS
+
+| You see | It means |
+| --- | --- |
+| `var(--green)` | use the setting `--green` from the top of `css/base.css` |
+| `1vw`, `1vh` | 1% of the window's width, 1% of its height |
+| `1em` | the size of the text it is used in |
+| `clamp(20px, 2vw, 32px)` | 2% of the width, but never under 20px or over 32px |
+| `min(5vw, 9vh)` | whichever is smaller |
+| `@media (min-width: 1024px)` | only on windows at least 1024px wide |
+| `.job:hover` | while the mouse is over it |
+| `.job::before` | an extra decoration, such as a line, that is not in the HTML |
+
+## Common changes
+
+### Change some text
+
+Find the words in the HTML file and edit them. To search every file at once in VS Code, press
+Cmd + Shift + F.
+
+### Change a color
+
+Edit the list at the top of `css/base.css`. The whole site follows.
+
+### Replace the resume
+
+Save the new one over `Gabriel_Paier_Resume.pdf`, with the same name.
+
+### Add a project
 
 1. Copy a page in `projects/`, rename it and change the text.
-2. Put photos in `assets/`, about 1600px on the long side.
-3. In `index.html`, copy one `<li>` in the project list, point it at the new page, and add 1 to
-   `--rows` so the names shrink to fit. Up to about 10 projects fit on one screen.
-4. No photo yet? Use a `panel` with one strong number, as the Solar Turbines project does.
-5. Update the "Next project" link at the bottom of the neighbouring page.
+2. Put its photos in `assets/`, about 1600px on the long side.
+3. In `index.html`, copy one `<li>` in the Projects list and point it at the new page. Give it the next
+   `--i` number, and add 1 to `--rows` so the names shrink to fit. About 10 projects fit on one screen.
+4. No photo yet? Show one strong number instead, as the Solar Turbines project does.
+5. Update the "Next project" link at the bottom of the page before it.
 
-## Add a photo
+### Add a photo
 
-Put it in `assets/`, then copy an `<img>` inside `<div class="photos">` in `outside-work.html`.
+Phone photos can contain the place they were taken, and this repo is public. Remove that first: open the photo
+in Preview, choose Tools > Show Inspector, open the GPS tab and click Remove Location Info.
 
-For the Datsun build photos, put it in `assets/datsun/` and copy an `<img>` inside a `<div class="row">`
-in `projects/datsun-240z.html`. Set `--r` to the photo's width divided by its height.
+- **Outside work:** put it in `assets/`, then copy an `<img>` inside `<div class="photos">`. Add `class="wide"`
+  to make it fill two thirds of a row.
+- **Datsun build:** put it in `assets/datsun/`, then copy an `<img>` inside a `<div class="row">`. Set `--r` to
+  the photo's width divided by its height.
 
-Phone photos can contain the place they were taken. Remove the location before adding one.
-Add `class="wide"` to make it take two thirds of a row.
+### Add something to the Outside work list
 
-## Add a passion
+In `index.html`, copy one `<li>` in that list. `data-draw` picks its drawing: `aperture`, `mountain`, `water` or
+`pot`. To make a new drawing, add a function to `shapes` in `js/drawing.js`.
 
-In `index.html`, copy one `<li>` in the Outside work list. `data-draw` picks its drawing: `aperture`,
-`mountain`, `water` or `pot`. New shapes go in `shapes` at the top of `js/drawing.js`.
+### Change a menu link
+
+The side bar and menu are written out in every page, so make the same change in all nine HTML files.
+
+## Publishing
+
+GitHub Pages shows whatever is on the `main` branch at gabepaier.com. Other branches are not shown on the site, but
+anyone can read them on GitHub.
 
 ## Logos
 
-The NOAA emblem, UCSB seal, Solar Turbines logo and Redwire logo belong to those organisations. They are here only to show who a
-project was for and where Gabe studied.
+The NOAA emblem, UCSB seal, Solar Turbines logo and Redwire logo belong to those organizations. They are here only to
+show who a project was for and where Gabe studied.

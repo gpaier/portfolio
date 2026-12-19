@@ -3,20 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Name on the browser tab, then what search results and shared links show -->
   <title>Outside work | Gabe Paier</title>
   <meta name="description" content="Photography, mountains, water and making things by hand.">
   <meta property="og:title" content="Outside work | Gabe Paier">
   <meta property="og:description" content="Photography, mountains, water and making things by hand.">
   <meta property="og:image" content="https://gabepaier.com/assets/datsun-finished.jpg">
+
+  <!-- Icon, fonts and styles -->
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&family=Instrument+Serif&display=swap">
-  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/pages.css">
+
+  <!-- Scripts. "defer" means they wait until the page has loaded. -->
   <script src="js/site.js" defer></script>
 </head>
+
 <body>
+
 <a class="skip" href="#main">Skip to content</a>
+
+<!-- ========== Side bar and menu ==========
+  These are the same on every page. If you change a link here, change it on the other pages too. -->
 <div class="rail">
   <button class="burger" type="button" aria-label="Open menu" aria-haspopup="dialog"><i></i><i></i></button>
   <span class="where" aria-hidden="true">Outside work</span>
@@ -24,6 +37,7 @@
   <a class="cv" href="Gabriel_Paier_Resume.pdf">Resume</a>
   <span class="done"></span>
 </div>
+
 <dialog class="menu" aria-label="Menu">
   <nav>
     <a href="index.html#top" style="--i:0"><span>Home</span></a>
@@ -33,18 +47,27 @@
     <a href="index.html#outside" style="--i:4"><span>Outside work</span></a>
     <a href="index.html#contact" style="--i:5"><span>Contact</span></a>
   </nav>
-  <p><a href="mailto:gpaier@pm.me">gpaier@pm.me</a><a href="https://www.linkedin.com/in/gabriel-paier/">LinkedIn</a><a href="Gabriel_Paier_Resume.pdf">Resume (PDF)</a></p>
+  <p>
+    <a href="mailto:gpaier@pm.me">gpaier@pm.me</a>
+    <a href="https://www.linkedin.com/in/gabriel-paier/">LinkedIn</a>
+    <a href="Gabriel_Paier_Resume.pdf">Resume (PDF)</a>
+  </p>
   <button class="shut" type="button">Close</button>
 </dialog>
+
+<!-- Without JavaScript the menu cannot open, so hide its button -->
 <noscript><style>.burger { visibility: hidden; }</style></noscript>
+
+<!-- ========== Outside work ========== -->
 <main id="main" class="case" data-name="Outside work">
   <h1 class="rise"><span>Outside work</span></h1>
   <p class="lede">Cameras, mountains, water, and anything I can make by hand.</p>
 
+  <!-- One block per passion. The home page links here by id, so keep the ids the same. -->
   <section id="photography" class="passion">
     <h2>Photography</h2>
     <p>I have a deep love for photography, especially film cameras. I also have a lot of fun with my Sony A6000 and a couple of different lenses.</p>
-    <!-- To add a photo, copy one <img>. "wide" photos take two thirds of a row, the others one third. -->
+    <!-- To add a photo, copy an <img> line. class="wide" fills two thirds of a row, the others one third. -->
     <div class="photos">
       <img class="wide" src="assets/canyon.jpg" alt="Light falling across the curved orange walls of a slot canyon">
       <img src="assets/beach.jpg" alt="Black and white photo of a weathered piece of rock on an empty beach" style="object-position: 62% 50%">
@@ -61,7 +84,7 @@
 
   <section id="water" class="passion">
     <h2>Water</h2>
-    <p>When I&rsquo;m not in the mountains I&rsquo;m sailing, surfing, jet skiing or scuba diving. I&rsquo;m a US Sailing Level 1 instructor and a PADI Open Water diver.</p>
+    <p>When I’m not in the mountains I’m sailing, surfing, jet skiing or scuba diving. I’m a US Sailing Level 1 instructor and a PADI Open Water diver.</p>
   </section>
 
   <section id="making" class="passion">
@@ -69,7 +92,17 @@
     <p>I love hands-on work, whether that means a CNC mill or a pottery wheel. The biggest example is my <a href="projects/datsun-240z.html">1973 Datsun 240Z</a>.</p>
   </section>
 </main>
-<a class="next" data-name="Outside work" href="index.html#projects">Back to<h2>Projects</h2></a>
-<footer class="foot" data-name="Outside work"><a href="index.html">Home</a><a href="mailto:gpaier@pm.me">gpaier@pm.me</a><a href="https://www.linkedin.com/in/gabriel-paier/">LinkedIn</a></footer>
+
+<!-- ========== Bottom of the page ========== -->
+<a class="next" data-name="Outside work" href="index.html#projects">
+  Back to
+  <h2>Projects</h2>
+</a>
+
+<footer class="foot" data-name="Outside work">
+  <a href="index.html">Home</a>
+  <a href="mailto:gpaier@pm.me">gpaier@pm.me</a>
+  <a href="https://www.linkedin.com/in/gabriel-paier/">LinkedIn</a>
+</footer>
 </body>
 </html>

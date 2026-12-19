@@ -1,155 +1,316 @@
-// Outside work: one drawing made of thin lines. It reshapes itself to match the passion you point at,
-// or, on phones, as the list scrolls by. Each link names its drawing with data-draw.
-const art = document.querySelector('.drawing canvas');
-const LINES = 26, DOTS = 140;
-const TAU = Math.PI * 2;
+/*
+  DRAWING: the line drawing in the Outside work section of the home page.
+  Loaded by index.html only.
 
-// Every shape places dot u (0 to 1) of line n (0 to 1, back to front) in a w by h box, at time t.
+  How it works
+    The drawing is always 26 lines of 140 dots each. A "shape" is a function that says where each
+    dot goes. To change from one drawing to another, every dot slides from where it was to its
+    place in the new shape.
+
+    Each link in the list names its shape in index.html, for example data-draw="mountain".
+    Pointing at the link, or scrolling to it on a phone, shows that shape.
+
+  To add a drawing
+    Add a function to "shapes" below, then use its name in data-draw.
+
+  1. Shapes
+  2. Setup
+  3. Drawing one frame
+  4. Changing shape
+  5. What starts it
+*/
+
+const LINES = 26;
+const DOTS = 140;            // dots in each line
+const TURN = Math.PI * 2;    // one full circle, in radians
+
+
+/* ========== 1. Shapes ========== */
+
+/*
+  Every shape is given
+    n      which line: 0 is the back (or top) one, 1 is the front (or bottom) one
+    u      how far along the line: 0 is the start, 1 is the end
+    w, h   width and height of the drawing, in pixels
+    t      time in seconds, for shapes that move
+  and returns [across, down]: where that dot goes, in pixels from the top left corner.
+*/
 const shapes = {
-  // Before it is first seen: plain ruled lines
-  flat: (n, u, w, h) => [u * w, h * (.06 + .88 * n)],
 
-  // Camera aperture: five rings, then seven blades of three lines
-  aperture(n, u, w, h, t) {
-    const i = Math.round(n * (LINES - 1)), R = Math.min(w, h) * .485, cx = w / 2, cy = h / 2;
-    if (i < 5) {
-      const r = R * [1, .965, .93, .9, .875][i], a = u * TAU - Math.PI;
-      return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
-    }
-    const k = Math.floor((i - 5) / 3), m = (i - 5) % 3, hole = R * (.34 + .05 * Math.sin(t * .9)), rim = R * .875;
-    const turn = t * .05, at = j => [hole * Math.cos(j * TAU / 7 + turn), hole * Math.sin(j * TAU / 7 + turn)];
-    const a = at(k), b = at(k + 1), dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
-    const ux = dx / len, uy = dy / len, dot = a[0] * ux + a[1] * uy;
-    const reach = -dot + Math.sqrt(dot * dot - hole * hole + rim * rim); // where the blade edge meets the rim
-    const end = Math.atan2(a[1] + uy * reach, a[0] + ux * reach) - m * .15;
-    const from = m ? len + (reach - len) * (.5 - .22 * m) : 0; // lines that sweep further leave earlier, so they never cross
-    const sx = a[0] + ux * from, sy = a[1] + uy * from;
-    return [cx + sx + (rim * Math.cos(end) - sx) * u, cy + sy + (rim * Math.sin(end) - sy) * u];
+  // Plain ruled lines, before anything has been drawn
+  flat(n, u, w, h) {
+    return [u * w, h * (.06 + .88 * n)];
   },
 
-  // Cotopaxi: a volcano drawn as rows of ridges
+  // Camera aperture: 5 rings, then 7 blades of 3 lines each (5 + 7 x 3 = 26)
+  aperture(n, u, w, h, t) {
+    const line = Math.round(n * (LINES - 1));
+    const size = Math.min(w, h) * .485;
+    const centerX = w / 2, centerY = h / 2;
+
+    // Rings
+    if (line < 5) {
+      const radius = size * [1, .965, .93, .9, .875][line];
+      const angle = u * TURN - Math.PI;
+      return [centerX + radius * Math.cos(angle), centerY + radius * Math.sin(angle)];
+    }
+
+    // Blades. Each one runs along one side of the seven-sided hole, then out to the rim.
+    const blade = Math.floor((line - 5) / 3);
+    const part = (line - 5) % 3;                            // 0 is the blade's edge, 1 and 2 follow it
+    const hole = size * (.34 + .05 * Math.sin(t * .9));     // opens and closes slowly
+    const rim = size * .875;
+    const turn = t * .05;
+    const corner = k => [hole * Math.cos(k * TURN / 7 + turn), hole * Math.sin(k * TURN / 7 + turn)];
+
+    // Direction from this corner of the hole to the next one
+    const [ax, ay] = corner(blade);
+    const [bx, by] = corner(blade + 1);
+    const side = Math.hypot(bx - ax, by - ay);
+    const dirX = (bx - ax) / side, dirY = (by - ay) / side;
+
+    // How far to go in that direction before meeting the rim
+    const along = ax * dirX + ay * dirY;
+    const reach = -along + Math.sqrt(along * along - hole * hole + rim * rim);
+
+    // The three lines fan out. Lines that sweep further leave the edge earlier, so they never cross.
+    const end = Math.atan2(ay + dirY * reach, ax + dirX * reach) - part * .15;
+    const start = part ? side + (reach - side) * (.5 - .22 * part) : 0;
+    const startX = ax + dirX * start, startY = ay + dirY * start;
+    const endX = rim * Math.cos(end), endY = rim * Math.sin(end);
+    return [centerX + startX + (endX - startX) * u, centerY + startY + (endY - startY) * u];
+  },
+
+  // Cotopaxi: a volcano seen as rows of ridges, like a contour map standing up
   mountain(n, u, w, h) {
-    const x = (u - .5) * 2, z = (n - .42) * 2, d = Math.hypot(x * 1.1, z * .85), a = Math.atan2(z, x);
-    const hill = (cx, cz, wide, tall) => tall * Math.exp(-((x - cx) ** 2 + (z - cz) ** 2) / wide);
-    let up = .78 * Math.exp(-2.7 * Math.max(d, .1)); // the cone, with a flat crater
-    up += (.05 * Math.sin(a * 7 + d * 6) + .028 * Math.sin(a * 13 - d * 11)) * Math.min(1, d * 3.5) * Math.exp(-2 * d);
-    up += hill(-.72, -.35, .05, .13) + hill(.62, -.5, .07, .16) + hill(.8, .35, .06, .07) + hill(-.5, .55, .08, .06);
-    up += .011 * Math.sin(x * 14 + n * 23) * Math.sin(x * 5.3 - n * 9) + .006 * Math.sin(x * 37 + n * 51) * Math.min(1, d * 2.5);
+    // Position on the ground. The peak is at x = 0, z = 0.
+    const x = (u - .5) * 2;
+    const z = (n - .42) * 2;
+    const far = Math.hypot(x * 1.1, z * .85);   // distance from the peak
+    const angle = Math.atan2(z, x);             // direction from the peak
+    const hill = (hillX, hillZ, width, height) =>
+      height * Math.exp(-((x - hillX) ** 2 + (z - hillZ) ** 2) / width);
+
+    // Height of the ground, built up in layers
+    let up = .78 * Math.exp(-2.7 * Math.max(far, .1));                                   // the cone, with a flat crater
+    up += (.05 * Math.sin(angle * 7 + far * 6) + .028 * Math.sin(angle * 13 - far * 11)) // gullies down its sides
+      * Math.min(1, far * 3.5) * Math.exp(-2 * far);
+    up += hill(-.72, -.35, .05, .13) + hill(.62, -.5, .07, .16)                          // smaller hills around it
+      + hill(.8, .35, .06, .07) + hill(-.5, .55, .08, .06);
+    up += .011 * Math.sin(x * 14 + n * 23) * Math.sin(x * 5.3 - n * 9)                   // rough ground
+      + .006 * Math.sin(x * 37 + n * 51) * Math.min(1, far * 2.5);
+
+    // Flatten it smoothly towards the left and right sides
     const edge = Math.min(1, (1 - Math.abs(x)) / .3);
-    return [u * w, h * (.44 + .53 * n - up * .9 * edge * edge * (3 - 2 * edge))];
+    const fade = edge * edge * (3 - 2 * edge);
+    return [u * w, h * (.44 + .53 * n - up * .9 * fade)];
   },
 
   // Open water: a swell that grows as it comes closer
   water(n, u, w, h, t) {
-    const p = (u - .5) * (12 - 6 * n) + n * 5.5;
-    const crest = Math.pow((Math.sin(p - t * .9) + 1) / 2, 1.7) * 1.5 - .5;
-    const chop = Math.sin(p * 1.7 + n * 8 + t * .6) * .3;
-    return [u * w, h * (.2 + .16 * n + .57 * n * n - (.008 + .07 * n) * (crest + chop))];
+    const along = (u - .5) * (12 - 6 * n) + n * 5.5;                                     // fewer, wider waves in front
+    const crest = Math.pow((Math.sin(along - t * .9) + 1) / 2, 1.7) * 1.5 - .5;          // sharp tops, wide valleys
+    const chop = Math.sin(along * 1.7 + n * 8 + t * .6) * .3;                            // smaller waves on top
+    const level = .2 + .16 * n + .57 * n * n;                                            // lines spread out towards the front
+    const height = .008 + .07 * n;
+    return [u * w, h * (level - height * (crest + chop))];
   },
 
-  // A pot on the wheel, turning
+  // A pot turning on the wheel: 23 rings for the pot, 3 for the wheel
   pot(n, u, w, h, t) {
-    const i = Math.round(n * (LINES - 1)), R = Math.min(w * .9, h) * .5, a = u * TAU - Math.PI;
-    let r, y;
-    if (i > 22) { r = [.8, .83, .8][i - 23]; y = .85 + (i - 23) * .022; } // the wheel
-    else {
-      const v = i / 22 * 6, k = Math.min(5, Math.floor(v)), f = v - k, side = [.4, .27, .46, .62, .6, .43, .3]; // lip to foot
-      r = side[k] + (side[k + 1] - side[k]) * f * f * (3 - 2 * f);
-      r *= 1 + .02 * Math.cos(a * 2 - t * 1.6) * (1 - v / 6);
-      y = .1 + .74 * i / 22;
+    const line = Math.round(n * (LINES - 1));
+    const size = Math.min(w * .9, h) * .5;
+    const angle = u * TURN - Math.PI;
+    let radius, down;
+
+    if (line > 22) {
+      // The wheel
+      radius = [.8, .83, .8][line - 23];
+      down = .85 + (line - 23) * .022;
+    } else {
+      // The pot. "profile" is its radius at seven heights, from lip to foot, blended smoothly in between.
+      const profile = [.4, .27, .46, .62, .6, .43, .3];
+      const place = line / 22 * 6;
+      const above = Math.min(5, Math.floor(place));
+      const between = place - above;
+      radius = profile[above] + (profile[above + 1] - profile[above]) * between * between * (3 - 2 * between);
+      radius *= 1 + .02 * Math.cos(angle * 2 - t * 1.6) * (1 - place / 6); // a slight wobble, so you can see it turn
+      down = .1 + .74 * line / 22;
     }
-    return [w / 2 + R * r * Math.cos(a), h * y + R * r * .22 * Math.sin(a)];
+
+    // Circles seen from a low angle look like flat ovals: .22 is how flat
+    return [w / 2 + size * radius * Math.cos(angle), h * down + size * radius * .22 * Math.sin(angle)];
   },
 };
-const solid = { mountain: 1, water: 1 }; // nearer lines hide the ones behind
 
-if (art) {
-  const box = art.parentElement, pen = art.getContext('2d');
+// In these shapes the nearer lines hide the ones behind them
+const solidShapes = ['mountain', 'water'];
+
+const canvas = document.querySelector('.drawing canvas');
+if (canvas) startDrawing();
+
+
+function startDrawing() {
+
+  /* ========== 2. Setup ========== */
+
+  const box = canvas.parentElement;
+  const pen = canvas.getContext('2d');
   const links = [...document.querySelectorAll('[data-draw]')];
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const now = new Float32Array(LINES * DOTS * 2), was = new Float32Array(now.length);
-  let w = 0, h = 0, name = 'flat', began = -1e9, cover = 0, wasCover = 0, time = 0, last = 0, frame = 0, inView = false;
+  const lessMovement = matchMedia('(prefers-reduced-motion: reduce)');
 
-  function draw(at) {
-    const since = (at - began) / 1000;
-    // It keeps moving gently for a few seconds after each change, then rests
-    const pace = still.matches ? 0 : Math.max(0, Math.min(1, (7 - since) / 3));
-    time += Math.min(.05, (at - last) / 1000) * pace;
-    last = at;
-    const ease = k => 1 - Math.pow(1 - Math.max(0, Math.min(1, k)), 4);
-    const shape = shapes[name];
-    cover = still.matches ? solid[name] || 0 : solid[name] ? Math.max(wasCover * (1 - since / .15), ease((since - .75) / .8)) : wasCover * Math.max(0, 1 - since / .15);
+  // Where every dot is now (in pixels), and where it was when the shape last changed (0 to 1).
+  // Stored as across, down, across, down...
+  const now = new Float32Array(LINES * DOTS * 2);
+  const before = new Float32Array(LINES * DOTS * 2);
+
+  let w = 0, h = 0;          // size of the drawing
+  let shapeName = 'flat';
+  let changedAt = -1e9;      // when the shape last changed. Starts long ago, so nothing is moving.
+  let hiding = 0;            // how strongly near lines hide far ones, 0 to 1
+  let hidingBefore = 0;      // the same, when the shape last changed
+  let shapeTime = 0;         // the time given to the shape, in seconds
+  let lastFrame = 0;
+  let nextFrame = 0;         // the frame we are waiting for, or 0 when resting
+  let inView = false;
+
+  const limit = number => Math.max(0, Math.min(1, number));       // keeps a number between 0 and 1
+  const settle = number => 1 - Math.pow(1 - limit(number), 4);    // starts fast, slows down at the end
+
+
+  /* ========== 3. Drawing one frame ========== */
+
+  function drawFrame(time) {
+    const still = lessMovement.matches;
+    const isSolid = solidShapes.includes(shapeName);
+    const since = (time - changedAt) / 1000; // seconds since the shape changed
+
+    // The shape keeps moving gently for a few seconds after each change, then rests to save battery
+    const pace = still ? 0 : limit((7 - since) / 3);
+    shapeTime += Math.min(.05, (time - lastFrame) / 1000) * pace;
+    lastFrame = time;
+
+    // Hiding fades out as soon as the shape changes, and back in once the lines have nearly settled.
+    // Otherwise lines would vanish behind each other on the way.
+    const fadeOut = hidingBefore * (1 - since / .15);
+    if (still) hiding = isSolid ? 1 : 0;
+    else if (isSolid) hiding = Math.max(fadeOut, settle((since - .75) / .8));
+    else hiding = Math.max(0, fadeOut);
 
     pen.clearRect(0, 0, w, h);
-    for (let i = 0, o = 0; i < LINES; i++) {
-      const n = i / (LINES - 1), k = still.matches ? 1 : ease((since - n * .3) / 1.2);
-      const line = new Path2D(), first = o;
-      for (let j = 0; j < DOTS; j++, o += 2) {
-        const p = shape(n, j / (DOTS - 1), w, h, time);
-        now[o] = was[o] * w + (p[0] - was[o] * w) * k;
-        now[o + 1] = was[o + 1] * h + (p[1] - was[o + 1] * h) * k;
-        line.lineTo(now[o], now[o + 1]);
+    let i = 0; // place in the "now" and "before" lists
+
+    for (let line = 0; line < LINES; line++) {
+      const n = line / (LINES - 1);
+      const moved = still ? 1 : settle((since - n * .3) / 1.2); // back lines leave first
+      const path = new Path2D();
+      const first = i;
+
+      for (let dot = 0; dot < DOTS; dot++) {
+        const [x, y] = shapes[shapeName](n, dot / (DOTS - 1), w, h, shapeTime);
+        const fromX = before[i] * w, fromY = before[i + 1] * h;
+        now[i] = fromX + (x - fromX) * moved;
+        now[i + 1] = fromY + (y - fromY) * moved;
+        path.lineTo(now[i], now[i + 1]);
+        i += 2;
       }
-      if (cover > .01) {
-        const below = new Path2D(line);
-        below.lineTo(now[o - 2], h); below.lineTo(now[first], h);
-        pen.globalAlpha = Math.min(1, cover); pen.fill(below); pen.globalAlpha = 1;
+
+      // Cover everything below this line with the page color, then draw the line
+      if (hiding > .01) {
+        const below = new Path2D(path);
+        below.lineTo(now[i - 2], h);
+        below.lineTo(now[first], h);
+        pen.globalAlpha = Math.min(1, hiding);
+        pen.fill(below);
+        pen.globalAlpha = 1;
       }
-      pen.stroke(line);
+      pen.stroke(path);
     }
-    frame = inView && !still.matches && (pace > 0) ? requestAnimationFrame(draw) : 0;
+
+    const keepGoing = inView && pace > 0;
+    nextFrame = keepGoing ? requestAnimationFrame(drawFrame) : 0;
   }
 
+  // Starts drawing again, if it was resting
   function wake() {
-    if (frame || !w) return;
-    last = performance.now();
-    if (still.matches) draw(last); else frame = requestAnimationFrame(draw);
+    if (nextFrame || !w) return;
+    lastFrame = performance.now();
+    if (lessMovement.matches) drawFrame(lastFrame);
+    else nextFrame = requestAnimationFrame(drawFrame);
   }
 
-  function show(next) {
-    if (!shapes[next] || next === name) return;
-    for (let o = 0; o < now.length; o += 2) { was[o] = now[o] / w; was[o + 1] = now[o + 1] / h; }
-    wasCover = cover;
-    name = next;
-    began = performance.now();
-    for (const a of links) a.parentElement.classList.toggle('now', a.dataset.draw === next);
+
+  /* ========== 4. Changing shape ========== */
+
+  function show(name) {
+    if (!shapes[name] || name === shapeName) return;
+
+    // Remember where every dot is now, so it can move on from there
+    for (let i = 0; i < now.length; i += 2) {
+      before[i] = now[i] / w;
+      before[i + 1] = now[i + 1] / h;
+    }
+    hidingBefore = hiding;
+    shapeName = name;
+    changedAt = performance.now();
+
+    // Mark the matching item in the list
+    for (const link of links) link.parentElement.classList.toggle('now', link.dataset.draw === name);
     wake();
   }
 
-  new ResizeObserver(() => {
-    const sharp = Math.min(2, devicePixelRatio || 1);
-    w = art.clientWidth; h = art.clientHeight;
+  // Runs at the start, and again when the drawing changes size
+  function resize() {
+    w = canvas.clientWidth;
+    h = canvas.clientHeight;
     if (!w || !h) return;
-    art.width = w * sharp; art.height = h * sharp;
-    pen.setTransform(sharp, 0, 0, sharp, 0, 0);
+
+    // Sharp screens have more than one dot per pixel
+    const sharpness = Math.min(2, devicePixelRatio || 1);
+    canvas.width = w * sharpness;
+    canvas.height = h * sharpness;
+    pen.setTransform(sharpness, 0, 0, sharpness, 0, 0);
+
     pen.strokeStyle = getComputedStyle(box).color;
     pen.fillStyle = getComputedStyle(document.body).backgroundColor;
     pen.lineWidth = 1.15;
     pen.lineJoin = 'round';
-    cancelAnimationFrame(frame); frame = 0;
-    draw(last = performance.now());
-  }).observe(box);
 
-  for (const a of links) {
-    a.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') show(a.dataset.draw); });
-    a.addEventListener('focus', () => show(a.dataset.draw));
+    cancelAnimationFrame(nextFrame);
+    nextFrame = 0;
+    lastFrame = performance.now();
+    drawFrame(lastFrame);
+  }
+  new ResizeObserver(resize).observe(box);
+
+
+  /* ========== 5. What starts it ========== */
+
+  // Pointing at a link, or reaching it with the Tab key
+  for (const link of links) {
+    link.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'touch') show(link.dataset.draw);
+    });
+    link.addEventListener('focus', () => show(link.dataset.draw));
   }
 
   // Phones have nothing to point with. There the drawing stays put under the top bar
-  // and shows whichever passion is just below it.
-  function follow() {
+  // and shows whichever item is just below it.
+  function followScroll() {
     if (!inView || document.documentElement.classList.contains('sideways')) return;
     const line = box.getBoundingClientRect().bottom + 90;
-    const passed = links.filter(a => a.getBoundingClientRect().top <= line);
-    show((passed.pop() || links[0]).dataset.draw);
+    const passed = links.filter(link => link.getBoundingClientRect().top <= line);
+    const current = passed.pop() || links[0];
+    show(current.dataset.draw);
   }
-  addEventListener('scroll', follow, { passive: true });
+  addEventListener('scroll', followScroll, { passive: true });
 
-  new IntersectionObserver(([e]) => {
-    inView = e.isIntersecting;
+  // The first time it comes into view, draw the first item in the list
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
     if (!inView) return;
-    follow();
-    if (name === 'flat') show(links[0].dataset.draw);
+    followScroll();
+    if (shapeName === 'flat') show(links[0].dataset.draw);
     wake();
   }, { threshold: .35 }).observe(box);
 }

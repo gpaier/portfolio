@@ -1,0 +1,333 @@
+/*
+  MENU: the side bar and the menu that slides out of it. Loaded by every page.
+
+  1. Bar          along the top on phones and tablets
+  2. Button       two lines that turn into a cross
+  3. Menu
+  4. Wide screens (1024px and up) the bar moves to the left side
+  5. Movement
+
+  js/site.js sets three values on the bar as you scroll:
+    --bar      its background, copied from the section beside it
+    --on-bar   its text color
+    --done     how far through the page you are, from 0 to 1
+*/
+
+/* ========== 1. Bar ========== */
+
+/* Keep the page clear of the bar */
+body {
+  padding-top: var(--rail);
+}
+
+.rail {
+  position: fixed;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--rail);
+  display: flex;
+  align-items: center;
+  background: var(--bar, var(--paper));
+  color: var(--on-bar, var(--deep));
+}
+
+/* Thin line along the edge of the bar */
+.rail::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: currentColor;
+  opacity: .22;
+}
+
+.rail a {
+  text-decoration: none;
+  padding: 8px 0;
+}
+
+.rail a:hover {
+  opacity: .6;
+}
+
+/* Your name */
+.rail .home {
+  font: 400 25px/1 var(--serif);
+  letter-spacing: -.01em;
+  margin: 0 auto 0 18px;
+}
+
+/* Resume link */
+.rail .cv {
+  margin-right: var(--gut);
+}
+
+/* Name of the current section, shown on wide screens only */
+.rail .where {
+  display: none;
+}
+
+/* Progress line */
+.rail .done {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  transform-origin: 0 0;
+  transform: scaleX(var(--done, 0));
+}
+
+/* ========== 2. Button ========== */
+
+.burger {
+  flex: none;
+  width: var(--rail);
+  height: var(--rail);
+  position: relative;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.burger::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 1px;
+  background: currentColor;
+  opacity: .22;
+}
+
+/* The two lines */
+.burger i {
+  position: absolute;
+  left: 27%;
+  right: 27%;
+  top: 50%;
+  height: 1.5px;
+  margin-top: -1px;
+  background: currentColor;
+  transform: translateY(-4.5px);
+  transition: transform .5s var(--ease);
+}
+
+.burger i + i {
+  transform: translateY(4.5px);
+}
+
+.burger:hover i {
+  transform: translateY(-6.5px);
+}
+
+.burger:hover i + i {
+  transform: translateY(6.5px);
+}
+
+/* Menu open: turn them into a cross */
+html:has(.menu[open]) .burger i {
+  transform: rotate(45deg);
+}
+
+html:has(.menu[open]) .burger i + i {
+  transform: rotate(-45deg);
+}
+
+.burger:focus-visible {
+  outline-offset: -5px;
+}
+
+/* ========== 3. Menu ========== */
+
+.menu {
+  position: fixed;
+  inset: var(--rail) 0 0 0;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 5vh var(--gut);
+  border: 0;
+  background: var(--deep);
+  color: var(--paper);
+  overflow: auto;
+}
+
+.menu::backdrop {
+  background: none;
+  cursor: pointer;
+}
+
+.menu[open] {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+/* Large links. The current section is bright, the others are faded. */
+.menu nav a {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  font: 400 min(12.2vh, 17vw)/1.06 var(--serif);
+  letter-spacing: -.035em;
+  text-decoration: none;
+  opacity: .34;
+  transition: opacity .3s;
+}
+
+.menu nav a[aria-current],
+.menu nav a:is(:hover, :focus-visible) {
+  opacity: 1;
+}
+
+.menu nav:has(a:hover) a:not(:hover) {
+  opacity: .34;
+}
+
+/* Email, LinkedIn and resume at the bottom */
+.menu p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 30px;
+}
+
+/* Close button */
+.shut {
+  position: absolute;
+  top: 4vh;
+  right: var(--gut);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 400 34px/1 var(--serif);
+  letter-spacing: -.02em;
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+.shut:hover {
+  color: var(--sage);
+}
+
+/* ========== 4. Wide screens ========== */
+
+@media (min-width: 1024px) {
+  :root {
+    --rail: clamp(64px, 4.5vw, 92px);
+    --w: calc(100vw - var(--rail));
+  }
+
+  body {
+    padding: 0 0 0 var(--rail);
+  }
+
+  /* The bar stands upright on the left, and its text reads upwards */
+  .rail {
+    width: var(--rail);
+    height: 100%;
+    flex-direction: column;
+    box-shadow: 1px 0 var(--bar, var(--paper));
+  }
+
+  .rail::after {
+    inset: 0 0 0 auto;
+    width: 1px;
+    height: auto;
+  }
+
+  .burger::after {
+    inset: auto 0 0;
+    width: auto;
+    height: 1px;
+  }
+
+  .rail .where, .rail .home, .rail .cv {
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+    padding: 0;
+    white-space: nowrap;
+    font-size: 14px;
+    line-height: 1;
+  }
+
+  .rail .where {
+    display: block;
+    margin-top: 30px;
+  }
+
+  .rail .home {
+    position: absolute;
+    top: 50%;
+    translate: 0 -50%;
+    margin: 0;
+    font-size: 23px;
+  }
+
+  .rail .cv {
+    margin: auto 0 30px;
+  }
+
+  .rail .done {
+    left: auto;
+    right: 0;
+    width: 2px;
+    height: 100%;
+    transform: scaleY(var(--done, 0));
+  }
+
+  .menu {
+    inset: 0 0 0 var(--rail);
+    width: auto;
+  }
+}
+
+/* ========== 5. Movement ========== */
+
+.motion .rail {
+  transition: background-color .5s, color .5s;
+}
+
+/* The menu wipes open from the left */
+.motion .menu {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path .7s var(--ease), display .7s allow-discrete, overlay .7s allow-discrete;
+}
+
+.motion .menu[open] {
+  clip-path: inset(0);
+}
+
+/* Its links rise one after another */
+.motion .menu nav a {
+  clip-path: inset(0 -.1em -.2em);
+}
+
+.motion .menu nav span {
+  display: inline-block;
+  transform: translateY(130%);
+  transition: transform .9s var(--ease) calc(var(--i) * 60ms + .12s);
+}
+
+.motion .menu[open] nav span {
+  transform: none;
+}
+
+/* Where that movement starts from when the menu opens */
+@starting-style {
+  .motion .menu[open] {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .motion .menu[open] nav span {
+    transform: translateY(130%);
+  }
+}

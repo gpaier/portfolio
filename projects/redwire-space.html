@@ -3,20 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Name on the browser tab, then what search results and shared links show -->
   <title>Lunar Gateway solar array hardware | Gabe Paier</title>
   <meta name="description" content="Test structures, ground equipment and flight hardware for roll-out solar arrays at Redwire Space.">
   <meta property="og:title" content="Lunar Gateway solar array hardware | Gabe Paier">
   <meta property="og:description" content="Test structures, ground equipment and flight hardware for roll-out solar arrays at Redwire Space.">
   <meta property="og:image" content="https://gabepaier.com/assets/datsun-finished.jpg">
+
+  <!-- Icon, fonts and styles -->
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&family=Instrument+Serif&display=swap">
-  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/menu.css">
+  <link rel="stylesheet" href="../css/pages.css">
+
+  <!-- Scripts. "defer" means they wait until the page has loaded. -->
   <script src="../js/site.js" defer></script>
 </head>
+
 <body>
+
 <a class="skip" href="#main">Skip to content</a>
+
+<!-- ========== Side bar and menu ==========
+  These are the same on every page. If you change a link here, change it on the other pages too. -->
 <div class="rail">
   <button class="burger" type="button" aria-label="Open menu" aria-haspopup="dialog"><i></i><i></i></button>
   <span class="where" aria-hidden="true">Projects</span>
@@ -24,6 +37,7 @@
   <a class="cv" href="../Gabriel_Paier_Resume.pdf">Resume</a>
   <span class="done"></span>
 </div>
+
 <dialog class="menu" aria-label="Menu">
   <nav>
     <a href="../index.html#top" style="--i:0"><span>Home</span></a>
@@ -33,14 +47,29 @@
     <a href="../index.html#outside" style="--i:4"><span>Outside work</span></a>
     <a href="../index.html#contact" style="--i:5"><span>Contact</span></a>
   </nav>
-  <p><a href="mailto:gpaier@pm.me">gpaier@pm.me</a><a href="https://www.linkedin.com/in/gabriel-paier/">LinkedIn</a><a href="../Gabriel_Paier_Resume.pdf">Resume (PDF)</a></p>
+  <p>
+    <a href="mailto:gpaier@pm.me">gpaier@pm.me</a>
+    <a href="https://www.linkedin.com/in/gabriel-paier/">LinkedIn</a>
+    <a href="../Gabriel_Paier_Resume.pdf">Resume (PDF)</a>
+  </p>
   <button class="shut" type="button">Close</button>
 </dialog>
+
+<!-- Without JavaScript the menu cannot open, so hide its button -->
 <noscript><style>.burger { visibility: hidden; }</style></noscript>
+
+<!-- ========== Project ========== -->
 <main id="main" class="case" data-name="Projects">
   <h1>Lunar Gateway solar array hardware</h1>
   <p class="lede">Test structures, ground equipment and flight hardware for roll-out solar arrays at Redwire Space.</p>
-  <div class="lead panel"><span class="num">0.0010&Prime;</span><span>alignment to gravity on deployment test structures</span></div>
+
+  <!-- First thing you see: a photo, a logo or a number -->
+  <div class="lead panel">
+    <span class="num">0.0010″</span>
+    <span>alignment to gravity on deployment test structures</span>
+  </div>
+
+  <!-- Facts on the left (dt is the label, dd the answer), text on the right -->
   <div class="story">
     <dl>
       <dt>Company</dt><dd>Redwire Space</dd>
@@ -48,22 +77,38 @@
       <dt>When</dt><dd>June 2023 to June 2024</dd>
       <dt>Tools</dt><dd>SolidWorks, FARO laser tracker, Autodesk Eagle</dd>
     </dl>
+
     <div>
-<h2>The problem</h2>
-<p>Roll-out solar arrays are built for zero gravity but have to be tested on Earth. If the test structure is even slightly out of line, gravity pulls on the panel and spoils the test.</p>
-<h2>The test interface</h2>
-<p>I owned the design, start to finish, of the interface that connects the solar arrays to the test computers. The contacts are extremely delicate, so it had to protect them through more than 100 connections while staying affordable, reliable and easy to use.</p>
-<h2>What else I did</h2>
-<ul><li>Built large deployment test structures, aligned them with a laser tracker, and gave design feedback for the next one.</li>
-<li>Designed a wing transport platform and boom holder assemblies for the Lunar Gateway wings, including the structural and safety factor analysis.</li>
-<li>Designed, built and checked circuit boards for a 3D-printed prototype used to validate the array.</li>
-<li>Redlined more than 50 engineering drawings so NASA&rsquo;s documentation matched the hardware as built.</li></ul>
-<h2>The result</h2>
-<p>The test interface is still in production use, and the test structures held perpendicular to gravity within 0.0010 inch.</p>
+      <h2>The problem</h2>
+      <p>Roll-out solar arrays are built for zero gravity but have to be tested on Earth. If the test structure is even slightly out of line, gravity pulls on the panel and spoils the test.</p>
+
+      <h2>The test interface</h2>
+      <p>I owned the design, start to finish, of the interface that connects the solar arrays to the test computers. The contacts are extremely delicate, so it had to protect them through more than 100 connections while staying affordable, reliable and easy to use.</p>
+
+      <h2>What else I did</h2>
+      <ul>
+        <li>Built large deployment test structures, aligned them with a laser tracker, and gave design feedback for the next one.</li>
+        <li>Designed a wing transport platform and boom holder assemblies for the Lunar Gateway wings, including the structural and safety factor analysis.</li>
+        <li>Designed, built and checked circuit boards for a 3D-printed prototype used to validate the array.</li>
+        <li>Redlined more than 50 engineering drawings so NASA’s documentation matched the hardware as built.</li>
+      </ul>
+
+      <h2>The result</h2>
+      <p>The test interface is still in production use, and the test structures held perpendicular to gravity within 0.0010 inch.</p>
     </div>
   </div>
 </main>
-<a class="next" data-name="Projects" href="datsun-240z.html">Next project<h2>1973 Datsun 240Z restoration</h2></a>
-<footer class="foot" data-name="Projects"><a href="../index.html#projects">All projects</a><a href="mailto:gpaier@pm.me">gpaier@pm.me</a><a href="https://www.linkedin.com/in/gabriel-paier/">LinkedIn</a></footer>
+
+<!-- ========== Bottom of the page ========== -->
+<a class="next" data-name="Projects" href="datsun-240z.html">
+  Next project
+  <h2>1973 Datsun 240Z restoration</h2>
+</a>
+
+<footer class="foot" data-name="Projects">
+  <a href="../index.html#projects">All projects</a>
+  <a href="mailto:gpaier@pm.me">gpaier@pm.me</a>
+  <a href="https://www.linkedin.com/in/gabriel-paier/">LinkedIn</a>
+</footer>
 </body>
 </html>

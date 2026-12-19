@@ -1,0 +1,169 @@
+/*
+  BASE: loaded by every page.
+
+  1. Settings    colors, fonts and sizes used everywhere
+  2. Basics      plain text, links, images
+  3. Shared      pieces used on more than one kind of page
+  4. Movement    words that rise into place
+
+  Change a color or font here and the whole site follows.
+*/
+
+/* ========== 1. Settings ========== */
+
+/*
+  A name starting with -- is a setting. Use it anywhere with var(), for example: color: var(--green);
+
+  The colors are one green family. Light sections are all --paper, dark ones are all --green,
+  and every page ends on --deep.
+*/
+:root {
+  color-scheme: light;
+  /* Colors */
+  --paper: #f7f8f4;  /* light sections, and text on green */
+  --green: #34452f;  /* intro, experience, number panels */
+  --lift: #3d5137;  /* green, one step lighter: a column you point at */
+  --deep: #1a2416;  /* menu, contact, text on paper */
+  --sage: #bbc8b4;  /* quiet text on green */
+  --soft: #586353;  /* quiet text on paper */
+  --line: #c6ccc1;  /* thin lines on paper */
+  --rule: #586a52;  /* thin lines on green */
+  /* Fonts */
+  --serif: "Instrument Serif", "Times New Roman", serif;
+  --sans: "Instrument Sans", Helvetica, Arial, sans-serif;
+  /* Sizes. 1vw is 1% of the window's width, 1vh is 1% of its height. */
+  --gut: max(4.5vw, 20px);  /* space at the left and right of every section */
+  --rail: 60px;  /* side bar thickness */
+  --w: 100vw;  /* page width beside the side bar */
+  /* Movement: starts fast and settles gently */
+  --ease: cubic-bezier(.16, 1, .3, 1);
+}
+
+/* ========== 2. Basics ========== */
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--deep);
+  font: 400 17px/1.5 var(--sans);
+  overflow-x: clip;
+}
+
+/* Stop the page scrolling behind the open menu */
+html:has(.menu[open]) {
+  overflow: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: .22em;
+  text-decoration-thickness: 1px;
+}
+
+/* Show an outline around links and buttons reached with the Tab key */
+a:focus-visible, button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+h1, h2, h3, p, dl, dd, ul, figure {
+  margin: 0;
+}
+
+h1, h2, h3, .num {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -.025em;
+  word-spacing: .05em;
+}
+
+/* clamp(smallest, ideal, largest): text grows with the window, but never gets too small or too big */
+h2 {
+  font-size: clamp(52px, 7vw, 132px);
+  line-height: .95;
+  letter-spacing: -.035em;
+}
+
+/* The "Skip to content" link moves here, so it needs no outline */
+main:focus {
+  outline: 0;
+}
+
+/* "Skip to content" link: hidden until someone presses Tab */
+.skip {
+  position: absolute;
+  left: -999px;
+  z-index: 3;
+}
+
+.skip:focus {
+  left: 10px;
+  top: 10px;
+  background: #fff;
+  color: var(--deep);
+  padding: 10px;
+}
+
+/* ========== 3. Shared ========== */
+
+/* Larger text for introductions */
+.big {
+  font-size: clamp(20px, 1.75vw, 32px);
+  line-height: 1.3;
+  letter-spacing: -.01em;
+}
+
+/* Green panel with one strong number, for projects without a photo */
+.panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(18px, 2vw, 34px);
+  background: var(--green);
+  color: var(--paper);
+}
+
+.panel .num {
+  font-size: clamp(84px, 10vw, 190px);
+  line-height: .85;
+  letter-spacing: -.04em;
+}
+
+.panel span + span {
+  max-width: 20em;
+  text-wrap: balance;
+}
+
+/* ========== 4. Movement ========== */
+
+/*
+  js/site.js adds .motion to the page, unless the visitor has asked their device for less movement.
+  A .rise box hides its text below its own edge, then lifts it when js/site.js adds .seen.
+  --i is the item's place in a list. Higher numbers start a little later.
+*/
+.motion .rise {
+  clip-path: inset(-.15em -.1em -.22em);
+}
+
+.motion .rise > span {
+  display: inline-block;
+  transform: translateY(135%);
+  transition: transform 1.1s var(--ease);
+  transition-delay: calc(var(--i, 0) * 55ms);
+}
+
+.motion .rise.seen > span {
+  transform: none;
+}

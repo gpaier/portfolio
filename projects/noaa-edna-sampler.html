@@ -3,20 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Name on the browser tab, then what search results and shared links show -->
   <title>Environmental DNA sampler for NOAA | Gabe Paier</title>
   <meta name="description" content="A passive, autonomous ocean sampler designed for 30 days off the Channel Islands.">
   <meta property="og:title" content="Environmental DNA sampler for NOAA | Gabe Paier">
   <meta property="og:description" content="A passive, autonomous ocean sampler designed for 30 days off the Channel Islands.">
   <meta property="og:image" content="https://gabepaier.com/assets/datsun-finished.jpg">
+
+  <!-- Icon, fonts and styles -->
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&family=Instrument+Serif&display=swap">
-  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/menu.css">
+  <link rel="stylesheet" href="../css/pages.css">
+
+  <!-- Scripts. "defer" means they wait until the page has loaded. -->
   <script src="../js/site.js" defer></script>
 </head>
+
 <body>
+
 <a class="skip" href="#main">Skip to content</a>
+
+<!-- ========== Side bar and menu ==========
+  These are the same on every page. If you change a link here, change it on the other pages too. -->
 <div class="rail">
   <button class="burger" type="button" aria-label="Open menu" aria-haspopup="dialog"><i></i><i></i></button>
   <span class="where" aria-hidden="true">Projects</span>
@@ -24,6 +37,7 @@
   <a class="cv" href="../Gabriel_Paier_Resume.pdf">Resume</a>
   <span class="done"></span>
 </div>
+
 <dialog class="menu" aria-label="Menu">
   <nav>
     <a href="../index.html#top" style="--i:0"><span>Home</span></a>
@@ -33,14 +47,34 @@
     <a href="../index.html#outside" style="--i:4"><span>Outside work</span></a>
     <a href="../index.html#contact" style="--i:5"><span>Contact</span></a>
   </nav>
-  <p><a href="mailto:gpaier@pm.me">gpaier@pm.me</a><a href="https://www.linkedin.com/in/gabriel-paier/">LinkedIn</a><a href="../Gabriel_Paier_Resume.pdf">Resume (PDF)</a></p>
+  <p>
+    <a href="mailto:gpaier@pm.me">gpaier@pm.me</a>
+    <a href="https://www.linkedin.com/in/gabriel-paier/">LinkedIn</a>
+    <a href="../Gabriel_Paier_Resume.pdf">Resume (PDF)</a>
+  </p>
   <button class="shut" type="button">Close</button>
 </dialog>
+
+<!-- Without JavaScript the menu cannot open, so hide its button -->
 <noscript><style>.burger { visibility: hidden; }</style></noscript>
+
+<!-- ========== Project ========== -->
 <main id="main" class="case" data-name="Projects">
   <h1>Environmental DNA sampler for NOAA</h1>
   <p class="lede">A passive, autonomous ocean sampler designed for 30 days off the Channel Islands.</p>
-  <div class="lead split"><div class="logo"><img src="../assets/noaa.png" alt="NOAA logo"></div><div class="panel"><span class="num">First</span><span>place Excellence Award, among 100 senior mechanical engineering students</span></div></div>
+
+  <!-- First thing you see: a photo, a logo or a number -->
+  <div class="lead split">
+    <div class="logo">
+      <img src="../assets/noaa.png" alt="NOAA logo">
+    </div>
+    <div class="panel">
+      <span class="num">First</span>
+      <span>place Excellence Award, among 100 senior mechanical engineering students</span>
+    </div>
+  </div>
+
+  <!-- Facts on the left (dt is the label, dd the answer), text on the right -->
   <div class="story">
     <dl>
       <dt>Type</dt><dd>Senior capstone, UC Santa Barbara</dd>
@@ -49,20 +83,35 @@
       <dt>When</dt><dd>September 2024 to June 2025</dd>
       <dt>Tools</dt><dd>Fusion 360, ESP32</dd>
     </dl>
+
     <div>
-<h2>The problem</h2>
-<p>Animals leave traces of DNA in the water around them. Collecting it shows what lives in a place without catching anything, but someone normally has to be there to take the sample.</p>
-<h2>What I did</h2>
-<ul><li>Led a five-person team from first research to a sampler ready for the field, handling tasks, milestones and how the parts came together.</li>
-<li>Studied the science of passive DNA capture, a method never before deployed at this scale, and turned it into an original mechanical design.</li>
-<li>Designed the mechanical systems in Fusion 360 and integrated them with the power system and custom software on an ESP32.</li>
-<li>Made it easy to repair in the field, since it is designed to run on its own for 30 days off the Channel Islands.</li></ul>
-<h2>The result</h2>
-<p>The project won the First Place Excellence Award, ranking highest among 100 senior mechanical engineering students.</p>
+      <h2>The problem</h2>
+      <p>Animals leave traces of DNA in the water around them. Collecting it shows what lives in a place without catching anything, but someone normally has to be there to take the sample.</p>
+
+      <h2>What I did</h2>
+      <ul>
+        <li>Led a five-person team from first research to a sampler ready for the field, handling tasks, milestones and how the parts came together.</li>
+        <li>Studied the science of passive DNA capture, a method never before deployed at this scale, and turned it into an original mechanical design.</li>
+        <li>Designed the mechanical systems in Fusion 360 and integrated them with the power system and custom software on an ESP32.</li>
+        <li>Made it easy to repair in the field, since it is designed to run on its own for 30 days off the Channel Islands.</li>
+      </ul>
+
+      <h2>The result</h2>
+      <p>The project won the First Place Excellence Award, ranking highest among 100 senior mechanical engineering students.</p>
     </div>
   </div>
 </main>
-<a class="next" data-name="Projects" href="formula-sae.html">Next project<h2>Formula SAE aerodynamics</h2></a>
-<footer class="foot" data-name="Projects"><a href="../index.html#projects">All projects</a><a href="mailto:gpaier@pm.me">gpaier@pm.me</a><a href="https://www.linkedin.com/in/gabriel-paier/">LinkedIn</a></footer>
+
+<!-- ========== Bottom of the page ========== -->
+<a class="next" data-name="Projects" href="formula-sae.html">
+  Next project
+  <h2>Formula SAE aerodynamics</h2>
+</a>
+
+<footer class="foot" data-name="Projects">
+  <a href="../index.html#projects">All projects</a>
+  <a href="mailto:gpaier@pm.me">gpaier@pm.me</a>
+  <a href="https://www.linkedin.com/in/gabriel-paier/">LinkedIn</a>
+</footer>
 </body>
 </html>

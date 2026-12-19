@@ -3,20 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Name on the browser tab, then what search results and shared links show -->
   <title>Formula SAE aerodynamics | Gabe Paier</title>
-  <meta name="description" content="Wings, nose cone and side pods for UCSB&rsquo;s first Formula SAE car.">
+  <meta name="description" content="Wings, nose cone and side pods for UCSB’s first Formula SAE car.">
   <meta property="og:title" content="Formula SAE aerodynamics | Gabe Paier">
-  <meta property="og:description" content="Wings, nose cone and side pods for UCSB&rsquo;s first Formula SAE car.">
+  <meta property="og:description" content="Wings, nose cone and side pods for UCSB’s first Formula SAE car.">
   <meta property="og:image" content="https://gabepaier.com/assets/datsun-finished.jpg">
+
+  <!-- Icon, fonts and styles -->
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&family=Instrument+Serif&display=swap">
-  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/menu.css">
+  <link rel="stylesheet" href="../css/pages.css">
+
+  <!-- Scripts. "defer" means they wait until the page has loaded. -->
   <script src="../js/site.js" defer></script>
 </head>
+
 <body>
+
 <a class="skip" href="#main">Skip to content</a>
+
+<!-- ========== Side bar and menu ==========
+  These are the same on every page. If you change a link here, change it on the other pages too. -->
 <div class="rail">
   <button class="burger" type="button" aria-label="Open menu" aria-haspopup="dialog"><i></i><i></i></button>
   <span class="where" aria-hidden="true">Projects</span>
@@ -24,6 +37,7 @@
   <a class="cv" href="../Gabriel_Paier_Resume.pdf">Resume</a>
   <span class="done"></span>
 </div>
+
 <dialog class="menu" aria-label="Menu">
   <nav>
     <a href="../index.html#top" style="--i:0"><span>Home</span></a>
@@ -33,14 +47,26 @@
     <a href="../index.html#outside" style="--i:4"><span>Outside work</span></a>
     <a href="../index.html#contact" style="--i:5"><span>Contact</span></a>
   </nav>
-  <p><a href="mailto:gpaier@pm.me">gpaier@pm.me</a><a href="https://www.linkedin.com/in/gabriel-paier/">LinkedIn</a><a href="../Gabriel_Paier_Resume.pdf">Resume (PDF)</a></p>
+  <p>
+    <a href="mailto:gpaier@pm.me">gpaier@pm.me</a>
+    <a href="https://www.linkedin.com/in/gabriel-paier/">LinkedIn</a>
+    <a href="../Gabriel_Paier_Resume.pdf">Resume (PDF)</a>
+  </p>
   <button class="shut" type="button">Close</button>
 </dialog>
+
+<!-- Without JavaScript the menu cannot open, so hide its button -->
 <noscript><style>.burger { visibility: hidden; }</style></noscript>
+
+<!-- ========== Project ========== -->
 <main id="main" class="case" data-name="Projects">
   <h1>Formula SAE aerodynamics</h1>
-  <p class="lede">Wings, nose cone and side pods for UCSB&rsquo;s first Formula SAE car.</p>
+  <p class="lede">Wings, nose cone and side pods for UCSB’s first Formula SAE car.</p>
+
+  <!-- First thing you see: a photo, a logo or a number -->
   <img class="lead" src="../assets/fsae-sanding.jpg" alt="Three team members in respirators sanding a foam nose cone form">
+
+  <!-- Facts on the left (dt is the label, dd the answer), text on the right -->
   <div class="story">
     <dl>
       <dt>Team</dt><dd>Gaucho Racing, UC Santa Barbara</dd>
@@ -48,18 +74,35 @@
       <dt>When</dt><dd>April 2023 to June 2024</dd>
       <dt>Methods</dt><dd>CFD, composites, hot wire foam cutting</dd>
     </dl>
+
     <div>
-<h2>The project</h2>
-<p>Our 12-person team designed and built the full aerodynamics package for UCSB&rsquo;s first Formula SAE car: front wing, rear wing, nose cone and side pods.</p>
-<h2>What we did</h2>
-<ul><li>Used CFD to refine the shapes.</li><li>Cut foam cores with a hot wire and laser-cut templates.</li><li>Laid up fiberglass over complex curves, vacuum bagged it and finished the parts.</li></ul>
-<h2>The result</h2>
-<p>A complete package for the first car, with the composite parts made to a hard four-week deadline. I was offered a leadership role for the next season. What we learned made the second year&rsquo;s parts better designed and easier to make.</p>
-<p><a href="https://gauchoracing.com/">Visit Gaucho Racing</a></p>
+      <h2>The project</h2>
+      <p>Our 12-person team designed and built the full aerodynamics package for UCSB’s first Formula SAE car: front wing, rear wing, nose cone and side pods.</p>
+
+      <h2>What we did</h2>
+      <ul>
+        <li>Used CFD to refine the shapes.</li>
+        <li>Cut foam cores with a hot wire and laser-cut templates.</li>
+        <li>Laid up fiberglass over complex curves, vacuum bagged it and finished the parts.</li>
+      </ul>
+
+      <h2>The result</h2>
+      <p>A complete package for the first car, with the composite parts made to a hard four-week deadline. I was offered a leadership role for the next season. What we learned made the second year’s parts better designed and easier to make.</p>
+      <p><a href="https://gauchoracing.com/">Visit Gaucho Racing</a></p>
     </div>
   </div>
 </main>
-<a class="next" data-name="Projects" href="peakheat.html">Next project<h2>PeakHeat camping stove</h2></a>
-<footer class="foot" data-name="Projects"><a href="../index.html#projects">All projects</a><a href="mailto:gpaier@pm.me">gpaier@pm.me</a><a href="https://www.linkedin.com/in/gabriel-paier/">LinkedIn</a></footer>
+
+<!-- ========== Bottom of the page ========== -->
+<a class="next" data-name="Projects" href="peakheat.html">
+  Next project
+  <h2>PeakHeat camping stove</h2>
+</a>
+
+<footer class="foot" data-name="Projects">
+  <a href="../index.html#projects">All projects</a>
+  <a href="mailto:gpaier@pm.me">gpaier@pm.me</a>
+  <a href="https://www.linkedin.com/in/gabriel-paier/">LinkedIn</a>
+</footer>
 </body>
 </html>

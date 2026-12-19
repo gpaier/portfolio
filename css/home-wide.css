@@ -1,0 +1,356 @@
+/*
+  HOME PAGE, WIDE SCREENS: the sideways layout.
+  js/sideways.js adds .sideways to the page when the window is at least 1024px wide and 560px tall.
+  Every rule here includes .sideways, so none of it touches the normal layout in home.css.
+
+  The sections stand side by side in one long row (.track). As you scroll down, js/sideways.js
+  moves that row to the left.
+
+  1. The row
+  2. Intro
+  3. About
+  4. Experience
+  5. Skills and certifications
+  6. Rebuilt by hand (the Datsun)
+  7. Projects
+  8. Outside work
+  9. Contact
+
+  min(5vw, 9vh) picks the smaller of the two, so text fits windows that are wide but short.
+*/
+
+/* ========== 1. The row ========== */
+
+/* The window you look through. It stays still while the page scrolls. */
+.sideways .view {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: clip;
+}
+
+/* The row that moves */
+.sideways .track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  will-change: transform;
+  touch-action: pan-y;
+}
+
+.sideways .track main {
+  display: contents;
+}
+
+.sideways .track section,
+.sideways .track header,
+.sideways .track footer {
+  flex: none;
+  height: 100%;
+  position: relative;
+}
+
+/* ========== 2. Intro ========== */
+
+.sideways .hero {
+  width: var(--w);
+  min-height: 0;
+  padding: 6vh var(--gut) 5.5vh;
+}
+
+.sideways .hero-top {
+  grid-template-columns: 6fr 3fr auto;
+  gap: 4vw;
+  align-items: baseline;
+}
+
+.sideways .hero h1 {
+  font-size: min(var(--w) * .277, 60vh);
+}
+
+/* ========== 3. About ========== */
+
+.sideways .about {
+  width: var(--w);
+  padding: 6vh var(--gut);
+  display: grid;
+  grid-template-columns: 41fr 50fr;
+}
+
+.sideways .about-side, .sideways .about-main {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.sideways .about-side p {
+  margin: 0;
+}
+
+.sideways .hello {
+  margin: 0;
+  font-size: min(2.45vw, 4.5vh);
+}
+
+.sideways .about-side figure {
+  margin: 0;
+  max-width: none;
+  width: 30vw;
+  height: 68vh;
+}
+
+.sideways .about-side img {
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.sideways .about-foot {
+  margin: 0;
+  grid-template-columns: 1fr 1fr;
+  gap: 5vh 2.6vw;
+}
+
+.sideways .more {
+  align-self: end;
+}
+
+/* ========== 4. Experience ========== */
+
+.sideways .jobs {
+  display: flex;
+}
+
+.sideways .jobs-intro {
+  width: 50vw;
+  padding: 6vh var(--gut);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.sideways .jobs .hello {
+  margin: 0;
+  max-width: 15em;
+}
+
+.sideways .job {
+  width: 28.5vw;
+  padding: 6.6vh 2.4vw 6vh;
+  gap: 0;
+  grid-template-rows: 38vh 1fr auto;
+  align-content: stretch;
+}
+
+/* The lines between jobs now stand upright */
+.sideways :is(.job, .tools)::before {
+  inset: 0 auto 0 0;
+  width: 1px;
+  height: auto;
+}
+
+.sideways .when {
+  align-self: start;
+}
+
+.sideways .year {
+  font-size: min(7.6vw, 15vh);
+}
+
+.sideways .seal {
+  top: 6.2vh;
+  right: 2.4vw;
+  width: min(5.6vw, 11vh);
+  height: min(5.6vw, 11vh);
+}
+
+.sideways .seal.wide {
+  width: 9.6vw;
+}
+
+/* and draw themselves downwards when the year appears */
+.motion.sideways .job::before {
+  transform: scaleY(0);
+  transform-origin: 0 0;
+  transition: transform 1.4s var(--ease);
+}
+
+.motion.sideways .job:has(.year.seen)::before {
+  transform: none;
+}
+
+/* ========== 5. Skills and certifications ========== */
+
+.sideways .tools {
+  width: var(--w);
+  padding: 6vh var(--gut);
+  grid-template: 1fr auto / 20fr 30fr 27fr;
+  gap: 0 3vw;
+}
+
+.sideways .kit li {
+  font-size: min(4.3vw, 9vh);
+}
+
+.sideways .certs li {
+  font-size: min(2.9vw, 6vh);
+  margin-top: .35em;
+}
+
+/* ========== 6. Rebuilt by hand ========== */
+
+.sideways .datsun {
+  display: flex;
+}
+
+.sideways .wipe {
+  width: 66vw;
+  height: 100%;
+  max-height: none;
+}
+
+.sideways .datsun-text {
+  width: 38vw;
+  padding: 6vh var(--gut);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.sideways .datsun-text p {
+  margin: 0 0 22px;
+}
+
+/* ========== 7. Projects ========== */
+
+/* Names on the right. On the left, a picture of the project you point at. */
+.sideways .work {
+  width: var(--w);
+  padding: 6vh var(--gut);
+  display: grid;
+  grid-template-columns: 41fr 50fr;
+}
+
+.sideways .list {
+  margin: 0;
+  display: grid;
+  grid-auto-rows: 1fr;
+}
+
+.sideways .list li {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  transition: border-color .3s;
+}
+
+.sideways .list a {
+  height: 100%;
+  padding: 0;
+  align-items: center;
+  transition: opacity .3s;
+}
+
+/* --rows is the number of projects, set in index.html. More projects make the names smaller. */
+.sideways .name {
+  font-size: min(5vw, 62vh / var(--rows, 7));
+  line-height: 1.1;
+}
+
+/* Every picture sits in the same place, hidden */
+.sideways .shot {
+  position: absolute;
+  grid-column: auto;
+  left: var(--gut);
+  bottom: 6vh;
+  width: 34vw;
+  height: 50vh;
+  margin: 0;
+  pointer-events: none;
+  visibility: hidden;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path .7s var(--ease), visibility 0s .7s;
+}
+
+/* Show the one you point at, or the first one when you point at nothing */
+.sideways .list a:is(:hover, :focus-visible) .shot,
+.sideways .list:not(:has(a:hover, a:focus-visible)) li:first-child .shot {
+  visibility: visible;
+  clip-path: inset(0);
+  z-index: 1;
+  transition: clip-path .7s var(--ease);
+}
+
+/* Fade the other names */
+.sideways .list:has(a:hover, a:focus-visible) :is(.name, .kind) {
+  opacity: .28;
+}
+
+.sideways .list a:is(:hover, :focus-visible) :is(.name, .kind) {
+  opacity: 1;
+}
+
+.sideways .list :is(.name, .kind) {
+  transition: opacity .3s;
+}
+
+.sideways .list li:has(a:hover) {
+  border-color: var(--deep);
+}
+
+/* ========== 8. Outside work ========== */
+
+.sideways .outside .list {
+  grid-auto-rows: 12.6vh;
+}
+
+.sideways .outside .name {
+  font-size: min(5vw, 8.86vh);
+}
+
+.sideways .drawing {
+  position: relative;
+  top: 0;
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  width: 34vw;
+  margin: 4vh 0;
+  box-shadow: none;
+}
+
+.sideways .drawing canvas {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.sideways .outside .about-side p {
+  order: 1;
+}
+
+.sideways .outside .more {
+  margin: 0;
+  align-self: flex-start;
+}
+
+/* ========== 9. Contact ========== */
+
+.sideways .contact {
+  width: var(--w);
+  box-shadow: 1px 0 var(--deep);
+  padding: 6vh var(--gut) 4vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.sideways .contact ul {
+  margin: 22px 0 0;
+}
+
+.sideways .mail {
+  font-size: min(var(--w) * .19, 42vh);
+  line-height: 1;
+}

@@ -3,20 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Name on the browser tab, then what search results and shared links show -->
   <title>1973 Datsun 240Z restoration | Gabe Paier</title>
   <meta name="description" content="A complete rebuild: engine, wiring, interior and bodywork.">
   <meta property="og:title" content="1973 Datsun 240Z restoration | Gabe Paier">
   <meta property="og:description" content="A complete rebuild: engine, wiring, interior and bodywork.">
   <meta property="og:image" content="https://gabepaier.com/assets/datsun-finished.jpg">
+
+  <!-- Icon, fonts and styles -->
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&family=Instrument+Serif&display=swap">
-  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/menu.css">
+  <link rel="stylesheet" href="../css/pages.css">
+
+  <!-- Scripts. "defer" means they wait until the page has loaded. -->
   <script src="../js/site.js" defer></script>
 </head>
+
 <body>
+
 <a class="skip" href="#main">Skip to content</a>
+
+<!-- ========== Side bar and menu ==========
+  These are the same on every page. If you change a link here, change it on the other pages too. -->
 <div class="rail">
   <button class="burger" type="button" aria-label="Open menu" aria-haspopup="dialog"><i></i><i></i></button>
   <span class="where" aria-hidden="true">Projects</span>
@@ -24,6 +37,7 @@
   <a class="cv" href="../Gabriel_Paier_Resume.pdf">Resume</a>
   <span class="done"></span>
 </div>
+
 <dialog class="menu" aria-label="Menu">
   <nav>
     <a href="../index.html#top" style="--i:0"><span>Home</span></a>
@@ -33,34 +47,63 @@
     <a href="../index.html#outside" style="--i:4"><span>Outside work</span></a>
     <a href="../index.html#contact" style="--i:5"><span>Contact</span></a>
   </nav>
-  <p><a href="mailto:gpaier@pm.me">gpaier@pm.me</a><a href="https://www.linkedin.com/in/gabriel-paier/">LinkedIn</a><a href="../Gabriel_Paier_Resume.pdf">Resume (PDF)</a></p>
+  <p>
+    <a href="mailto:gpaier@pm.me">gpaier@pm.me</a>
+    <a href="https://www.linkedin.com/in/gabriel-paier/">LinkedIn</a>
+    <a href="../Gabriel_Paier_Resume.pdf">Resume (PDF)</a>
+  </p>
   <button class="shut" type="button">Close</button>
 </dialog>
+
+<!-- Without JavaScript the menu cannot open, so hide its button -->
 <noscript><style>.burger { visibility: hidden; }</style></noscript>
+
+<!-- ========== Project ========== -->
 <main id="main" class="case" data-name="Projects">
   <h1>1973 Datsun 240Z restoration</h1>
   <p class="lede">A complete rebuild: engine, wiring, interior and bodywork.</p>
+
+  <!-- First thing you see: a photo, a logo or a number -->
   <div class="lead pair">
-<figure><img src="../assets/datsun-primer.jpg" alt="Datsun 240Z in grey primer with a bare hood"><figcaption>In primer, 2019</figcaption></figure>
-<figure><img src="../assets/datsun-finished.jpg" alt="The same Datsun 240Z finished in deep metallic blue"><figcaption>Painted and on the road</figcaption></figure>
-</div>
+    <figure>
+      <img src="../assets/datsun-primer.jpg" alt="Datsun 240Z in grey primer with a bare hood">
+      <figcaption>In primer, 2019</figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/datsun-finished.jpg" alt="The same Datsun 240Z finished in deep metallic blue">
+      <figcaption>Painted and on the road</figcaption>
+    </figure>
+  </div>
+
+  <!-- Facts on the left (dt is the label, dd the answer), text on the right -->
   <div class="story">
     <dl>
       <dt>Type</dt><dd>Personal project</dd>
       <dt>Car</dt><dd>1973 Datsun 240Z</dd>
       <dt>Work</dt><dd>Engine, wiring, interior, welding, paint prep</dd>
     </dl>
+
     <div>
-<h2>The project</h2>
-<p>I bought this 1973 Datsun 240Z with my own money and restored it from the ground up. It needed everything except major bodywork, and I did nearly every part of the job myself.</p>
-<p>I spent two years teaching myself engines and wiring. The car has been my passion project for about eight years.</p>
-<h2>What it taught me</h2>
-<p>Patience, precision, and how much each system in a machine depends on the others. It has been a labor of love, with some frustration along the way.</p>
+      <h2>The project</h2>
+      <p>I bought this 1973 Datsun 240Z with my own money and restored it from the ground up. It needed everything except major bodywork, and I did nearly every part of the job myself.</p>
+      <p>I spent two years teaching myself engines and wiring. The car has been my passion project for about eight years.</p>
+
+      <h2>What it taught me</h2>
+      <p>Patience, precision, and how much each system in a machine depends on the others. It has been a labor of love, with some frustration along the way.</p>
     </div>
   </div>
+
+  <!-- The build, in order. Each step has a title, a date, a sentence and one or two rows of photos.
+    To add a photo, copy an <img> line and set "r" to its width divided by its height. -->
   <div class="build">
     <div class="step">
-      <div class="step-text"><h2>Stripped down</h2><div><p class="when">April 2019</p><p>I took the interior out, cut away the rust in the floorboards and welded in new metal.</p></div></div>
+      <div class="step-text">
+        <h2>Stripped down</h2>
+        <div>
+          <p class="when">April 2019</p>
+          <p>I took the interior out, cut away the rust in the floorboards and welded in new metal.</p>
+        </div>
+      </div>
       <div class="strip">
         <div class="row">
           <img src="../assets/datsun/yard.jpg" alt="The 240Z in a gravel yard with its doors and front panels off" width="900" height="1200" style="--r:0.75" loading="lazy">
@@ -70,8 +113,15 @@
         </div>
       </div>
     </div>
+
     <div class="step">
-      <div class="step-text"><h2>Ready for paint</h2><div><p class="when">Spring 2019</p><p>Months of sanding, priming and masking to get the body ready for new paint.</p></div></div>
+      <div class="step-text">
+        <h2>Ready for paint</h2>
+        <div>
+          <p class="when">Spring 2019</p>
+          <p>Months of sanding, priming and masking to get the body ready for new paint.</p>
+        </div>
+      </div>
       <div class="strip">
         <div class="row">
           <img src="../assets/datsun/hood.jpg" alt="The hood sanded through to older layers of paint" width="900" height="1200" style="--r:0.75" loading="lazy">
@@ -81,8 +131,15 @@
         </div>
       </div>
     </div>
+
     <div class="step">
-      <div class="step-text"><h2>Back together</h2><div><p class="when">August to December 2019</p><p>With fresh paint on, the car went back together, with the whole interior overhauled.</p></div></div>
+      <div class="step-text">
+        <h2>Back together</h2>
+        <div>
+          <p class="when">August to December 2019</p>
+          <p>With fresh paint on, the car went back together, with the whole interior overhauled.</p>
+        </div>
+      </div>
       <div class="strip">
         <div class="row">
           <img src="../assets/datsun/engine.jpg" alt="The straight-six engine in a freshly painted blue engine bay" width="1200" height="900" style="--r:1.33" loading="lazy">
@@ -91,8 +148,15 @@
         </div>
       </div>
     </div>
+
     <div class="step">
-      <div class="step-text"><h2>Engine rebuild</h2><div><p class="when">2020 to 2022</p><p>Then the engine came back out for a full rebuild, with new pistons and connecting rods. I also traced and repaired the wiring from fifty-year-old diagrams.</p></div></div>
+      <div class="step-text">
+        <h2>Engine rebuild</h2>
+        <div>
+          <p class="when">2020 to 2022</p>
+          <p>Then the engine came back out for a full rebuild, with new pistons and connecting rods. I also traced and repaired the wiring from fifty-year-old diagrams.</p>
+        </div>
+      </div>
       <div class="strip">
         <div class="row">
           <img src="../assets/datsun/pistons.jpg" alt="New pistons and connecting rods laid out on a counter" width="1200" height="900" style="--r:1.33" loading="lazy">
@@ -108,7 +172,17 @@
     </div>
   </div>
 </main>
-<a class="next" data-name="Projects" href="noaa-edna-sampler.html">Next project<h2>Environmental DNA sampler for NOAA</h2></a>
-<footer class="foot" data-name="Projects"><a href="../index.html#projects">All projects</a><a href="mailto:gpaier@pm.me">gpaier@pm.me</a><a href="https://www.linkedin.com/in/gabriel-paier/">LinkedIn</a></footer>
+
+<!-- ========== Bottom of the page ========== -->
+<a class="next" data-name="Projects" href="noaa-edna-sampler.html">
+  Next project
+  <h2>Environmental DNA sampler for NOAA</h2>
+</a>
+
+<footer class="foot" data-name="Projects">
+  <a href="../index.html#projects">All projects</a>
+  <a href="mailto:gpaier@pm.me">gpaier@pm.me</a>
+  <a href="https://www.linkedin.com/in/gabriel-paier/">LinkedIn</a>
+</footer>
 </body>
 </html>

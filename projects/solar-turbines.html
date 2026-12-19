@@ -3,20 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Name on the browser tab, then what search results and shared links show -->
   <title>Supplier development at Solar Turbines | Gabe Paier</title>
   <meta name="description" content="Finding, auditing and developing the suppliers behind gas turbine parts.">
   <meta property="og:title" content="Supplier development at Solar Turbines | Gabe Paier">
   <meta property="og:description" content="Finding, auditing and developing the suppliers behind gas turbine parts.">
   <meta property="og:image" content="https://gabepaier.com/assets/datsun-finished.jpg">
+
+  <!-- Icon, fonts and styles -->
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&family=Instrument+Serif&display=swap">
-  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/menu.css">
+  <link rel="stylesheet" href="../css/pages.css">
+
+  <!-- Scripts. "defer" means they wait until the page has loaded. -->
   <script src="../js/site.js" defer></script>
 </head>
+
 <body>
+
 <a class="skip" href="#main">Skip to content</a>
+
+<!-- ========== Side bar and menu ==========
+  These are the same on every page. If you change a link here, change it on the other pages too. -->
 <div class="rail">
   <button class="burger" type="button" aria-label="Open menu" aria-haspopup="dialog"><i></i><i></i></button>
   <span class="where" aria-hidden="true">Projects</span>
@@ -24,6 +37,7 @@
   <a class="cv" href="../Gabriel_Paier_Resume.pdf">Resume</a>
   <span class="done"></span>
 </div>
+
 <dialog class="menu" aria-label="Menu">
   <nav>
     <a href="../index.html#top" style="--i:0"><span>Home</span></a>
@@ -33,14 +47,29 @@
     <a href="../index.html#outside" style="--i:4"><span>Outside work</span></a>
     <a href="../index.html#contact" style="--i:5"><span>Contact</span></a>
   </nav>
-  <p><a href="mailto:gpaier@pm.me">gpaier@pm.me</a><a href="https://www.linkedin.com/in/gabriel-paier/">LinkedIn</a><a href="../Gabriel_Paier_Resume.pdf">Resume (PDF)</a></p>
+  <p>
+    <a href="mailto:gpaier@pm.me">gpaier@pm.me</a>
+    <a href="https://www.linkedin.com/in/gabriel-paier/">LinkedIn</a>
+    <a href="../Gabriel_Paier_Resume.pdf">Resume (PDF)</a>
+  </p>
   <button class="shut" type="button">Close</button>
 </dialog>
+
+<!-- Without JavaScript the menu cannot open, so hide its button -->
 <noscript><style>.burger { visibility: hidden; }</style></noscript>
+
+<!-- ========== Project ========== -->
 <main id="main" class="case" data-name="Projects">
   <h1>Supplier development at Solar Turbines</h1>
   <p class="lede">Finding, auditing and developing the suppliers behind gas turbine parts.</p>
-  <div class="lead panel"><span class="num">$1.6M</span><span>saved by fixing yield on a turbine sliding ring</span></div>
+
+  <!-- First thing you see: a photo, a logo or a number -->
+  <div class="lead panel">
+    <span class="num">$1.6M</span>
+    <span>saved by fixing yield on a turbine sliding ring</span>
+  </div>
+
+  <!-- Facts on the left (dt is the label, dd the answer), text on the right -->
   <div class="story">
     <dl>
       <dt>Company</dt><dd>Solar Turbines, a Caterpillar company</dd>
@@ -49,25 +78,43 @@
       <dt>Methods</dt><dd>Supplier audits, PPAP, root cause analysis, GD&amp;T, Windchill</dd>
       <dt>Certification</dt><dd>Lean Six Sigma Black Belt</dd>
     </dl>
+
     <div>
-<h2>The problem</h2>
-<p>Gas turbines depend on outside suppliers, both to make new parts and to restore worn ones. When a supplier cannot hold the process, good parts are scrapped and engines wait.</p>
-<h2>Choosing suppliers</h2>
-<p>I spent two weeks in China auditing three suppliers, then presented my findings and recommendations to leadership. I selected the suppliers to partner with and now manage those relationships, with regular site visits to keep quality and pace on track.</p>
-<h2>Improving parts</h2>
-<ul><li>Wrote a quality improvement plan and production part approval (PPAP) to fix a supplier&rsquo;s nonconforming turbine sliding rings.</li>
-<li>Built and analyzed repair yield data from six suppliers to find root causes, so leadership could rank future repair programs by how much money each would save.</li>
-<li>Challenged the radiographic inspection requirements in a manufacturing plan to make the process simpler.</li>
-<li>Changed more than 10 drawings with design engineers, using GD&amp;T and machining knowledge to make parts easier to produce.</li>
-<li>Took apart and rebuilt a full Titan turbine engine to learn how the parts interact and fail.</li></ul>
-<h2>The result</h2>
-<ul><li>$1.6M saved through higher yield on the sliding ring.</li>
-<li>$370K saved in one quarter from the simpler inspection.</li>
-<li>5 to 15% lower cost per part on the changed drawings.</li></ul>
+      <h2>The problem</h2>
+      <p>Gas turbines depend on outside suppliers, both to make new parts and to restore worn ones. When a supplier cannot hold the process, good parts are scrapped and engines wait.</p>
+
+      <h2>Choosing suppliers</h2>
+      <p>I spent two weeks in China auditing three suppliers, then presented my findings and recommendations to leadership. I selected the suppliers to partner with and now manage those relationships, with regular site visits to keep quality and pace on track.</p>
+
+      <h2>Improving parts</h2>
+      <ul>
+        <li>Wrote a quality improvement plan and production part approval (PPAP) to fix a supplier’s nonconforming turbine sliding rings.</li>
+        <li>Built and analyzed repair yield data from six suppliers to find root causes, so leadership could rank future repair programs by how much money each would save.</li>
+        <li>Challenged the radiographic inspection requirements in a manufacturing plan to make the process simpler.</li>
+        <li>Changed more than 10 drawings with design engineers, using GD&amp;T and machining knowledge to make parts easier to produce.</li>
+        <li>Took apart and rebuilt a full Titan turbine engine to learn how the parts interact and fail.</li>
+      </ul>
+
+      <h2>The result</h2>
+      <ul>
+        <li>$1.6M saved through higher yield on the sliding ring.</li>
+        <li>$370K saved in one quarter from the simpler inspection.</li>
+        <li>5 to 15% lower cost per part on the changed drawings.</li>
+      </ul>
     </div>
   </div>
 </main>
-<a class="next" data-name="Projects" href="redwire-space.html">Next project<h2>Lunar Gateway solar array hardware</h2></a>
-<footer class="foot" data-name="Projects"><a href="../index.html#projects">All projects</a><a href="mailto:gpaier@pm.me">gpaier@pm.me</a><a href="https://www.linkedin.com/in/gabriel-paier/">LinkedIn</a></footer>
+
+<!-- ========== Bottom of the page ========== -->
+<a class="next" data-name="Projects" href="redwire-space.html">
+  Next project
+  <h2>Lunar Gateway solar array hardware</h2>
+</a>
+
+<footer class="foot" data-name="Projects">
+  <a href="../index.html#projects">All projects</a>
+  <a href="mailto:gpaier@pm.me">gpaier@pm.me</a>
+  <a href="https://www.linkedin.com/in/gabriel-paier/">LinkedIn</a>
+</footer>
 </body>
 </html>
