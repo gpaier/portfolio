@@ -129,6 +129,11 @@
   margin-top: 8px;
 }
 
+/* A photo between the paragraphs */
+.story figure {
+  margin-top: 24px;
+}
+
 /* ========== 3. Photos ========== */
 
 /* Parts: three square photos with captions (Machining) */

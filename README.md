@@ -105,5 +105,8 @@ anyone can read them on GitHub.
 The NOAA emblem, UCSB seal, Solar Turbines logo and Redwire logo belong to those organizations. They are here only to
 show who a project was for and where Gabe studied.
 
-The photos in `assets/redwire/` are public images from NASA and the Canadian Space Agency. Each needs its credit
-underneath, and the page ends with a list of sources.
+The photos in `assets/redwire/` are public images from NASA and the Canadian Space Agency, except one. Each needs its
+credit underneath, and the page ends with a list of sources.
+
+The exception is `test-structure.jpg`, by Noah Webb for Fast Company. It needs written permission before it goes
+online.
