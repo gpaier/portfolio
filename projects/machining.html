@@ -7,7 +7,7 @@
   <meta name="description" content="From a hand-machined air motor to G-code on a Haas mill.">
   <meta property="og:title" content="Manual and CNC machining | Gabe Paier">
   <meta property="og:description" content="From a hand-machined air motor to G-code on a Haas mill.">
-  <meta property="og:image" content="https://gabepaier.com/assets/datsun-finished.jpg">
+  <meta property="og:image" content="https://gabepaier.com/assets/haas-cutting.jpg">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,17 +44,24 @@
   <div class="story">
     <dl>
       <dt>Where</dt><dd>UC Santa Barbara</dd>
-      <dt>Machines</dt><dd>Manual mills, lathes, bandsaws, Haas mini mill</dd>
-      <dt>Software</dt><dd>SolidWorks CAM</dd>
+      <dt>Machines</dt><dd>Manual mills, lathes, bandsaws, Haas Desktop Mill</dd>
+      <dt>Software</dt><dd>HSMWorks for SolidWorks, FlashCut</dd>
       <dt>Training</dt><dd>40-hour GD&amp;T class</dd>
     </dl>
     <div>
 <h2>Air motor</h2>
 <p>I made a compressed air motor from engineering drawings on manual mills and lathes. It held tolerances within 0.0010 inch and ran at 8,000 RPM.</p>
 <h2>CNC</h2>
-<p>I then learned CAD/CAM on Haas mini mills, writing G-code by hand and generating it in SolidWorks CAM.</p>
-
+<p>I then took a CAD/CAM class on a Haas Desktop Mill, a compact three-axis machine that runs the same system as Haas’s larger mills.</p>
+<p>I started by writing G-code by hand and checking it in FlashCut, then moved to generating it with HSMWorks in SolidWorks. Knowing how to write it makes it much easier to spot errors in the code the software produces.</p>
+<h2>From drawing to part</h2>
+<ul><li>Set the work zero at the corner of the stock, to match the machine.</li><li>Chose the tools, speeds, feeds, cut depths and toolpaths.</li><li>Ran a stock simulation to check every cut.</li><li>Ran the program in graphics on the Haas, then milled the part.</li></ul>
     </div>
+  </div>
+  <div class="parts">
+<figure><img src="../assets/part-hex.jpg" alt="Small machined block with a raised hexagon, a drilled hole and a rounded pocket"><figcaption>Facing, a raised hexagon, a pocket and a drilled hole, all in one program.</figcaption></figure>
+<figure><img src="../assets/part-fit.jpg" alt="Two machined blocks, one with a square boss and one with the matching pocket"><figcaption>Two parts made to fit tight. I cut the pocket too small, measured, then adjusted the offset until they fit just right.</figcaption></figure>
+<figure><img src="../assets/part-dome.jpg" alt="Square machined block with a smooth, round hollow"><figcaption>An inverted dome, finished with a spiral pass. It had to take under 10 minutes, so I balanced surface finish against cutting time.</figcaption></figure>
   </div>
 </main>
 <a class="next" data-name="Projects" href="solar-turbines.html">Next project<h2>Supplier development at Solar Turbines</h2></a>

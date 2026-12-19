@@ -23,6 +23,11 @@ Plain HTML, CSS and one small script. No build step, no libraries.
 ## Add a photo
 
 Put it in `assets/`, then copy an `<img>` inside `<div class="photos">` in `outside-work.html`.
+
+For the Datsun build photos, put it in `assets/datsun/` and copy an `<img>` inside a `<div class="row">`
+in `projects/datsun-240z.html`. Set `--r` to the photo's width divided by its height.
+
+Phone photos can contain the place they were taken. Remove the location before adding one.
 Add `class="wide"` to make it take two thirds of a row.
 
 ## Add a passion
