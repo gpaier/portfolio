@@ -65,8 +65,8 @@
   align-items: baseline;
 }
 
-.sideways .hero h1 {
-  font-size: min(var(--w) * .277, 60vh);
+.sideways .hero-name {
+  font-size: min(var(--w) * .17, 37vh);
 }
 
 /* ========== 3. About ========== */
@@ -374,6 +374,6 @@
 }
 
 .sideways .mail {
-  font-size: min(var(--w) * .19, 42vh);
+  font-size: min(var(--w) * .105, 23vh);
   line-height: 1;
 }

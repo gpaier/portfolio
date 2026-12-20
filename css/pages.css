@@ -57,6 +57,48 @@
   max-height: 380px;
 }
 
+/* First place (NOAA): a huge number, and a trophy that draws itself when js/site.js adds .seen */
+.win {
+  display: grid;
+  grid-template: 1fr auto / 1fr auto;
+  gap: 18px 24px;
+}
+
+.win .num {
+  font-size: clamp(150px, 20vw, 380px);
+  line-height: .74;
+  align-self: center;
+}
+
+.win svg {
+  grid-area: 1 / 2 / span 2;
+  align-self: center;
+  width: clamp(150px, 23vw, 440px);
+  fill: none;
+  stroke: var(--sage);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.motion .win path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.8s .3s var(--ease);
+}
+
+/* The star, then the shine, come last */
+.motion .win path:nth-of-type(8) {
+  transition-delay: .9s;
+}
+
+.motion .win path:last-of-type {
+  transition-delay: 1.3s;
+}
+
+.motion .win.seen path {
+  stroke-dashoffset: 0;
+}
+
 .pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -597,7 +639,7 @@
 /* ========== 6. Phones ========== */
 
 @media (max-width: 640px) {
-  .story, .pair, .parts, .step-text, .fixes, .passion, .photos {
+  .story, .pair, .parts, .step-text, .fixes, .passion, .photos, .split {
     grid-template-columns: 1fr;
   }
 

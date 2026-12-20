@@ -24,6 +24,8 @@
   <!-- Scripts. "defer" means they wait until the page has loaded. -->
   <script src="js/site.js" defer></script>
   <script src="js/sideways.js" defer></script>
+  <script src="js/shapes.js" defer></script>
+  <script src="js/hero.js" defer></script>
   <script src="js/drawing.js" defer></script>
   <script src="js/sketches.js" defer></script>
 </head>
@@ -88,7 +90,11 @@
           <span>Based in San Diego, California</span>
           <span>Scroll <svg aria-hidden="true"><use href="#arrow"/></svg></span>
         </div>
-        <h1 class="rise"><span>Gabe Paier</span></h1>
+        <!-- Your name, with a gas turbine that runs beside it (js/hero.js) -->
+        <div class="hero-name">
+          <h1 class="rise"><span>Gabe Paier</span></h1>
+          <canvas role="img" aria-label="Line drawing of a gas turbine with part of its casing cut away. The blades spin and air moves through it."></canvas>
+        </div>
       </header>
 
       <main id="main" tabindex="-1">
@@ -101,15 +107,15 @@
             </figure>
           </div>
           <div class="about-main">
-            <p class="hello" data-lines>Hi, I’m Gabe, a mechanical engineer and gear head who loves hands-on work. So far that has meant space hardware, gas turbines, a camping stove and a 1973 Datsun.</p>
+            <p class="hello" data-lines>Hi, I’m Gabe, a mechanical engineer and gearhead who loves hands-on work. So far, that has meant space hardware, gas turbines, a camping stove, and a 1973 Datsun 240Z.</p>
             <div class="about-foot">
               <div>
                 <h3>At work</h3>
-                <p>I’m a Supplier Technical Engineer at Solar Turbines, helping suppliers in six countries make better parts. I like solving problems on the shop floor, with the people who make the parts and the people who use them.</p>
+                <p>I’m a Supplier Technical Engineer at Solar Turbines, helping manufacturers in six countries make better parts. I like solving problems on the shop floor, with the people who build them and the people who use them.</p>
               </div>
               <div>
                 <h3>Outside work</h3>
-                <p>I climb, sail, surf and scuba dive. My friends and I once made an impromptu trip to Ecuador to climb Cotopaxi, a 19,347&nbsp;ft active volcano.</p>
+                <p>I climb, sail, surf, ski, mountaineer, and scuba dive. My friends and I once made an impromptu trip to Ecuador to climb Cotopaxi, a 19,347&nbsp;ft active volcano.</p>
               </div>
               <a class="more" href="outside-work.html">More about me <svg aria-hidden="true"><use href="#arrow"/></svg></a>
             </div>
@@ -136,7 +142,7 @@
               <canvas class="sketch" data-sketch="turbine" aria-hidden="true"></canvas>
             </div>
             <div class="what">
-              <p>I audit, choose and develop new suppliers, including in China. I started here as an intern.</p>
+              <p>I audit, choose and develop new suppliers across the globe, including in China.</p>
               <span class="go">See my work <svg aria-hidden="true"><use href="#arrow"/></svg></span>
             </div>
           </a>

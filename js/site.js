@@ -109,7 +109,7 @@ const watcher = new IntersectionObserver(entries => {
   }
 }, { threshold: .1 });
 
-document.querySelectorAll('.rise, .unveil, [data-lines]').forEach(element => watcher.observe(element));
+document.querySelectorAll('.rise, .unveil, .win, [data-lines]').forEach(element => watcher.observe(element));
 
 // Brings a paragraph in one line at a time, then puts the plain text back
 function revealByLine(paragraph) {

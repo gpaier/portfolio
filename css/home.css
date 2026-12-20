@@ -55,9 +55,23 @@ html:not(.sideways) .hero svg {
   margin-left: -3px;
 }
 
-/* Your name, sized to fill the width */
+/* Your name and the turbine. On a phone the turbine is above your name, on bigger screens it is beside it. */
+.hero-name {
+  flex: 1;
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.hero canvas {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  margin: 18px 0;
+}
+
+/* Your name, on two lines on a phone */
 .hero h1 {
-  font-size: 54vw;
+  font-size: 38vw;
   line-height: .74;
   letter-spacing: -.045em;
   margin-left: -.03em;
@@ -471,12 +485,12 @@ html:not(.sideways) .outside .list a {
   padding: 10px 0;
 }
 
-/* Email address, sized to fill the width */
+/* Email address */
 .mail {
   display: block;
   width: max-content;
   max-width: 100%;
-  font: 400 calc(var(--w) * .186)/1.1 var(--serif);
+  font: 400 calc(var(--w) * .13)/1.1 var(--serif);
   letter-spacing: -.04em;
   text-decoration: none;
 }
@@ -492,8 +506,26 @@ html:not(.sideways) .outside .list a {
     grid-template-columns: 1fr 1fr;
   }
 
+  /* The size of your name is set here, so the turbine can use it too */
+  .hero-name {
+    flex: none;
+    flex-direction: row;
+    align-items: center;
+    gap: 3.5vw;
+    font-size: calc(var(--w) * .17);
+  }
+
   .hero h1 {
-    font-size: calc(var(--w) * .277);
+    font-size: 1em;
+    white-space: nowrap;
+  }
+
+  /* As tall as the letters in your name, from the top of the "b" to the bottom. 1em is the font size. */
+  .hero canvas {
+    height: .75em;
+    margin: -.1em 0;
+    position: relative;
+    top: -.025em;
   }
 
   .list a {

@@ -12,6 +12,7 @@
     { points }              a line through [across, down] points
     { points, solid }       the same, but it also hides whatever is behind it
     { points, faint }       a lighter line
+    { points, bright }      a thicker, whiter line
 
   1. Drawings
   2. Showing them
@@ -21,7 +22,7 @@
 
 const sketches = {
 
-  // Solar Turbines: a gas turbine from the side, cut in half, with its blades spinning
+  // Solar Turbines: a gas turbine from the side, cut in half, with its blades spinning and air moving through
   turbine(t) {
     const HOUSING = [[-1, .56], [-.78, .44], [-.1, .35], [.02, .5], [.3, .5], [.42, .4], [.76, .48], [1, .6]];
     const CORE = [[-.72, .18], [-.08, .26], [.04, .2], [.3, .2], [.42, .26], [.74, .26], [.92, .07], [1, .07]];
@@ -67,14 +68,30 @@ const sketches = {
         lines.push({ points: [[left, tall * Math.cos(angle - twist)], [right, tall * Math.cos(angle + twist)]], faint: true });
       }
     }
+
+    // Air: short streaks that move from left to right between the core and the housing, above and below the flame
+    const PATH = [[-1, .08], [-.76, .18], ...CORE];   // the core, with a smooth way in around the nose
+    const along = part => -1 + 2 * part + .1 * Math.sin(part * Math.PI * 2);   // slower in the middle, where it is squeezed
+    const LANES = [.16, .31, .69, .84];   // 0 is at the core, 1 is at the housing
+    for (const side of [-1, 1]) {
+      LANES.forEach((lane, row) => {
+        for (let n = 0; n < 5; n++) {
+          const front = ((n + row * .382 + (side > 0 ? .2 : 0)) / 5 + t * .42) % 1;
+          const streak = Array.from({ length: 9 }, (_, i) => along(front * 1.07 - .07 * i / 8)).map(x => Math.min(1, Math.max(-1, x)));
+          lines.push({ points: streak.map(x => [x, side * (at(PATH, x) + lane * (at(HOUSING, x) - at(PATH, x)))]), bright: true });
+        }
+      });
+    }
     return lines;
   },
 
-  // Redwire: a solar wing that unrolls from its roll, then sways a little
+  // Redwire: a solar wing that unrolls until only a slim tube is left at the end, then sways a little
   wing(t) {
-    const part = Math.min(1, Math.max(0, (t - .25) / 2.8));
-    const open = .12 + 1.6 * part * part * (3 - 2 * part);   // how much has unrolled
-    const roll = .045 + .075 * (1 - open / 1.72);            // the roll gets thinner as it goes
+    const part = Math.min(1, Math.max(0, (t - .2) / 1.8));   // 1.8 is how many seconds it takes
+    const done = part * part * (3 - 2 * part);               // 0 is rolled up, 1 is fully open
+    const open = .12 + 1.6 * done;                           // how far out the end has moved
+    const tube = .013;                                       // the tube the blanket is rolled around
+    const roll = Math.sqrt(tube ** 2 + (.15 ** 2 - tube ** 2) * (1 - done));   // shrinks like a roll of paper
     const half = .46;                                        // half the width of the wing
     const lines = [];
 
@@ -97,7 +114,7 @@ const sketches = {
     // The two booms that push it open
     for (const side of [-half, half]) lines.push({ points: straight(0, open, side) });
 
-    // The roll at the end: a long cylinder, with a spiral on the near end that turns as it unrolls
+    // The roll at the end: a long cylinder that shrinks down to the bare tube
     const rim = (angle, side) => place(open + roll * Math.cos(angle), side, roll + roll * Math.sin(angle));
     const circle = side => Array.from({ length: 33 }, (_, i) => rim(i / 32 * Math.PI * 2, side));
     const far = half * -1.06, close = half * 1.06;
@@ -106,14 +123,19 @@ const sketches = {
     lines.push({ points: circle(far), solid: true });
     lines.push({ points: [rim(edge, far), rim(edge, close), rim(edge + Math.PI, close), rim(edge + Math.PI, far)], solid: true });
     lines.push({ points: near, solid: true });
-    lines.push({
-      points: Array.from({ length: 41 }, (_, i) => {
-        const angle = i / 40 * Math.PI * 4 - open * 9;
-        const out = roll * (.2 + .7 * i / 40);
-        return place(open + out * Math.cos(angle), close, roll + out * Math.sin(angle));
-      }),
-      faint: true,
-    });
+
+    // The layers still on the roll, seen from the near end. They run out as the wing opens.
+    const layers = (roll - tube) / .044;
+    if (layers > .1) {
+      lines.push({
+        points: Array.from({ length: 81 }, (_, i) => {
+          const angle = (1 - i / 80) * layers * Math.PI * 2 - Math.PI / 2;
+          const out = tube + (roll - tube) * i / 80;
+          return place(open + out * Math.cos(angle), close, roll + out * Math.sin(angle));
+        }),
+        faint: true,
+      });
+    }
     return lines;
   },
 
@@ -193,12 +215,12 @@ function startSketch(canvas) {
     canvas.width = w * sharp;
     canvas.height = h * sharp;
     pen.setTransform(sharp, 0, 0, sharp, w * sharp / 2, h * sharp / 2);
-    pen.strokeStyle = getComputedStyle(canvas).color;
-    pen.lineWidth = 1.15;
+    const colors = getComputedStyle(canvas);
+    const ink = colors.color, white = colors.getPropertyValue('--paper');
     pen.lineJoin = pen.lineCap = 'round';
 
     const lines = draw(t);
-    lines.forEach(({ points, solid, faint }, i) => {
+    lines.forEach(({ points, solid, faint, bright }, i) => {
       // Each line starts a little after the one before it, and is drawn from one end to the other
       const drawn = Math.max(0, Math.min(1, (t - i / lines.length * .6) / .5));
       if (!drawn) return;
@@ -216,6 +238,8 @@ function startSketch(canvas) {
         pen.fill(path);
         pen.globalCompositeOperation = 'source-over';
       }
+      pen.strokeStyle = bright ? white : ink;
+      pen.lineWidth = bright ? 1.7 : 1.15;
       pen.globalAlpha = faint ? .6 : 1;
       pen.setLineDash(drawn < 1 ? [long * drawn, long + 1] : []);
       pen.stroke(path);

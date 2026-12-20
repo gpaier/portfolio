@@ -22,7 +22,7 @@
 
 const LINES = 26;
 const DOTS = 140;            // dots in each line
-const TURN = Math.PI * 2;    // one full circle, in radians
+// TURN, used below, is one full circle in radians. It comes from js/shapes.js.
 
 
 /* ========== 1. Shapes ========== */

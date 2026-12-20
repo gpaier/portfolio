@@ -18,6 +18,8 @@ To preview it, double-click `index.html`. Save a file, refresh the browser, and 
 | `css/pages.css` | Project pages and Outside work |
 | `js/site.js` | Menu, side bar, text that rises into place, and videos |
 | `js/sideways.js` | Sideways scrolling on the home page, and the Datsun photo that changes |
+| `js/hero.js` | Gas turbine that runs beside the name on the first screen |
+| `js/shapes.js` | The 3D tools that `hero.js` and `engine.js` are built with |
 | `js/drawing.js` | Line drawing in the Outside work section |
 | `js/sketches.js` | Line drawings that appear when you point at a job in Experience |
 | `js/board.js` | 3D board that turns as you scroll on the Microcontrollers page |
