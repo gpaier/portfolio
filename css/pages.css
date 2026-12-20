@@ -3,7 +3,7 @@
 
   1. Top of the page   title, summary and the first picture
   2. Story             facts on the left, text on the right
-  3. Photos            three layouts: parts, steps and photos
+  3. Photos            four layouts: parts, steps, photos and fixes
   4. Outside work      one block per passion
   5. Bottom            next project and contact links
   6. Phones            (640px and down) everything in one column
@@ -70,6 +70,34 @@
   object-fit: cover;
 }
 
+/* .model is a picture with labels drawn on it (PeakHeat). The text is larger on phones because the drawing shrinks. */
+.model {
+  background: var(--deep);
+  padding: 20px 10px;
+}
+
+.model svg {
+  display: block;
+  width: 100%;
+  max-height: 640px;
+}
+
+.model path {
+  fill: none;
+  stroke: var(--sage);
+}
+
+.model text {
+  fill: var(--paper);
+  font-size: 24px;
+}
+
+@media (min-width: 641px) {
+  .model text {
+    font-size: 17px;
+  }
+}
+
 .case figcaption {
   color: var(--soft);
   margin-top: 10px;
@@ -134,6 +162,63 @@
   margin-top: 24px;
 }
 
+/* Bar chart (PeakHeat): label, bar, number. Change 20 below if the biggest number changes. */
+.story .bars {
+  margin: 32px 0;
+  max-width: 38em;
+}
+
+.bars p {
+  font-weight: 600;
+}
+
+.story .bars ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 14px;
+}
+
+.bars li {
+  display: grid;
+  grid-template-columns: 8.5em 1fr 1.5em;
+  gap: 12px;
+  align-items: center;
+}
+
+.bars i {
+  height: 14px;
+  width: calc(var(--v) / 20 * 100%);
+  background: var(--green);
+  border-radius: 0 4px 4px 0;
+}
+
+.bars b {
+  font-weight: 400;
+  text-align: right;
+}
+
+/* A photo above the facts (Bolted joint) */
+.side img {
+  margin-bottom: 32px;
+}
+
+/* The turning board above the facts (Microcontrollers). js/board.js draws it. */
+.board {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  margin-bottom: 32px;
+}
+
+/* Tablets and wide screens: the board and the facts stay in view while you read */
+@media (min-width: 641px) and (min-height: 700px) {
+  .side {
+    position: sticky;
+    top: 84px;
+    align-self: start;
+  }
+}
+
 /* ========== 3. Photos ========== */
 
 /* Parts: three square photos with captions (Machining) */
@@ -152,6 +237,13 @@
 
 .parts figcaption {
   max-width: 26em;
+}
+
+/* Add .drawing for CAD pictures and diagrams: white behind them and nothing cropped (NOAA, PeakHeat) */
+.drawing img {
+  object-fit: contain;
+  background: #fff;
+  padding: 5%;
 }
 
 /*
@@ -174,9 +266,17 @@
   max-width: 38em;
 }
 
+.step p + p {
+  margin-top: 16px;
+}
+
+/* The small line above the text */
 .step .when {
   color: var(--soft);
-  margin-bottom: 6px;
+}
+
+.step .when + p {
+  margin-top: 6px;
 }
 
 .strip {
@@ -241,14 +341,62 @@
   grid-column: span 2;
 }
 
-/* A pair or a full photo inside a step (Redwire) */
-.step .pair, .step .full {
+/* Parts, a pair or a full photo inside a step (Redwire, NOAA) */
+.step .parts, .step .pair, .step .full, .step .split {
   margin-top: 28px;
+}
+
+.step .split {
+  min-height: clamp(240px, 30vw, 440px);
 }
 
 .step .pair img {
   height: auto;
   aspect-ratio: 3 / 2;
+}
+
+/* Fixes: problems and how they were solved, two to a row (NOAA). .views holds one or two pictures side by side. */
+.fixes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(36px, 4vw, 64px) 20px;
+  margin-top: 28px;
+}
+
+.views {
+  display: flex;
+  gap: 5%;
+  aspect-ratio: 2;
+  min-height: 0;
+  padding: 4% 5%;
+  background: #fff;
+}
+
+.views > * {
+  flex: 1;
+  min-height: 0;
+}
+
+.views figure {
+  display: flex;
+  flex-direction: column;
+}
+
+.views img {
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  object-fit: contain;
+}
+
+.views figcaption {
+  text-align: center;
+  margin-top: 6px;
+}
+
+.fixes h3 {
+  font-size: clamp(26px, 2vw, 36px);
+  margin: 18px 0 8px;
 }
 
 /* A video under the text of a step, as wide as the text column */
@@ -347,7 +495,7 @@
 /* ========== 6. Phones ========== */
 
 @media (max-width: 640px) {
-  .story, .pair, .parts, .step-text, .passion, .photos {
+  .story, .pair, .parts, .step-text, .fixes, .passion, .photos {
     grid-template-columns: 1fr;
   }
 

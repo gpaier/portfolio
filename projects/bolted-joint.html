@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Name on the browser tab, then what search results and shared links show -->
+  <title>Bolted joint | Gabe Paier</title>
+  <meta name="description" content="Two steel plates, joined with bolts and pulled until they came apart. It won highest strength-to-weight ratio.">
+  <meta property="og:title" content="Bolted joint | Gabe Paier">
+  <meta property="og:description" content="Two steel plates, joined with bolts and pulled until they came apart. It won highest strength-to-weight ratio.">
+  <meta property="og:image" content="https://gabepaier.com/assets/bolted-joint-award.jpg">
+
+  <!-- Icon, fonts and styles -->
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&family=Instrument+Serif&display=swap">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/menu.css">
+  <link rel="stylesheet" href="../css/pages.css">
+
+  <!-- Scripts. "defer" means they wait until the page has loaded. -->
+  <script src="../js/site.js" defer></script>
+</head>
+
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ========== Side bar and menu ==========
+  These are the same on every page. If you change a link here, change it on the other pages too. -->
+<div class="rail">
+  <button class="burger" type="button" aria-label="Open menu" aria-haspopup="dialog"><i></i><i></i></button>
+  <span class="where" aria-hidden="true">Projects</span>
+  <a class="home" href="../index.html#top">Gabe Paier</a>
+  <a class="cv" href="../Gabriel_Paier_Resume.pdf">Resume</a>
+  <span class="done"></span>
+</div>
+
+<dialog class="menu" aria-label="Menu">
+  <nav>
+    <a href="../index.html#top" style="--i:0"><span>Home</span></a>
+    <a href="../index.html#about" style="--i:1"><span>About</span></a>
+    <a href="../index.html#experience" style="--i:2"><span>Experience</span></a>
+    <a href="../index.html#projects" style="--i:3"><span>Projects</span></a>
+    <a href="../index.html#outside" style="--i:4"><span>Outside work</span></a>
+    <a href="../index.html#contact" style="--i:5"><span>Contact</span></a>
+  </nav>
+  <p>
+    <a href="mailto:gpaier@pm.me">gpaier@pm.me</a>
+    <a href="https://www.linkedin.com/in/gabriel-paier/">LinkedIn</a>
+    <a href="../Gabriel_Paier_Resume.pdf">Resume (PDF)</a>
+  </p>
+  <button class="shut" type="button">Close</button>
+</dialog>
+
+<!-- Without JavaScript the menu cannot open, so hide its button -->
+<noscript><style>.burger { visibility: hidden; }</style></noscript>
+
+<!-- ========== Project ========== -->
+<main id="main" class="case" data-name="Projects">
+  <h1>Bolted joint</h1>
+  <p class="lede">Two steel plates, joined with bolts and pulled until they came apart.</p>
+
+  <!-- First thing you see: a drawing of the joint from the side. It is an SVG: x and y are positions inside the viewBox. -->
+  <figure class="lead model">
+    <svg viewBox="0 30 700 310" style="max-height: 460px" role="img" aria-label="Side view of two overlapping steel plates held by a bolt. The bolt squeezes the plates together, the plates are pulled in opposite directions, and friction between them resists the pull.">
+      <!-- Plates, then the bolt -->
+      <g fill="#bbc8b4">
+        <rect x="90" y="144" width="350" height="40"/>
+        <rect x="260" y="187" width="350" height="40"/>
+      </g>
+      <g fill="#f7f8f4" stroke="#1a2416" stroke-width="2">
+        <rect x="339" y="142" width="22" height="114"/>
+        <rect x="324" y="124" width="52" height="20"/>
+        <rect x="324" y="227" width="52" height="20"/>
+      </g>
+      <!-- Arrows: clamping force from above and below, then the pull on each side, then the line to "Friction" -->
+      <path d="M350 72v40m-7 -10l7 10l7 -10 M350 306v-40m-7 10l7 -10l7 10 M82 164h-54m10 -7l-10 7l10 7 M618 207h54m-10 -7l10 7l-10 7 M434 183l56 -50"/>
+      <text x="350" y="60" text-anchor="middle">Clamping force</text>
+      <text x="55" y="142" text-anchor="middle">Pull</text>
+      <text x="645" y="185" text-anchor="middle">Pull</text>
+      <text x="496" y="131">Friction</text>
+    </svg>
+  </figure>
+
+  <!-- Photo and facts on the left (dt is the label, dd the answer), text on the right -->
+  <div class="story">
+    <div class="side">
+      <img src="../assets/bolted-joint-award.jpg" alt="Green plaque that reads: Highest strength to weight ratio, UCSB Engineering, ME 156B, Winter 2025" width="780" height="780" loading="lazy">
+      <dl>
+        <dt>Type</dt><dd>Team project for ME 156B, UC Santa Barbara</dd>
+        <dt>When</dt><dd>Winter 2025</dd>
+        <dt>Award</dt><dd>Highest strength-to-weight ratio</dd>
+      </dl>
+    </div>
+
+    <div>
+      <h2>The challenge</h2>
+      <p>Join two steel plates with fasteners, then pull on them until the joint fails. The best joint is the one that holds the most for its weight.</p>
+
+      <h2>What I did</h2>
+      <p>My idea was to use smaller bolts than the competition and tighten them to a much higher torque. A teammate helped me build it.</p>
+
+      <h2>Why it worked</h2>
+      <p>The tighter a bolt is, the harder it squeezes the plates together, and the more friction there is between them. That friction resists the pull before the bolts have to. So more torque made the joint stronger without adding any weight, and smaller bolts took weight away.</p>
+
+      <h2>The result</h2>
+      <p>We won the award for the highest strength-to-weight ratio.</p>
+    </div>
+  </div>
+</main>
+
+<!-- ========== Bottom of the page ========== -->
+<a class="next" data-name="Projects" href="machining.html">
+  Next project
+  <h2>Manual and CNC machining</h2>
+</a>
+
+<footer class="foot" data-name="Projects">
+  <a href="../index.html#projects">All projects</a>
+  <a href="mailto:gpaier@pm.me">gpaier@pm.me</a>
+  <a href="https://www.linkedin.com/in/gabriel-paier/">LinkedIn</a>
+</footer>
+</body>
+</html>

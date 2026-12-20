@@ -9,7 +9,7 @@
   <meta name="description" content="A patent-pending stove for high altitude, and the business to sell it.">
   <meta property="og:title" content="PeakHeat camping stove | Gabe Paier">
   <meta property="og:description" content="A patent-pending stove for high altitude, and the business to sell it.">
-  <meta property="og:image" content="https://gabepaier.com/assets/datsun-finished.jpg">
+  <meta property="og:image" content="https://gabepaier.com/assets/peakheat-booth.jpg">
 
   <!-- Icon, fonts and styles -->
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -64,40 +64,92 @@
   <p class="lede">A patent-pending stove for high altitude, and the business to sell it.</p>
 
   <!-- First thing you see: a photo, a logo or a number -->
-  <div class="lead logo">
-    <img src="../assets/peakheat.png" alt="PeakHeat logo, a line drawing of mountains">
-  </div>
+  <!-- The labels and lines are an SVG drawing on top of the stove picture. x and y are positions inside the viewBox. -->
+  <figure class="lead model">
+    <svg viewBox="10 22 680 500" role="img" aria-label="The PeakHeat V1 stove, 4 inches wide and 5 inches tall. A slotted wind guard sits on top, the quick-prime system is in the middle, and the liquid fuel canister is the base.">
+      <image href="../assets/peakheat-stove.png" x="208" y="100" width="303" height="400"/>
+      <path d="M208 64v16M208 72h303M511 64v16 M602 100h16M610 100v400M602 500h16 M160 190h44 M160 432h68 M414 300h38"/>
+      <text x="359.5" y="54" text-anchor="middle">4 in</text>
+      <text x="626" y="306">5 in</text>
+      <text x="150" y="196" text-anchor="end">Wind guard</text>
+      <text x="150" y="426" text-anchor="end">Liquid fuel<tspan x="150" dy="1.2em">canister</tspan></text>
+      <text x="462" y="306">Quick prime</text>
+    </svg>
+  </figure>
 
   <!-- Facts on the left (dt is the label, dd the answer), text on the right -->
   <div class="story">
     <dl>
       <dt>Type</dt><dd>Startup, UCSB New Venture Competition</dd>
-      <dt>Role</dt><dd>Co-founder and lead engineer</dd>
+      <dt>Role</dt><dd>Co-founder, CEO and lead engineer</dd>
       <dt>When</dt><dd>September 2024 to June 2025</dd>
       <dt>Status</dt><dd>Patent pending</dd>
     </dl>
 
     <div>
       <h2>The problem</h2>
-      <p>Camping stoves struggle in the cold, thin air where climbers need them most.</p>
+      <p>Camping stoves struggle in the cold, thin air where climbers need them most. Gas stoves are easy to use but lose power in cold, wind and altitude, and their canisters can’t be refilled. Liquid-fuel stoves keep working, but they are heavy, bulky and hard to light.</p>
+
+      <h2>What customers taught us</h2>
+      <p>We started out planning a minimalist stove for backpackers. Most of our first interviews were at REI, with weekend campers who were happy with their gas stoves. Few of them had ever used liquid fuel.</p>
+      <p>So we went looking for people who ask more of their gear: mountaineers, guides and long-distance hikers. They showed us where both kinds of stove fall short. They also wanted what bigger stoves have, like a built-in windshield, a spark lighter and pots that lock on.</p>
+
+      <!-- Bar chart. --v is the number of people, and the longest bar (20) fills the space. -->
+      <figure class="bars">
+        <p>What 25 people said matters in a stove</p>
+        <ul>
+          <li><span>Light weight</span><i style="--v:20"></i><b>20</b></li>
+          <li><span>Small size</span><i style="--v:17"></i><b>17</b></li>
+          <li><span>Reliable</span><i style="--v:15"></i><b>15</b></li>
+          <li><span>Stable</span><i style="--v:14"></i><b>14</b></li>
+          <li><span>Easy to use</span><i style="--v:12"></i><b>12</b></li>
+          <li><span>Boils water fast</span><i style="--v:8"></i><b>8</b></li>
+          <li><span>Wind guard</span><i style="--v:8"></i><b>8</b></li>
+          <li><span>Spark lighter</span><i style="--v:8"></i><b>8</b></li>
+        </ul>
+        <figcaption>Counted from the 25 interviews we wrote up, early 2025. Most people named several.</figcaption>
+      </figure>
+
+      <p>Some answers went straight into the design:</p>
+      <ul>
+        <li>“Liquid fuel is better at altitude and in the cold.” So the stove burns liquid fuel.</li>
+        <li>“It’s intimidating getting used to [current] liquid fuel stoves.” So we made lighting it quick and simple.</li>
+        <li>“I would want refillable canisters so I don’t have to constantly buy new ones.” So the canister is built in, and you refill it.</li>
+      </ul>
+      <p>Price was one of the biggest surprises. People either wanted cheap gear or the best gear, with few in between. So we moved upmarket and set a target price of $249, while our competitors charge $140 to $160.</p>
 
       <h2>The stove</h2>
-      <p>I engineered a liquid-fuel stove with a quick-prime ignition system. It would not start cold at altitude, so I redesigned how the fuel turns to vapor, and that solved it.</p>
+      <p>I engineered the stove and its quick-prime ignition system. It would not start cold at altitude, so I redesigned how the fuel turns to vapor, and that solved it. The wind guard is built in too, and the whole stove is about 4 by 5 inches.</p>
 
       <h2>The business</h2>
-      <p>Over UCSB’s eight-month venture program we interviewed more than 40 customers and built a three-year financial model. What we heard proved the need and led to a full redesign of the product.</p>
+      <p>I ran the company as CEO, and my co-founder was CFO. Over UCSB’s eight-month venture program we interviewed more than 25 people, studied the market and built a three-year financial model. The plan was to sell online first, then through stores.</p>
+
+      <h2>What I learned</h2>
+      <p>The stove we started with is not the one we ended up with, and the interviews are why. I became our go-to interviewer. The most valuable thing I learned was how to ask questions that don’t steer the answer.</p>
 
       <h2>The result</h2>
       <p>A patent-pending design and a place in the New Venture Competition semifinals, in the top 20 of 44 teams. Alongside it I earned a Technology Management Professional Certificate.</p>
       <p><a href="https://peak-heat.com/">Visit PeakHeat</a></p>
     </div>
   </div>
+
+  <div class="step">
+    <div class="pair">
+      <figure>
+        <img src="../assets/peakheat-booth.jpg" alt="Two people in blazers behind a table of camping stoves, with a PeakHeat poster between them" style="object-position: 50% 64%" width="1210" height="1613" loading="lazy">
+        <figcaption>Presenting PeakHeat with my co-founder</figcaption>
+      </figure>
+      <figure class="drawing">
+        <img src="../assets/peakheat.png" alt="PeakHeat logo, a line drawing of mountains" loading="lazy">
+      </figure>
+    </div>
+  </div>
 </main>
 
 <!-- ========== Bottom of the page ========== -->
-<a class="next" data-name="Projects" href="machining.html">
+<a class="next" data-name="Projects" href="bolted-joint.html">
   Next project
-  <h2>Manual and CNC machining</h2>
+  <h2>Bolted joint</h2>
 </a>
 
 <footer class="foot" data-name="Projects">

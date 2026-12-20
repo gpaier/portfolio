@@ -9,8 +9,8 @@ To preview it, double-click `index.html`. Save a file, refresh the browser, and 
 | File or folder | What it does |
 | --- | --- |
 | `index.html` | Home page: intro, about, experience, skills, Datsun, projects, outside work, contact |
-| `outside-work.html` | Photography, mountains, water, making things |
-| `projects/` | One page per project |
+| `outside-work.html` | Photography, space, mountains, water, making things |
+| `projects/` | One page per project. Solar Turbines and Redwire open from Experience, not the Projects list |
 | `css/base.css` | Colors, fonts and basic text. **Start here to change the look.** |
 | `css/menu.css` | Side bar and menu |
 | `css/home.css` | Home page, normal layout (phones and tablets) |
@@ -19,6 +19,7 @@ To preview it, double-click `index.html`. Save a file, refresh the browser, and 
 | `js/site.js` | Menu, side bar, text that rises into place, and videos |
 | `js/sideways.js` | Sideways scrolling on the home page, and the Datsun photo that changes |
 | `js/drawing.js` | Line drawing in the Outside work section |
+| `js/board.js` | 3D board that turns as you scroll on the Microcontrollers page |
 | `assets/` | Photos and logos the site uses |
 | `images/` | Original photos. No page uses these. |
 | `Gabriel_Paier_Resume.pdf` | The resume every "Resume" link opens |
@@ -73,7 +74,7 @@ Save the new one over `Gabriel_Paier_Resume.pdf`, with the same name.
 2. Put its photos in `assets/`, about 1600px on the long side.
 3. In `index.html`, copy one `<li>` in the Projects list and point it at the new page. Give it the next
    `--i` number, and add 1 to `--rows` so the names shrink to fit. About 10 projects fit on one screen.
-4. No photo yet? Show one strong number instead, as the Solar Turbines project does.
+4. No photo yet? Show one strong number instead. The comment above the Projects list lists the choices.
 5. Update the "Next project" link at the bottom of the page before it.
 
 ### Add a photo
@@ -83,17 +84,19 @@ in Preview, choose Tools > Show Inspector, open the GPS tab and click Remove Loc
 
 - **Outside work:** put it in `assets/`, then copy an `<img>` inside `<div class="photos">`. Add `class="wide"`
   to make it fill two thirds of a row.
+- **CAD pictures and diagrams:** add `class="drawing"` to the `<figure>` or the box around it. They get a white
+  background and nothing is cropped.
 - **Datsun build:** put it in `assets/datsun/`, then copy an `<img>` inside a `<div class="row">`. Set `--r` to
   the photo's width divided by its height.
 
 ### Add something to the Outside work list
 
-In `index.html`, copy one `<li>` in that list. `data-draw` picks its drawing: `aperture`, `mountain`, `water` or
+In `index.html`, copy one `<li>` in that list. `data-draw` picks its drawing: `aperture`, `rocket`, `mountain`, `water` or
 `pot`. To make a new drawing, add a function to `shapes` in `js/drawing.js`.
 
 ### Change a menu link
 
-The side bar and menu are written out in every page, so make the same change in all nine HTML files.
+The side bar and menu are written out in every page, so make the same change in all eleven HTML files.
 
 ## Publishing
 

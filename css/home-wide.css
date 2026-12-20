@@ -185,12 +185,13 @@
 .sideways .tools {
   width: var(--w);
   padding: 6vh var(--gut);
-  grid-template: 1fr auto / 20fr 30fr 27fr;
+  grid-template: 1fr auto / 29fr 27fr 28fr;
   gap: 0 3vw;
 }
 
+/* Small enough that each skill stays on one line */
 .sideways .kit li {
-  font-size: min(4.3vw, 9vh);
+  font-size: min(3.8vw, 9vh);
 }
 
 .sideways .certs li {
@@ -300,6 +301,7 @@
 
 /* ========== 8. Outside work ========== */
 
+/* Five items. With more, make both of these numbers smaller so the list still fits. */
 .sideways .outside .list {
   grid-auto-rows: 12.6vh;
 }

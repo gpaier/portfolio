@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Name on the browser tab, then what search results and shared links show -->
+  <title>Microcontroller displays | Gabe Paier</title>
+  <meta name="description" content="A round touch display and an E-ink calendar, each run by an ESP32 microcontroller.">
+  <meta property="og:title" content="Microcontroller displays | Gabe Paier">
+  <meta property="og:description" content="A round touch display and an E-ink calendar, each run by an ESP32 microcontroller.">
+
+  <!-- Icon, fonts and styles -->
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&family=Instrument+Serif&display=swap">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/menu.css">
+  <link rel="stylesheet" href="../css/pages.css">
+
+  <!-- Scripts. "defer" means they wait until the page has loaded. -->
+  <script src="../js/site.js" defer></script>
+  <script src="../js/board.js" defer></script>
+</head>
+
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ========== Side bar and menu ==========
+  These are the same on every page. If you change a link here, change it on the other pages too. -->
+<div class="rail">
+  <button class="burger" type="button" aria-label="Open menu" aria-haspopup="dialog"><i></i><i></i></button>
+  <span class="where" aria-hidden="true">Projects</span>
+  <a class="home" href="../index.html#top">Gabe Paier</a>
+  <a class="cv" href="../Gabriel_Paier_Resume.pdf">Resume</a>
+  <span class="done"></span>
+</div>
+
+<dialog class="menu" aria-label="Menu">
+  <nav>
+    <a href="../index.html#top" style="--i:0"><span>Home</span></a>
+    <a href="../index.html#about" style="--i:1"><span>About</span></a>
+    <a href="../index.html#experience" style="--i:2"><span>Experience</span></a>
+    <a href="../index.html#projects" style="--i:3"><span>Projects</span></a>
+    <a href="../index.html#outside" style="--i:4"><span>Outside work</span></a>
+    <a href="../index.html#contact" style="--i:5"><span>Contact</span></a>
+  </nav>
+  <p>
+    <a href="mailto:gpaier@pm.me">gpaier@pm.me</a>
+    <a href="https://www.linkedin.com/in/gabriel-paier/">LinkedIn</a>
+    <a href="../Gabriel_Paier_Resume.pdf">Resume (PDF)</a>
+  </p>
+  <button class="shut" type="button">Close</button>
+</dialog>
+
+<!-- Without JavaScript the menu cannot open and the board is not drawn, so hide them -->
+<noscript><style>.burger { visibility: hidden; } .board { display: none; }</style></noscript>
+
+<!-- ========== Project ========== -->
+<main id="main" class="case" data-name="Projects">
+  <h1>Microcontroller displays</h1>
+  <p class="lede">A round touch display and an E-ink calendar, each run by an ESP32 microcontroller.</p>
+
+  <!-- On the left, a 3D line drawing that turns as you scroll (js/board.js) and the facts
+       (dt is the label, dd the answer). On the right, the text. -->
+  <div class="story">
+    <div class="side">
+      <canvas class="board" role="img" aria-label="Line drawing of an ESP32-S3 board"></canvas>
+      <dl>
+        <dt>Chips</dt><dd>ESP32, ESP32-S3</dd>
+        <dt>Screens</dt><dd>Round color touchscreen, 4.2-inch E-ink in black, white and red</dd>
+        <dt>Code</dt><dd>C++ with Arduino and PlatformIO</dd>
+        <dt>When</dt><dd>December 2026</dd>
+      </dl>
+    </div>
+
+    <div>
+      <h2>The round display</h2>
+      <p>A round touchscreen that plays GIFs and pictures from an SD card. Swiping moves between them, and a touch menu sets the brightness, favorites, shuffle and sleep hours. The settings are saved, so they are still there after it loses power.</p>
+      <p>It sets its own clock over Wi-Fi once a day. During sleep hours it turns the screen off, or shows a clock in dim red.</p>
+
+      <h2>The clock faces</h2>
+      <p>There are five. One is a simple digital clock, and the others are:</p>
+      <ul>
+        <li>Orbit: a blue planet shows the hour, a ringed planet the minutes and a comet the seconds.</li>
+        <li>Element: twelve glowing marks in seven themes, inspired by the game Genshin Impact.</li>
+        <li>Radar: a line sweeps around the dial every ten seconds.</li>
+        <li>Day arc: the sun and moon travel around the edge, and the sky changes from dawn to night.</li>
+      </ul>
+      <p>On those four, the full face is only drawn once a minute. In between, the chip only updates the part that moves, so it can glide around the dial instead of ticking.</p>
+
+      <h2>The E-ink calendar</h2>
+      <p>E-ink keeps showing a picture with the power off, which suits a calendar that changes once a day. Just after midnight the chip wakes up, gets the date over Wi-Fi and draws the month with today in red. Then it goes into deep sleep until the next night.</p>
+
+      <h2>How I learned</h2>
+      <p>I taught myself all of this through trial and error.</p>
+    </div>
+  </div>
+</main>
+
+<!-- ========== Bottom of the page ========== -->
+<a class="next" data-name="Projects" href="datsun-240z.html">
+  Next project
+  <h2>1973 Datsun 240Z restoration</h2>
+</a>
+
+<footer class="foot" data-name="Projects">
+  <a href="../index.html#projects">All projects</a>
+  <a href="mailto:gpaier@pm.me">gpaier@pm.me</a>
+  <a href="https://www.linkedin.com/in/gabriel-paier/">LinkedIn</a>
+</footer>
+</body>
+</html>

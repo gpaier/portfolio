@@ -81,6 +81,52 @@ const shapes = {
     return [centerX + startX + (endX - startX) * u, centerY + startY + (endY - startY) * u];
   },
 
+  // A rocket taking off: 14 lines down the body, 3 rings, 4 fins and 5 trails of smoke (14 + 3 + 4 + 5 = 26)
+  rocket(n, u, w, h, t) {
+    const line = Math.round(n * (LINES - 1));
+    const long = Math.min(h * .74, w * .95);   // length of the rocket
+    const wide = long * .105;                  // radius of the body
+    const spin = t * .3;
+
+    // Where a point is on the rocket: out from its middle, the direction, and how far down (0 nose, 1 tail)
+    let out, angle, down;
+
+    if (line < 14) {
+      // Body: a rounded nose, straight sides, then a narrower engine at the bottom
+      angle = line / 14 * TURN + spin;
+      down = u;
+      const nose = Math.min(1, u / .34);
+      const engine = Math.max(0, (u - .93) / .07);
+      out = wide * Math.pow(1 - (1 - nose) ** 2, .62) * (1 - .45 * Math.min(1, engine * 3) + .15 * engine);
+    } else if (line < 17) {
+      // Rings around the body
+      angle = u * TURN + spin;
+      down = [.34, .6, .93][line - 14];
+      out = wide;
+    } else if (line < 21) {
+      // Fins: out, down, and back in
+      angle = (line - 17) / 4 * TURN + spin + .4;
+      const corners = [[1, .68], [2.5, .9], [2.5, 1.01], [1, .93]];
+      const place = u * 3;
+      const from = Math.min(2, Math.floor(place));
+      const part = place - from;
+      out = wide * (corners[from][0] + (corners[from + 1][0] - corners[from][0]) * part);
+      down = corners[from][1] + (corners[from + 1][1] - corners[from][1]) * part;
+    } else {
+      // Smoke: spreads out and sways more the further it is from the engine
+      const side = (line - 23) / 2;
+      angle = 0;
+      down = 1.02 + u * .42;
+      out = wide * (side * (.4 + 1.3 * u) + .35 * u * Math.sin(u * 9 - t * 3 + line * 2));
+    }
+
+    // Seen from slightly above, so circles look like flat ovals. Then the whole rocket leans to the right.
+    const across = out * Math.cos(angle);
+    const along = (down - .62) * long + out * .22 * Math.sin(angle);
+    const lean = .42;
+    return [w / 2 + across * Math.cos(lean) - along * Math.sin(lean), h * .5 + across * Math.sin(lean) + along * Math.cos(lean)];
+  },
+
   // Cotopaxi: a volcano seen as rows of ridges, like a contour map standing up
   mountain(n, u, w, h) {
     // Position on the ground. The peak is at x = 0, z = 0.
