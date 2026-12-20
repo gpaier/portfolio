@@ -463,8 +463,22 @@
   .row img {
     flex: none;
     width: auto;
+    max-width: none; /* a photo wider than the screen swipes instead of being cropped */
     height: clamp(250px, 46vw, 440px);
     scroll-snap-align: start;
+  }
+}
+
+/* Add .small to a strip for smaller pictures (Space): lined up under the text on wide screens, shorter on phones */
+@media (min-width: 1024px) {
+  .strip.small {
+    margin-left: calc((100% - 5vw) / 3 + 5vw);
+  }
+}
+
+@media (max-width: 1023px) {
+  .small .row img {
+    height: clamp(178px, 28vw, 280px);
   }
 }
 

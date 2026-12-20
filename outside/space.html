@@ -71,7 +71,7 @@
     <button type="button" hidden>Stop the motor</button>
   </figure>
 
-  <!-- Facts and specs on the left (dt is the label, dd the answer), text on the right. The specs are the kit maker's numbers. -->
+  <!-- Facts and specs on the left (dt is the label, dd the answer), text on the right. The weight, motor and thrust are from OpenRocket; the other specs are mostly the kit maker's. -->
   <div class="story">
     <div>
       <dl>
@@ -82,8 +82,9 @@
       </dl>
       <dl class="specs">
         <dt>Size</dt><dd>56 inches tall, 3.1 inches wide</dd>
-        <dt>Weight</dt><dd>1,500 g with fiberglass, 1,160 g without (kit maker’s numbers)</dd>
-        <dt>Motor</dt><dd>38 mm mount, LOC 3D retainer</dd>
+        <dt>Weight</dt><dd>About 1,880 g with the motor, estimated before paint</dd>
+        <dt>Motor</dt><dd>38 mm I161W-10, 334 N·s total impulse</dd>
+        <dt>Thrust</dt><dd>152 N average, 225 N peak, 2.2-second burn</dd>
         <dt>Parachute</dt><dd>36-inch ripstop nylon</dd>
         <dt>Shock cord</dt><dd>15 feet of 3/8-inch nylon on an eyebolt</dd>
         <dt>Fins, rings</dt><dd>1/4-inch wood (LOC-N)</dd>
@@ -97,6 +98,26 @@
 
       <h2>The Level 1 flight</h2>
       <p>I’ll fly this rocket for my Level 1 high power rocketry certification. To pass, I have to build the rocket myself, fly it on an H or I motor (160 to 640 newton-seconds of total impulse) and recover it safely. Level 1 then lets me buy and fly motors in those two classes.</p>
+    </div>
+  </div>
+
+  <!-- The flight simulation: the side view and flight graph from OpenRocket. The numbers in the text come from these pictures, so change them together. -->
+  <div class="step">
+    <div class="step-text">
+      <h2>Simulating the flight</h2>
+      <div>
+        <p class="when">Modeled in <a href="https://openrocket.info/">OpenRocket</a></p>
+        <p>I modeled the rocket in OpenRocket, including the fiberglass airframe, parachute, and motor, to predict its flight on an I161W motor. OpenRocket is a full flight simulator, and it predicts a peak height of 717 m (about 2,350 feet) and a top speed of 142 m/s (Mach 0.42). The climb to peak height takes about 12 seconds, and then the parachute deploys for a soft landing.</p>
+        <p>The model also checks stability. The center of gravity (blue) sits 2.45 body widths ahead of the center of pressure (red), so the fins should keep the pointy end up and the flamy end down.</p>
+      </div>
+    </div>
+    <div class="strip small">
+      <div class="row">
+        <img src="../assets/rocket/openrocket.png" alt="Side view of the rocket in OpenRocket, showing the parachute, shock cord, motor tube and motor inside. Stability is 2.45 calibers, with the center of gravity at 96.9 cm and the center of pressure at 116 cm from the nose." width="2868" height="768" style="--r:3.734" loading="lazy">
+      </div>
+      <div class="row">
+        <img src="../assets/rocket/flight-graph.png" alt="Graph of the simulated flight on the I161W-10 motor. Altitude climbs to 717 m at about 12 seconds, where the parachute opens, then falls steadily to the ground at about 110 seconds. Speed peaks at 142 m/s just before the motor burns out." width="1630" height="834" style="--r:1.954" loading="lazy">
+      </div>
     </div>
   </div>
 
