@@ -49,6 +49,12 @@
   margin-left: 8px;
 }
 
+/* The arrow beside "Scroll" points down here. In the sideways layout it points right. */
+html:not(.sideways) .hero svg {
+  transform: rotate(90deg);
+  margin-left: -3px;
+}
+
 /* Your name, sized to fill the width */
 .hero h1 {
   font-size: 54vw;
@@ -205,6 +211,11 @@
   margin-top: 8px;
 }
 
+/* Line drawing for each job (js/sketches.js). Only the sideways layout shows it. */
+.sketch {
+  display: none;
+}
+
 /* What you did there */
 .what p {
   max-width: 24em;
@@ -288,7 +299,6 @@
 /*
   Two photos on top of each other: primer below, finished paint above.
   --cut is how much of the finished photo is hidden. js/sideways.js changes it as you scroll.
-  The photo comes before the text so it covers the change from green to paper.
 */
 .wipe {
   --cut: 50%;

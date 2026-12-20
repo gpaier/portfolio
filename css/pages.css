@@ -70,13 +70,13 @@
   object-fit: cover;
 }
 
-/* .model is a picture with labels drawn on it (PeakHeat). The text is larger on phones because the drawing shrinks. */
+/* .model is a drawing with labels (PeakHeat, Solar Turbines). The text is larger on phones because the drawing shrinks. */
 .model {
   background: var(--deep);
   padding: 20px 10px;
 }
 
-.model svg {
+.model svg, svg.model {
   display: block;
   width: 100%;
   max-height: 640px;
@@ -96,6 +96,73 @@
   .model text {
     font-size: 17px;
   }
+}
+
+/* The sand mold (Solar Turbines): dots for sand, stripes for the core, and solid metal */
+.model pattern, .model .metal {
+  fill: var(--sage);
+}
+
+/* Measuring points (Solar Turbines). The ones that found the problem are bigger and white. */
+.model .dots {
+  stroke-width: 7px;
+  stroke-linecap: round;
+}
+
+.model .found {
+  stroke: var(--paper);
+  stroke-width: 12px;
+}
+
+/* Where the part rubs on its box */
+.model .rub {
+  stroke: var(--paper);
+  stroke-width: 6px;
+}
+
+/* A label on top of the drawing gets a dark edge, so you can still read it */
+.model .on {
+  stroke: var(--deep);
+  stroke-width: 10px;
+  paint-order: stroke;
+}
+
+/* The machines that open up (Solar Turbines). js/engine.js draws them in these two colors. */
+.engine {
+  display: block;
+  width: 100%;
+  background: var(--deep);
+  color: var(--sage);
+}
+
+/* The turbine that runs at the top of the same page (js/running.js), with its stop button beside the caption */
+.running .engine {
+  aspect-ratio: 3;
+  max-height: 680px;
+}
+
+.running figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 40px;
+}
+
+.running figcaption span {
+  max-width: 46em;
+  text-wrap: pretty;
+}
+
+.running button {
+  flex: none;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  padding: 6px 0;
+  text-decoration: underline 1px;
+  text-underline-offset: .22em;
+  cursor: pointer;
 }
 
 .case figcaption {
@@ -355,6 +422,11 @@
   aspect-ratio: 3 / 2;
 }
 
+/* A machine and its photo side by side, in the same shape (Solar Turbines) */
+.step .machines img, .machines .engine {
+  aspect-ratio: 16 / 9;
+}
+
 /* Fixes: problems and how they were solved, two to a row (NOAA). .views holds one or two pictures side by side. */
 .fixes {
   display: grid;
@@ -397,6 +469,36 @@
 .fixes h3 {
   font-size: clamp(26px, 2vw, 36px);
   margin: 18px 0 8px;
+}
+
+/* Three to a row, for a story in three parts (Solar Turbines). Small windows get one to a row. */
+.fixes.trio {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 900px) {
+  .fixes.trio {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* A numbered list in the text (Solar Turbines) */
+.stages {
+  max-width: 38em;
+  margin: 16px 0;
+  padding-left: 1.3em;
+}
+
+.stages li + li {
+  margin-top: 10px;
+}
+
+/* A big number instead of a picture (Solar Turbines) */
+.fixes .num {
+  font-size: clamp(64px, 7.5vw, 136px);
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  color: var(--green);
 }
 
 /* A video under the text of a step, as wide as the text column */
@@ -501,6 +603,14 @@
 
   .photos .wide {
     grid-column: auto;
+  }
+
+  .running .engine {
+    aspect-ratio: 2;
+  }
+
+  .running figcaption {
+    flex-direction: column;
   }
 
   .photos img {

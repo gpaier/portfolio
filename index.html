@@ -6,10 +6,10 @@
 
   <!-- Name on the browser tab, then what search results and shared links show -->
   <title>Gabe Paier, mechanical engineer</title>
-  <meta name="description" content="Mechanical engineer at Solar Turbines developing new suppliers for gas turbine parts. Projects in space hardware, ocean sampling, racing and restoration.">
+  <meta name="description" content="Mechanical engineer at Solar Turbines, developing suppliers for gas turbine and gas compressor parts. Projects in space hardware, ocean sampling, racing and restoration.">
   <meta property="og:title" content="Gabe Paier, mechanical engineer">
-  <meta property="og:description" content="Mechanical engineer at Solar Turbines developing new suppliers for gas turbine parts. Projects in space hardware, ocean sampling, racing and restoration.">
-  <meta property="og:image" content="https://gabepaier.com/assets/datsun-finished.jpg">
+  <meta property="og:description" content="Mechanical engineer at Solar Turbines, developing suppliers for gas turbine and gas compressor parts. Projects in space hardware, ocean sampling, racing and restoration.">
+  <meta property="og:image" content="https://gabepaier.com/assets/preview.png">
 
   <!-- Icon, fonts and styles -->
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -25,6 +25,7 @@
   <script src="js/site.js" defer></script>
   <script src="js/sideways.js" defer></script>
   <script src="js/drawing.js" defer></script>
+  <script src="js/sketches.js" defer></script>
 </head>
 
 <body>
@@ -83,7 +84,7 @@
       <!-- ===== Intro ===== -->
       <header id="top" class="hero" data-name="Home">
         <div class="hero-top">
-          <p class="big">Mechanical engineer at Solar Turbines, developing new suppliers for gas turbine parts.</p>
+          <p class="big">Mechanical engineer at Solar Turbines, developing suppliers for gas turbine and gas compressor parts.</p>
           <span>Based in San Diego, California</span>
           <span>Scroll <svg aria-hidden="true"><use href="#arrow"/></svg></span>
         </div>
@@ -100,11 +101,11 @@
             </figure>
           </div>
           <div class="about-main">
-            <p class="hello" data-lines>Hi, I’m Gabe. I’m a mechanical engineer, entrepreneur, adventurer and gear head who loves hands-on work and tackling new challenges.</p>
+            <p class="hello" data-lines>Hi, I’m Gabe, a mechanical engineer and gear head who loves hands-on work. So far that has meant space hardware, gas turbines, a camping stove and a 1973 Datsun.</p>
             <div class="about-foot">
               <div>
                 <h3>At work</h3>
-                <p>I’m a Supplier Technical Engineer at Solar Turbines, mostly doing development engineering for new suppliers of sand castings. Before that I worked on solar arrays for the Lunar Gateway at Redwire Space.</p>
+                <p>I’m a Supplier Technical Engineer at Solar Turbines, helping suppliers in six countries make better parts. I like solving problems on the shop floor, with the people who make the parts and the people who use them.</p>
               </div>
               <div>
                 <h3>Outside work</h3>
@@ -115,7 +116,8 @@
           </div>
         </section>
 
-        <!-- ===== Experience: one .job for each place, newest first ===== -->
+        <!-- ===== Experience: one .job for each place, newest first. data-sketch picks the line drawing
+             that appears when you point at it. See js/sketches.js. ===== -->
         <section id="experience" class="jobs" data-name="Experience">
           <div class="jobs-intro">
             <h2 class="rise"><span>Experience</span></h2>
@@ -131,6 +133,7 @@
             <div class="who">
               <h3 class="rise"><span>Solar Turbines</span></h3>
               <p>Supplier Technical Engineer</p>
+              <canvas class="sketch" data-sketch="turbine" aria-hidden="true"></canvas>
             </div>
             <div class="what">
               <p>I audit, choose and develop new suppliers, including in China. I started here as an intern.</p>
@@ -147,6 +150,7 @@
             <div class="who">
               <h3 class="rise"><span>Redwire Space</span></h3>
               <p>Mechanical Engineering Intern</p>
+              <canvas class="sketch" data-sketch="wing" aria-hidden="true"></canvas>
             </div>
             <div class="what">
               <p>Designed and built hardware for the Lunar Gateway and ISS solar arrays, including a test interface still in use.</p>
@@ -163,6 +167,7 @@
             <div class="who">
               <h3 class="rise"><span>UC Santa Barbara</span></h3>
               <p>B.S. Mechanical Engineering</p>
+              <canvas class="sketch" data-sketch="buoy" aria-hidden="true"></canvas>
             </div>
             <div class="what">
               <p>Led the five-person NOAA capstone that won first place, and earned a Technology Management certificate.</p>
@@ -187,12 +192,13 @@
           <div class="kit">
             <h3>Manufacturing and quality</h3>
             <ul>
-              <li class="rise" style="--i:0"><span>GD&amp;T</span></li>
+              <li class="rise" style="--i:0"><span>GD&amp;T (ASME Y14.5)</span></li>
               <li class="rise" style="--i:1"><span>PPAP</span></li>
               <li class="rise" style="--i:2"><span>Supplier audits</span></li>
-              <li class="rise" style="--i:3"><span>Lean manufacturing</span></li>
-              <li class="rise" style="--i:4"><span>CNC and G-code</span></li>
-              <li class="rise" style="--i:5"><span>Manual machining</span></li>
+              <li class="rise" style="--i:3"><span>Root cause analysis</span></li>
+              <li class="rise" style="--i:4"><span>Casting inspection</span></li>
+              <li class="rise" style="--i:5"><span>CNC and G-code</span></li>
+              <li class="rise" style="--i:6"><span>Manual machining</span></li>
             </ul>
           </div>
 
@@ -204,12 +210,72 @@
                 <p>GoLeanSixSigma.com<br>October 2026 to October 2028<br>ID 0261001552</p>
               </li>
               <li>
-                <span class="rise" style="--i:1"><span>Technology Management</span></span>
+                <span class="rise" style="--i:1"><span>GD&amp;T (ASME Y14.5)</span></span>
+                <p>Technical Documentation Consultants of Arizona<br>40-hour GD&amp;T course, May 2026</p>
+              </li>
+              <li>
+                <span class="rise" style="--i:2"><span>Technology Management</span></span>
                 <p>UCSB Department of Technology Management<br>June 2025</p>
               </li>
             </ul>
           </div>
           <a class="more" href="Gabriel_Paier_Resume.pdf">Full resume <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </section>
+
+        <!-- ===== Projects =====
+          To add one: copy an <li>, change its link, name, type and picture, count up the number in "i",
+          and add 1 to "rows" so the names still fit on one screen.
+
+          Pictures: <img>                      a photo, cropped to fit
+                    <img class="mark-art">     a logo, shown whole
+                    <span class="shot panel">  one strong number, if there is no photo
+                    <span class="credit">      who took the photo, if it was not Gabe -->
+        <section id="projects" class="work" data-name="Projects">
+          <h2 class="rise"><span>Projects</span></h2>
+          <ul class="list" style="--rows:6">
+            <li>
+              <a href="projects/noaa-edna-sampler.html">
+                <span class="name rise" style="--i:0"><span>NOAA sampler</span></span>
+                <span class="kind">First place ocean eDNA capstone</span>
+                <span class="shot"><img src="assets/noaa/sampler.jpg" alt=""></span>
+              </a>
+            </li>
+            <li>
+              <a href="projects/formula-sae.html">
+                <span class="name rise" style="--i:1"><span>Formula SAE</span></span>
+                <span class="kind">Fiberglass wings and nose cone</span>
+                <span class="shot"><img src="assets/fsae-sanding.jpg" alt=""></span>
+              </a>
+            </li>
+            <li>
+              <a href="projects/peakheat.html">
+                <span class="name rise" style="--i:2"><span>PeakHeat</span></span>
+                <span class="kind">Patent-pending camping stove</span>
+                <span class="shot" style="background: var(--deep)"><img class="mark-art" src="assets/peakheat-stove.png" alt=""></span>
+              </a>
+            </li>
+            <li>
+              <a href="projects/bolted-joint.html">
+                <span class="name rise" style="--i:3"><span>Bolted joint</span></span>
+                <span class="kind">Best strength-to-weight ratio</span>
+                <span class="shot"><img src="assets/bolted-joint-award.jpg" alt=""></span>
+              </a>
+            </li>
+            <li>
+              <a href="projects/machining.html">
+                <span class="name rise" style="--i:4"><span>Machining</span></span>
+                <span class="kind">Air motor, vise and CNC parts</span>
+                <span class="shot"><img src="assets/haas-cutting.jpg" alt=""></span>
+              </a>
+            </li>
+            <li>
+              <a href="projects/microcontrollers.html">
+                <span class="name rise" style="--i:5"><span>Microcontrollers</span></span>
+                <span class="kind">ESP32 creations</span>
+                <span class="shot" style="background: var(--deep)"><img src="assets/esp32-s3.svg" alt="" style="object-position: 0 50%"></span>
+              </a>
+            </li>
+          </ul>
         </section>
 
         <!-- ===== Rebuilt by hand: the first photo (primer) changes into the second (paint) as you scroll ===== -->
@@ -225,69 +291,6 @@
               <a href="projects/datsun-240z.html">See the restoration</a>
             </div>
           </div>
-        </section>
-
-        <!-- ===== Projects =====
-          To add one: copy an <li>, change its link, name, type and picture, count up the number in "i",
-          and add 1 to "rows" so the names still fit on one screen.
-
-          Pictures: <img>                      a photo, cropped to fit
-                    <img class="mark-art">     a logo, shown whole
-                    <span class="shot panel">  one strong number, if there is no photo
-                    <span class="credit">      who took the photo, if it was not Gabe -->
-        <section id="projects" class="work" data-name="Projects">
-          <h2 class="rise"><span>Projects</span></h2>
-          <ul class="list" style="--rows:7">
-            <li>
-              <a href="projects/noaa-edna-sampler.html">
-                <span class="name rise" style="--i:0"><span>NOAA sampler</span></span>
-                <span class="kind">Environmental DNA</span>
-                <span class="shot"><img src="assets/noaa/sampler.jpg" alt=""></span>
-              </a>
-            </li>
-            <li>
-              <a href="projects/formula-sae.html">
-                <span class="name rise" style="--i:1"><span>Formula SAE</span></span>
-                <span class="kind">Aerodynamics</span>
-                <span class="shot"><img src="assets/fsae-sanding.jpg" alt=""></span>
-              </a>
-            </li>
-            <li>
-              <a href="projects/peakheat.html">
-                <span class="name rise" style="--i:2"><span>PeakHeat</span></span>
-                <span class="kind">Camping stove</span>
-                <span class="shot" style="background: var(--deep)"><img class="mark-art" src="assets/peakheat-stove.png" alt=""></span>
-              </a>
-            </li>
-            <li>
-              <a href="projects/bolted-joint.html">
-                <span class="name rise" style="--i:3"><span>Bolted joint</span></span>
-                <span class="kind">Strength-to-weight award</span>
-                <span class="shot"><img src="assets/bolted-joint-award.jpg" alt=""></span>
-              </a>
-            </li>
-            <li>
-              <a href="projects/machining.html">
-                <span class="name rise" style="--i:4"><span>Machining</span></span>
-                <span class="kind">Manual and CNC</span>
-                <span class="shot"><img src="assets/haas-cutting.jpg" alt=""></span>
-              </a>
-            </li>
-            <li>
-              <a href="projects/microcontrollers.html">
-                <span class="name rise" style="--i:5"><span>Microcontrollers</span></span>
-                <span class="kind">ESP32 displays</span>
-                <span class="shot" style="background: var(--deep)"><img src="assets/esp32-s3.svg" alt="" style="object-position: 0 50%"></span>
-              </a>
-            </li>
-            <li>
-              <a href="projects/datsun-240z.html">
-                <span class="name rise" style="--i:6"><span>Datsun 240Z</span></span>
-                <span class="kind">Restoration</span>
-                <span class="shot"><img src="assets/datsun-finished.jpg" alt=""></span>
-              </a>
-            </li>
-          </ul>
         </section>
 
         <!-- ===== Outside work: data-draw picks the line drawing. See js/drawing.js. ===== -->

@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- Name on the browser tab, then what search results and shared links show -->
-  <title>Supplier development at Solar Turbines | Gabe Paier</title>
-  <meta name="description" content="Finding, auditing and developing the suppliers behind gas turbine parts.">
-  <meta property="og:title" content="Supplier development at Solar Turbines | Gabe Paier">
-  <meta property="og:description" content="Finding, auditing and developing the suppliers behind gas turbine parts.">
-  <meta property="og:image" content="https://gabepaier.com/assets/datsun-finished.jpg">
+  <title>Supplier engineering at Solar Turbines | Gabe Paier</title>
+  <meta name="description" content="Finding, auditing and developing the suppliers behind gas turbine and gas compressor parts.">
+  <meta property="og:title" content="Supplier engineering at Solar Turbines | Gabe Paier">
+  <meta property="og:description" content="Finding, auditing and developing the suppliers behind gas turbine and gas compressor parts.">
+  <meta property="og:image" content="https://gabepaier.com/assets/preview.png">
 
   <!-- Icon, fonts and styles -->
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -22,6 +22,8 @@
 
   <!-- Scripts. "defer" means they wait until the page has loaded. -->
   <script src="../js/site.js" defer></script>
+  <script src="../js/running.js" defer></script>
+  <script src="../js/engine.js" defer></script>
 </head>
 
 <body>
@@ -55,53 +57,228 @@
   <button class="shut" type="button">Close</button>
 </dialog>
 
-<!-- Without JavaScript the menu cannot open, so hide its button -->
-<noscript><style>.burger { visibility: hidden; }</style></noscript>
+<!-- Without JavaScript the menu cannot open and the machines cannot be drawn, so hide them -->
+<noscript><style>.burger { visibility: hidden; } .engine, .running { display: none; }</style></noscript>
 
 <!-- ========== Project ========== -->
 <main id="main" class="case" data-name="Experience">
-  <h1>Supplier development at Solar Turbines</h1>
-  <p class="lede">Finding, auditing and developing the suppliers behind gas turbine parts.</p>
+  <h1>Supplier engineering at Solar Turbines</h1>
+  <p class="lede">Finding, auditing and developing the suppliers behind gas turbine and gas compressor parts.</p>
 
-  <!-- First thing you see: a photo, a logo or a number -->
-  <div class="lead panel">
-    <span class="num">$1.6M</span>
-    <span>saved by fixing yield on a turbine sliding ring</span>
-  </div>
+  <!-- First thing you see: a gas turbine that runs (js/running.js). The button stops and starts it. -->
+  <figure class="lead running">
+    <canvas class="engine" role="img" aria-label="Moving drawing of a gas turbine cut in half. Air comes in on the left, rows of small blades squeeze it, it burns in the middle, and the hot gas spins the big blades on the right."></canvas>
+    <figcaption>
+      <span>How a gas turbine runs, simplified. It works like a jet engine, but the spinning shaft does the work, driving a generator or a gas compressor. I work on housings, the solid outer shell.</span>
+      <button type="button" hidden>Stop the turbine</button>
+    </figcaption>
+  </figure>
 
   <!-- Facts on the left (dt is the label, dd the answer), text on the right -->
   <div class="story">
-    <dl>
+    <dl class="side">
       <dt>Company</dt><dd>Solar Turbines, a Caterpillar company</dd>
       <dt>Role</dt><dd>Supplier Technical Engineer, Sand Castings, since January 2026</dd>
       <dt>Before that</dt><dd>Engineering Intern, Engine Overhaul, June 2024 to December 2025</dd>
-      <dt>Methods</dt><dd>Supplier audits, PPAP, root cause analysis, GD&amp;T, Windchill</dd>
-      <dt>Certification</dt><dd>Lean Six Sigma Black Belt</dd>
+      <dt>Methods</dt><dd>Supplier audits, PPAP, root cause analysis, GD&amp;T, CMM and 3D scan data, nondestructive testing, reading casting simulations (MAGMASOFT)</dd>
+      <dt>Certifications</dt><dd>Lean Six Sigma Green Belt and Black Belt</dd><dd>40-hour GD&amp;T course (ASME Y14.5)</dd>
     </dl>
 
     <div>
       <h2>The problem</h2>
-      <p>Gas turbines depend on outside suppliers, both to make new parts and to restore worn ones. When a supplier cannot hold the process, good parts are scrapped and engines wait.</p>
+      <p>Gas turbines and gas compressors depend on parts from outside suppliers. When a supplier cannot hold the process, parts are scrapped and engines wait.</p>
 
-      <h2>Choosing suppliers</h2>
-      <p>I spent two weeks in China auditing three suppliers, then presented my findings and recommendations to leadership. I selected the suppliers to partner with and now manage those relationships, with regular site visits to keep quality and pace on track.</p>
+      <h2>My job</h2>
+      <p>I look after the suppliers who make our sand castings. I audit them, help choose who we work with, and help them improve. When a part comes in wrong, I find out why and work with the supplier until it stops happening.</p>
+      <p>I started as an intern in engine overhaul, and now I mentor interns myself. Along the way I took apart and rebuilt a full Titan turbine engine, which taught me how the parts work together and how they fail.</p>
 
-      <h2>Improving parts</h2>
-      <ul>
-        <li>Wrote a quality improvement plan and production part approval (PPAP) to fix a supplier’s nonconforming turbine sliding rings.</li>
-        <li>Built and analyzed repair yield data from six suppliers to find root causes, so leadership could rank future repair programs by how much money each would save.</li>
-        <li>Challenged the radiographic inspection requirements in a manufacturing plan to make the process simpler.</li>
-        <li>Changed more than 10 drawings with design engineers, using GD&amp;T and machining knowledge to make parts easier to produce.</li>
-        <li>Took apart and rebuilt a full Titan turbine engine to learn how the parts interact and fail.</li>
-      </ul>
+      <h2>Suppliers in six countries</h2>
+      <p>I work with suppliers in the USA, Canada, Italy, Turkey, China and India. In 2026 I went to Italy twice and to China once, to audit suppliers and improve how our parts are made.</p>
+      <p>In China I spent two weeks auditing three suppliers with our engineering and materials teams. I presented our findings to leadership, helped select the suppliers to partner with, and now I manage those relationships.</p>
 
-      <h2>The result</h2>
-      <ul>
-        <li>$1.6M saved through higher yield on the sliding ring.</li>
-        <li>$370K saved in one quarter from the simpler inspection.</li>
-        <li>5 to 15% lower cost per part on the changed drawings.</li>
-      </ul>
+      <figure>
+        <img src="../assets/solar/shop.jpg" alt="Three people in safety glasses in front of large gas turbines in a workshop. Gabe is in the middle, in a dark blazer." width="1600" height="1067" loading="lazy">
+        <figcaption>With two coworkers in the shop at Solar Turbines</figcaption>
+      </figure>
     </div>
+  </div>
+
+  <!-- Results: a big number, then how it happened -->
+  <div class="step">
+    <h2>What changed</h2>
+    <div class="fixes">
+      <div>
+        <p class="num">$1.6M</p>
+        <h3>More good sliding rings</h3>
+        <p>I developed a quality improvement plan and a production part approval (PPAP) to resolve a supplier’s nonconformities. That raised the yield of turbine sliding rings and saved $1.6M.</p>
+      </div>
+      <div>
+        <p class="num">$700K</p>
+        <h3>18 approvals became 2</h3>
+        <p>I grouped 18 related turbine parts, each with its own approval, into 2 families. That cuts costs by about $700K a year.</p>
+      </div>
+      <div>
+        <p class="num">$370K</p>
+        <h3>Simpler inspection</h3>
+        <p>I challenged the X-ray inspection requirements and worked on a clearer spec. It uses casting simulation results (MAGMASOFT) to limit X-rays to the critical areas. That saved $370K in one quarter, and should save about $100K on each new part it covers.</p>
+      </div>
+      <div>
+        <p class="num">0 repeats</p>
+        <h3>A casting defect, gone</h3>
+        <p>Castings from one foundry kept having the same defect. I traced it to a change in their process, and they changed it back. Instead of scrapping the castings already being made, I had samples machined and fully inspected. They came back clean, and we have not rejected a part for it since.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- One problem, solved in three parts. The drawings explain the idea. They are examples, not real parts. -->
+  <div class="step">
+    <div class="step-text">
+      <h2>Keeping a turbine in production</h2>
+      <div>
+        <p>Production was waiting for a turbine part from a new supplier, and some of the first parts did not match the design.</p>
+        <p>I led the technical recovery, and kept engineering, quality, manufacturing and the suppliers working from one plan. Production kept running.</p>
+      </div>
+    </div>
+
+    <div class="fixes trio">
+      <div>
+        <svg class="model" viewBox="0 0 400 216" role="img" aria-label="Two gauges with a rounded notch. On the left the metal has a square nose and leaves a gap. On the right the nose is round and fits.">
+          <path style="fill: url(#stripes)" d="M22 36H120V59C83 63 45 79 45 102C45 125 83 141 120 145V168H22Z M222 36H320V59C283 63 245 79 245 102C245 125 283 141 320 145V168H222Z"/>
+          <path class="metal" d="M185 58C160 58 140 60 120 62C104 64 88 68 76 73V131C88 136 104 140 120 142C140 144 160 146 185 146Z"/>
+          <path class="metal" d="M385 58C360 58 340 60 320 62C285 66 248 80 248 102C248 124 285 138 320 142C340 144 360 146 385 146Z"/>
+          <text x="104" y="202" text-anchor="middle">Wrong shape</text>
+          <text x="304" y="202" text-anchor="middle">Right shape</text>
+        </svg>
+        <h3>1. Save the first parts</h3>
+        <p>I checked the first parts with gauges and 3D scans, and agreed on limits with our aerodynamics and design engineers. Then I designed new gauges from the CAD model and wrote the rework instructions. A part that could have been scrapped was saved.</p>
+      </div>
+      <div>
+        <svg class="model" viewBox="0 0 400 216" role="img" aria-label="The same uneven ring measured twice. On the left a few points all land where it looks round. On the right many points also land on the bump and the dent.">
+          <path opacity=".45" d="M40 100a60 60 0 1 0 120 0a60 60 0 1 0-120 0 M240 100a60 60 0 1 0 120 0a60 60 0 1 0-120 0"/>
+          <path d="M160 100 159 109 157 119 153 127 149 135 142 142 135 149 127 153 119 157 109 159 100 160 91 159 81 157 73 153 65 149 58 142 54 133 55 123 52 116 44 109 40 100 41 91 43 81 47 73 51 65 58 58 65 51 73 47 81 43 91 41 100 39 110 37 122 33 132 37 138 48 143 57 149 65 153 73 157 81 159 91Z"/>
+          <path d="M360 100 359 109 357 119 353 127 349 135 342 142 335 149 327 153 319 157 309 159 300 160 291 159 281 157 273 153 265 149 258 142 254 133 255 123 252 116 244 109 240 100 241 91 243 81 247 73 251 65 258 58 265 51 273 47 281 43 291 41 300 39 310 37 322 33 332 37 338 48 343 57 349 65 353 73 357 81 359 91Z"/>
+          <path class="dots" d="M160 100h0M142 142h0M100 160h0M58 142h0M40 100h0M58 58h0M100 39h0M143 57h0"/>
+          <path class="dots" d="M360 100h0M359 112h0M355 123h0M350 133h0M342 142h0M333 150h0M323 155h0M312 159h0M300 160h0M288 159h0M277 155h0M267 150h0M258 142h0M240 100h0M241 88h0M245 77h0M250 67h0M258 58h0M267 50h0M277 45h0M288 41h0M300 39h0M343 57h0M350 67h0M355 77h0M359 88h0"/>
+          <path class="dots found" d="M254 131h0M255 119h0M246 111h0M313 36h0M328 33h0M336 46h0"/>
+          <text x="100" y="202" text-anchor="middle">Looks round</text>
+          <text x="300" y="202" text-anchor="middle">It is not</text>
+        </svg>
+        <h3>2. Fix the cause</h3>
+        <p>Parts were out of round, even though the measurements said they were fine. I traced the real process and found they were measured before a later step, not after it. On site, I got the supplier to measure four times as many points, and to machine a tight area that used to be ground by hand.</p>
+      </div>
+      <div>
+        <svg class="model" viewBox="0 0 400 216" role="img" aria-label="The same part in two shipping boxes. On the left it sits on the bottom of the box and rubs. On the right two blocks hold it up, so the finished surface touches nothing.">
+          <path d="M28 48V156H172V48 M228 48V156H372V48"/>
+          <path class="metal" d="M50 84H150V98H132V154H68V98H50Z"/>
+          <path class="metal" d="M250 62H350V76H332V132H268V76H250Z"/>
+          <path style="fill: url(#stripes)" d="M244 78H264V155H244Z M336 78H356V155H336Z"/>
+          <path class="rub" d="M68 155H132"/>
+          <text x="100" y="202" text-anchor="middle">Rubs</text>
+          <text x="300" y="202" text-anchor="middle">Held clear</text>
+        </svg>
+        <h3>3. Protect every part</h3>
+        <p>Nothing ships until measurements, photos and a fit check prove the part is right. I also found that the shipping boxes were damaging finished surfaces, so we are changing the boxes.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-text">
+      <h2>Bringing on a new supplier</h2>
+      <div>
+        <p>For some of our new castings, I am the main technical contact between the suppliers and our engineers, across languages and time zones.</p>
+        <ol class="stages">
+          <li><strong>Assess the shop.</strong> We look at casting, machining, welding, inspection and pressure testing.</li>
+          <li><strong>Write the requirements.</strong> I define what to inspect, where and how, and what the supplier has to document.</li>
+          <li><strong>Close the gaps.</strong> I answer drawing questions, and review machining, inspection and welding plans with our engineers.</li>
+          <li><strong>Prove it.</strong> We choose the critical steps to watch in person before we approve the part.</li>
+        </ol>
+        <p>This is now a repeatable process, and some of the wording I wrote is being added to our manufacturing plan for gas compressors.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-text">
+      <h2>Both sides of the business</h2>
+      <div>
+        <p>Solar Turbines makes gas turbines, and gas compressors too. I work on the housings for both, the heavy cast shells that hold everything else. These are two of my favorites, the <a href="https://www.solarturbines.com/en_US/products/gas-compressor-packages/titan-350-39mw.html">Titan 350</a> gas turbine and the <a href="https://www.solarturbines.com/en_US/products/gas-compressors/c75.html">C75</a> gas compressor.</p>
+      </div>
+    </div>
+
+    <!-- The drawings open up and close again as you scroll (js/engine.js) -->
+    <div class="pair machines">
+      <figure>
+        <canvas class="engine" data-machine="turbine" role="img" aria-label="Line drawing of a gas turbine. The top half of its casing is lifted to show rows of blades along the shaft."></canvas>
+        <figcaption><strong>Titan 350, simplified.</strong> The top half of the housing lifts off to show the blades.</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/solar/t350-shop.jpg" alt="A Titan 350 hanging from a crane in a factory, above its base" width="765" height="401" loading="lazy">
+        <figcaption>The real one. Photo: Solar Turbines</figcaption>
+      </figure>
+      <figure>
+        <canvas class="engine" data-machine="compressor" role="img" aria-label="Line drawing of a gas compressor, a round body with a pipe connection on each side and feet in the shape of an X. A shaft with three wheels slides out of it."></canvas>
+        <figcaption><strong>C75, simplified.</strong> Three spinning wheels squeeze the gas and push it down a pipeline.</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/solar/c75-site.jpg" alt="A C75 installed outdoors, connected to large pipes" width="739" height="415" loading="lazy">
+        <figcaption>The real one. Photo: Solar Turbines</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-text">
+      <h2>What a sand casting is</h2>
+      <div>
+        <p>Sand is packed around a copy of the part, in two halves. The copy comes out, and liquid metal is poured into the space it leaves. Once the metal is solid, the sand is broken away.</p>
+        <p>A lot can go wrong inside the mold, where nobody can see it. Simulation predicts where, X-rays check the finished part, and a good supplier gets the same result every time.</p>
+      </div>
+    </div>
+
+    <!-- A mold cut in half, drawn as an SVG. x and y are positions inside the viewBox. -->
+    <figure class="full">
+      <svg class="model" viewBox="14 22 750 474" role="img" aria-label="A sand mold for a compressor center body, cut in half. The body is a ring with a pipe connection on each side and feet in the shape of an X. Metal goes in through the pouring cup on the left and fills the mold from the bottom. A sand core keeps the inside hollow, and three risers stand on top.">
+        <defs>
+          <pattern id="sand" width="14" height="14" patternUnits="userSpaceOnUse">
+            <circle cx="3" cy="4" r=".9"/><circle cx="10" cy="11" r=".9"/><circle cx="11" cy="2" r=".6"/><circle cx="4" cy="11" r=".6"/>
+          </pattern>
+          <pattern id="stripes" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="1" height="9"/>
+          </pattern>
+        </defs>
+
+        <!-- The sand, the box around it, and the line where the two halves meet -->
+        <rect x="112" y="90" width="528" height="382" fill="url(#sand)"/>
+        <path d="M112 90V472H640V90 M100 90V484H652V90 M100 90H138M178 90H214M244 90H364M416 90H536M566 90H652 M100 270H194M586 270H652"/>
+
+        <!-- The way in: pouring cup, then a channel under the part, with a gate up into each foot -->
+        <path class="metal" d="M138 90H178L166 112V428H284V398H298V428H482V398H496V442H166V448H150V112Z"/>
+
+        <!-- The center body: round middle, pipe connections with flanges, then the four feet -->
+        <path class="metal" d="M300 270a90 90 0 1 0 180 0a90 90 0 1 0-180 0Z"/>
+        <path class="metal" d="M218 208H240V228H540V208H562V332H540V312H240V332H218Z"/>
+        <path class="metal" d="M354 188L314 142H274V156L300 240Z M426 188L466 142H506V156L480 240Z"/>
+        <path class="metal" d="M354 352L314 398H274V384L300 300Z M426 352L466 398H506V384L480 300Z"/>
+
+        <!-- Three risers -->
+        <path class="metal" d="M214 90H244V208H214Z M364 90H416V190H364Z M536 90H566V208H536Z"/>
+
+        <!-- The core, twice: plain to cover the metal, then striped -->
+        <path style="fill: var(--deep)" d="M194 244H333.7A62 62 0 0 1 446.3 244H586V296H446.3A62 62 0 0 1 333.7 296H194Z"/>
+        <path style="fill: url(#stripes)" d="M194 244H333.7A62 62 0 0 1 446.3 244H586V296H446.3A62 62 0 0 1 333.7 296H194Z"/>
+
+        <!-- Labels, each with a line to what it names -->
+        <path d="M158 62V82 M390 62V82 M88 360H130 M652 270H672 M506 391H672"/>
+        <text x="158" y="50" text-anchor="middle">Pouring cup</text>
+        <text x="390" y="50" text-anchor="middle">Riser</text>
+        <text x="390" y="277" text-anchor="middle" class="on">Core</text>
+        <text x="80" y="366" text-anchor="end">Sand</text>
+        <text x="680" y="264">Halves<tspan x="680" dy="1.1em">meet</tspan></text>
+        <text x="680" y="385">Center<tspan x="680" dy="1.1em">body</tspan></text>
+      </svg>
+      <figcaption>A mold for a compressor center body, cut in half and simplified. The core is sand too, and keeps the inside hollow. The risers hold extra liquid metal, which feeds the part as it cools and shrinks.</figcaption>
+    </figure>
   </div>
 </main>
 

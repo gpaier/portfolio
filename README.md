@@ -8,7 +8,7 @@ To preview it, double-click `index.html`. Save a file, refresh the browser, and 
 
 | File or folder | What it does |
 | --- | --- |
-| `index.html` | Home page: intro, about, experience, skills, Datsun, projects, outside work, contact |
+| `index.html` | Home page: intro, about, experience, skills, projects, Datsun, outside work, contact |
 | `outside-work.html` | Photography, space, mountains, water, making things |
 | `projects/` | One page per project. Solar Turbines and Redwire open from Experience, not the Projects list |
 | `css/base.css` | Colors, fonts and basic text. **Start here to change the look.** |
@@ -19,11 +19,16 @@ To preview it, double-click `index.html`. Save a file, refresh the browser, and 
 | `js/site.js` | Menu, side bar, text that rises into place, and videos |
 | `js/sideways.js` | Sideways scrolling on the home page, and the Datsun photo that changes |
 | `js/drawing.js` | Line drawing in the Outside work section |
+| `js/sketches.js` | Line drawings that appear when you point at a job in Experience |
 | `js/board.js` | 3D board that turns as you scroll on the Microcontrollers page |
+| `js/running.js` | Gas turbine that runs at the top of the Solar Turbines page |
+| `js/engine.js` | Gas turbine and gas compressor that open up as you scroll on the Solar Turbines page |
 | `assets/` | Photos and logos the site uses |
+| `assets/preview.png` | The picture people see when a link to the site is shared. Some project pages use their own photo instead. |
 | `images/` | Original photos. No page uses these. |
 | `Gabriel_Paier_Resume.pdf` | The resume every "Resume" link opens |
 | `CNAME` | Tells GitHub the site's address. Leave it alone. |
+| `.gitignore` | Files git never uploads: notes, slides, spreadsheets, other PDFs and a folder named `private/` |
 
 Every CSS and JavaScript file starts with a short description and a numbered list of its sections.
 
@@ -113,3 +118,5 @@ one. Each needs its credit wherever it is shown, and the page ends with a list o
 
 The exception is `test-structure.jpg`, by Noah Webb for Fast Company. It needs written permission before it goes
 online.
+
+In `assets/solar/`, the pictures that start with `t350` and `c75` belong to Solar Turbines and are credited on the page.

@@ -1,0 +1,248 @@
+/*
+  SKETCHES: the line drawings that appear in Experience on the home page when you point at a job.
+  Loaded by index.html only.
+
+  How it works
+    Each job has <canvas class="sketch" data-sketch="turbine">. Pointing at the job, or reaching it with
+    the Tab key, draws the lines in, and the drawing moves until you leave. css/home-wide.css fades it in and out.
+    They only show in the sideways layout, because phones have nothing to point with.
+
+  Every drawing fits in a space that runs from -1 to 1 across and about -.65 to .65 down.
+  It is given "t", the seconds since you pointed at it, and returns a list of lines in the order they are drawn:
+    { points }              a line through [across, down] points
+    { points, solid }       the same, but it also hides whatever is behind it
+    { points, faint }       a lighter line
+
+  1. Drawings
+  2. Showing them
+*/
+
+/* ========== 1. Drawings ========== */
+
+const sketches = {
+
+  // Solar Turbines: a gas turbine from the side, cut in half, with its blades spinning
+  turbine(t) {
+    const HOUSING = [[-1, .56], [-.78, .44], [-.1, .35], [.02, .5], [.3, .5], [.42, .4], [.76, .48], [1, .6]];
+    const CORE = [[-.72, .18], [-.08, .26], [.04, .2], [.3, .2], [.42, .26], [.74, .26], [.92, .07], [1, .07]];
+    const steps = Array.from({ length: 81 }, (_, i) => i / 80);
+
+    // Reads a list above at any x, with a smooth curve from point to point
+    const at = (list, x) => {
+      const next = list.findIndex(point => point[0] >= x);
+      if (next < 1) return next ? list.at(-1)[1] : list[0][1];
+      const [fromX, from] = list[next - 1], [toX, to] = list[next];
+      const part = (x - fromX) / (toX - fromX);
+      return from + (to - from) * part * part * (3 - 2 * part);
+    };
+    const lines = [];
+
+    // Core: a round nose, then the shaft
+    const core = [
+      ...steps.slice(0, 40).map(s => [-.9 + .18 * (1 - Math.cos(s * Math.PI)), .18 * Math.sin(s * Math.PI)]),
+      ...steps.map(s => [-.72 + s * 1.72, at(CORE, -.72 + s * 1.72)]),
+    ];
+    lines.push({ points: [...core, ...core.map(([x, y]) => [x, -y]).reverse()], solid: true });
+
+    for (const side of [-1, 1]) {
+      // Housing, as thick as a real casting
+      const wall = steps.map(s => [-1 + 2 * s, side * at(HOUSING, -1 + 2 * s)]);
+      lines.push({ points: [...wall, ...wall.map(([x, y]) => [x, y + side * .05]).reverse(), wall[0]] });
+
+      // Flame
+      const long = .2 + .018 * Math.sin(t * 17 + side) + .012 * Math.sin(t * 29);
+      const flame = steps.map(s => [.06 + long * (1 - Math.cos(s * 2 * Math.PI)) / 2, side * .35 + .05 * Math.sin(s * 2 * Math.PI) * (1 - .5 * Math.sin(s * Math.PI))]);
+      lines.push({ points: flame });
+    }
+
+    // Rows of blades. Each slanted line is the tip of one blade, seen from the side.
+    const rows = [...[0, 1, 2, 3, 4, 5, 6].map(n => [-.68 + n * .085, .052, .1]), ...[0, 1, 2].map(n => [.47 + n * .1, .066, -.13])];
+    for (const [x, wide, twist] of rows) {
+      const tall = at(HOUSING, x) - .02;
+      const left = x - wide / 2, right = x + wide / 2;
+      lines.push({ points: [[left, -tall], [right, -tall], [right, tall], [left, tall], [left, -tall]], solid: true });
+      for (let n = 0; n < 16; n++) {
+        const angle = (n / 16 * Math.PI * 2 + t * 2.6) % (Math.PI * 2);
+        if (angle < .16 || angle > Math.PI - .16) continue;   // only the side facing you
+        lines.push({ points: [[left, tall * Math.cos(angle - twist)], [right, tall * Math.cos(angle + twist)]], faint: true });
+      }
+    }
+    return lines;
+  },
+
+  // Redwire: a solar wing that unrolls from its roll, then sways a little
+  wing(t) {
+    const part = Math.min(1, Math.max(0, (t - .25) / 2.8));
+    const open = .12 + 1.6 * part * part * (3 - 2 * part);   // how much has unrolled
+    const roll = .045 + .075 * (1 - open / 1.72);            // the roll gets thinner as it goes
+    const half = .46;                                        // half the width of the wing
+    const lines = [];
+
+    // "along" runs out from the base, "side" across the wing, and "up" lifts a point off it
+    const place = (along, side, up = 0) => [
+      -.84 + along * .92 + side * .26,
+      .3 - along * .3 + side * .42 - up + .018 * along * Math.sin(t * 1.5 + along * 2),
+    ];
+    const straight = (from, to, side) =>
+      Array.from({ length: 25 }, (_, i) => place(from + (to - from) * i / 24, side));
+
+    // Base, and the two arms that hold the wing
+    lines.push({ points: [place(0, -half), place(-.13, -.1), place(-.13, .1), place(0, half)] });
+    lines.push({ points: [place(0, -half), place(0, half)] });
+
+    // Blanket of solar cells: lines along it, then lines across it
+    for (const side of [-.4, -.2, 0, .2, .4]) lines.push({ points: straight(0, open, side), faint: Math.abs(side) < .4 });
+    for (let along = .1; along < open; along += .1) lines.push({ points: [place(along, -.4), place(along, .4)], faint: true });
+
+    // The two booms that push it open
+    for (const side of [-half, half]) lines.push({ points: straight(0, open, side) });
+
+    // The roll at the end: a long cylinder, with a spiral on the near end that turns as it unrolls
+    const rim = (angle, side) => place(open + roll * Math.cos(angle), side, roll + roll * Math.sin(angle));
+    const circle = side => Array.from({ length: 33 }, (_, i) => rim(i / 32 * Math.PI * 2, side));
+    const far = half * -1.06, close = half * 1.06;
+    const edge = .51;   // the angle where the cylinder curves out of sight, from this point of view
+    const near = circle(close);
+    lines.push({ points: circle(far), solid: true });
+    lines.push({ points: [rim(edge, far), rim(edge, close), rim(edge + Math.PI, close), rim(edge + Math.PI, far)], solid: true });
+    lines.push({ points: near, solid: true });
+    lines.push({
+      points: Array.from({ length: 41 }, (_, i) => {
+        const angle = i / 40 * Math.PI * 4 - open * 9;
+        const out = roll * (.2 + .7 * i / 40);
+        return place(open + out * Math.cos(angle), close, roll + out * Math.sin(angle));
+      }),
+      faint: true,
+    });
+    return lines;
+  },
+
+  // UC Santa Barbara: the NOAA sampler on its buoy, riding the waves
+  buoy(t) {
+    const lines = [];
+    const tilt = .06 * Math.sin(t * 1.25);
+    const bob = .03 * Math.sin(t * 1.7 + 1);
+
+    // Moves a point of the buoy with the water
+    const ride = ([x, y]) => [x * Math.cos(tilt) - y * Math.sin(tilt), .14 + bob + x * Math.sin(tilt) + y * Math.cos(tilt)];
+    const oval = (wide, y, x = 0, flat = .24) => Array.from({ length: 49 }, (_, i) => {
+      const angle = i / 48 * Math.PI * 2;
+      return ride([x + wide * Math.cos(angle), y + wide * flat * Math.sin(angle)]);
+    });
+    const wave = level => ({
+      points: Array.from({ length: 61 }, (_, i) => {
+        const x = -1 + i / 30;
+        const size = .012 + .03 * level;
+        return [x, level + size * (Math.sin(x * 7 - t * 1.6 + level * 11) + .4 * Math.sin(x * 13 + t * 1.1))];
+      }),
+      faint: true,
+    });
+
+    for (const level of [.08, .15, .23]) lines.push(wave(level));
+
+    // The float: a thick round disc
+    const bottom = oval(.6, .17), top = oval(.6, 0);
+    lines.push({ points: [...bottom.slice(0, 25), ...top.slice(24, 49), bottom[0]], solid: true });
+    lines.push({ points: top, solid: true });
+    lines.push({ points: oval(.47, -.012), faint: true });
+
+    // A ring of bolts
+    for (let n = 0; n < 14; n++) {
+      const angle = (n + .5) / 14 * Math.PI * 2;
+      lines.push({ points: oval(.012, -.006 + .535 * .24 * Math.sin(angle), .535 * Math.cos(angle), .6), faint: true });
+    }
+
+    // Housing under the solar panel, then the panel with its cells
+    lines.push({ points: [[-.24, .02], [-.24, -.2], [.06, -.2], [.06, .02], [-.24, .02]].map(ride), solid: true });
+    const panel = (along, across) => ride([-.46 + along * .62 + across * .14, -.11 - along * .13 - across * .15]);
+    lines.push({ points: [panel(0, 0), panel(1, 0), panel(1, 1), panel(0, 1), panel(0, 0)], solid: true });
+    for (const along of [.2, .4, .6, .8]) lines.push({ points: [panel(along, 0), panel(along, 1)], faint: true });
+    lines.push({ points: [panel(0, .5), panel(1, .5)], faint: true });
+
+    // Tower with the motor on top, and the sampler that moves up and down on it
+    const slide = -.2 + .1 * Math.sin(t * 1.1);
+    lines.push({ points: [[.24, .05], [.24, -.46], [.36, -.46], [.36, .05], [.24, .05]].map(ride), solid: true });
+    lines.push({ points: [[.25, -.46], [.25, -.6], [.35, -.6], [.35, -.46]].map(ride), solid: true });
+    lines.push({ points: [[.3, -.43], [.3, .02]].map(ride), faint: true });
+    lines.push({ points: [[.21, slide], [.21, slide - .09], [.43, slide - .09], [.43, slide], [.21, slide]].map(ride), solid: true });
+
+    for (const level of [.46, .54, .62]) lines.push(wave(level));
+    return lines;
+  },
+};
+
+
+/* ========== 2. Showing them ========== */
+
+function startSketch(canvas) {
+  const job = canvas.closest('.job');
+  const draw = sketches[canvas.dataset.sketch];
+  const pen = canvas.getContext('2d');
+
+  let startedAt = 0;
+  let nextFrame = 0;    // the frame we are waiting for, or 0 when nothing is showing
+  let stopSoon = 0;     // a timer that waits for the fade to finish
+
+  function frame(time) {
+    const t = Math.max(0, time - startedAt) / 1000;
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    const sharp = Math.min(2, devicePixelRatio);
+    const size = Math.min(w / 2.06, h / 1.36);
+
+    // Setting the size also clears the canvas
+    canvas.width = w * sharp;
+    canvas.height = h * sharp;
+    pen.setTransform(sharp, 0, 0, sharp, w * sharp / 2, h * sharp / 2);
+    pen.strokeStyle = getComputedStyle(canvas).color;
+    pen.lineWidth = 1.15;
+    pen.lineJoin = pen.lineCap = 'round';
+
+    const lines = draw(t);
+    lines.forEach(({ points, solid, faint }, i) => {
+      // Each line starts a little after the one before it, and is drawn from one end to the other
+      const drawn = Math.max(0, Math.min(1, (t - i / lines.length * .6) / .5));
+      if (!drawn) return;
+      const path = new Path2D();
+      let long = 0;
+      points.forEach(([x, y], n) => {
+        path.lineTo(x * size, y * size);
+        if (n) long += Math.hypot(x - points[n - 1][0], y - points[n - 1][1]) * size;
+      });
+
+      // Rub out what is behind a solid shape, so the green of the page shows through
+      if (solid) {
+        pen.globalCompositeOperation = 'destination-out';
+        pen.globalAlpha = drawn;
+        pen.fill(path);
+        pen.globalCompositeOperation = 'source-over';
+      }
+      pen.globalAlpha = faint ? .6 : 1;
+      pen.setLineDash(drawn < 1 ? [long * drawn, long + 1] : []);
+      pen.stroke(path);
+    });
+    nextFrame = requestAnimationFrame(frame);
+  }
+
+  function show() {
+    clearTimeout(stopSoon);
+    if (nextFrame || canvas.clientHeight < 90) return;   // already showing, or too little room on this screen
+    startedAt = performance.now();
+    nextFrame = requestAnimationFrame(frame);
+  }
+
+  // Keep moving until the drawing has faded out
+  function hide() {
+    clearTimeout(stopSoon);
+    stopSoon = setTimeout(() => {
+      cancelAnimationFrame(nextFrame);
+      nextFrame = 0;
+    }, 400);
+  }
+
+  job.addEventListener('pointerenter', show);
+  job.addEventListener('pointerleave', hide);
+  job.addEventListener('focus', show);
+  job.addEventListener('blur', hide);
+}
+
+document.querySelectorAll('.sketch').forEach(startSketch);

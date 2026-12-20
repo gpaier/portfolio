@@ -1,0 +1,25 @@
+# This repo is public. Git skips everything listed here, so it never gets uploaded by accident.
+
+# Put private files in a folder called "private"
+private/
+
+# Notes, slides, spreadsheets and emails
+*.doc
+*.docx
+*.pages
+*.ppt
+*.pptx
+*.key
+*.xls
+*.xlsx
+*.numbers
+*.csv
+*.eml
+*.msg
+
+# PDFs, except the resume
+*.pdf
+!Gabriel_Paier_Resume.pdf
+
+# Files macOS makes
+.DS_Store
