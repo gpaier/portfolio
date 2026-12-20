@@ -324,11 +324,11 @@
 
 /* Five items. With more, make both of these numbers smaller so the list still fits. */
 .sideways .outside .list {
-  grid-auto-rows: 12.6vh;
+  grid-auto-rows: 15.6vh;
 }
 
 .sideways .outside .name {
-  font-size: min(5vw, 8.86vh);
+  font-size: min(5.4vw, 10.4vh);
 }
 
 .sideways .drawing {
@@ -351,11 +351,6 @@
 
 .sideways .outside .about-side p {
   order: 1;
-}
-
-.sideways .outside .more {
-  margin: 0;
-  align-self: flex-start;
 }
 
 /* ========== 9. Contact ========== */

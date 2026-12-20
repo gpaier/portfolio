@@ -9,8 +9,8 @@ To preview it, double-click `index.html`. Save a file, refresh the browser, and 
 | File or folder | What it does |
 | --- | --- |
 | `index.html` | Home page: intro, about, experience, skills, projects, Datsun, outside work, contact |
-| `outside-work.html` | Photography, space, mountains, water, making things |
 | `projects/` | One page per project. Solar Turbines and Redwire open from Experience, not the Projects list |
+| `outside/` | One page per Outside work item: photography, space, mountains, water, making things |
 | `css/base.css` | Colors, fonts and basic text. **Start here to change the look.** |
 | `css/menu.css` | Side bar and menu |
 | `css/home.css` | Home page, normal layout (phones and tablets) |
@@ -19,12 +19,13 @@ To preview it, double-click `index.html`. Save a file, refresh the browser, and 
 | `js/site.js` | Menu, side bar, text that rises into place, and videos |
 | `js/sideways.js` | Sideways scrolling on the home page, and the Datsun photo that changes |
 | `js/hero.js` | Gas turbine that runs beside the name on the first screen |
-| `js/shapes.js` | The 3D tools that `hero.js` and `engine.js` are built with |
+| `js/shapes.js` | The 3D tools that `hero.js`, `engine.js` and `rocket.js` are built with |
 | `js/drawing.js` | Line drawing in the Outside work section |
 | `js/sketches.js` | Line drawings that appear when you point at a job in Experience |
 | `js/board.js` | 3D board that turns as you scroll on the Microcontrollers page |
 | `js/running.js` | Gas turbine that runs at the top of the Solar Turbines page |
 | `js/engine.js` | Gas turbine and gas compressor that open up as you scroll on the Solar Turbines page |
+| `js/rocket.js` | Rocket in flight at the top of the Space page |
 | `assets/` | Photos and logos the site uses |
 | `assets/preview.png` | The picture people see when a link to the site is shared. Some project pages use their own photo instead. |
 | `images/` | Original photos. No page uses these. |
@@ -89,8 +90,9 @@ Save the new one over `Gabriel_Paier_Resume.pdf`, with the same name.
 Phone photos can contain the place they were taken, and this repo is public. Remove that first: open the photo
 in Preview, choose Tools > Show Inspector, open the GPS tab and click Remove Location Info.
 
-- **Outside work:** put it in `assets/`, then copy an `<img>` inside `<div class="photos">`. Add `class="wide"`
-  to make it fill two thirds of a row.
+- **Outside work:** put it in `assets/outside/`, then copy an `<img>` inside a `<div class="row">`. Set `--r` to
+  the photo's width divided by its height. Rocket photos go in `assets/rocket/`. To add a step to the
+  rocket build, copy the block in the comment in `outside/space.html`.
 - **CAD pictures and diagrams:** add `class="drawing"` to the `<figure>` or the box around it. They get a white
   background and nothing is cropped.
 - **Datsun build:** put it in `assets/datsun/`, then copy an `<img>` inside a `<div class="row">`. Set `--r` to
@@ -98,12 +100,12 @@ in Preview, choose Tools > Show Inspector, open the GPS tab and click Remove Loc
 
 ### Add something to the Outside work list
 
-In `index.html`, copy one `<li>` in that list. `data-draw` picks its drawing: `aperture`, `rocket`, `mountain`, `water` or
-`pot`. To make a new drawing, add a function to `shapes` in `js/drawing.js`.
+Copy a page in `outside/`, rename it and change the text. Then in `index.html`, copy one `<li>` in that list and
+point it at the new page. `data-draw` picks its drawing: `aperture`, `rocket`, `mountain`, `water` or `pot`. To make a new drawing, add a function to `shapes` in `js/drawing.js`.
 
 ### Change a menu link
 
-The side bar and menu are written out in every page, so make the same change in all eleven HTML files.
+The side bar and menu are written out in every page, so make the same change in all fifteen HTML files.
 
 ## Publishing
 

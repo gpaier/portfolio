@@ -415,11 +415,6 @@ html:not(.sideways) .hero svg {
 
 /* ========== 7. Outside work ========== */
 
-.outside .more {
-  display: inline-block;
-  margin-top: 30px;
-}
-
 /*
   The line drawing, made by js/drawing.js.
   On phones it stays under the top bar while the list scrolls past. For that, the two columns

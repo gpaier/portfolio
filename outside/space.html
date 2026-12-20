@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Name on the browser tab, then what search results and shared links show -->
+  <title>Space | Gabe Paier</title>
+  <meta name="description" content="A rocket build, a Space Shuttle and a launch over the water.">
+  <meta property="og:title" content="Space | Gabe Paier">
+  <meta property="og:description" content="A rocket build, a Space Shuttle and a launch over the water.">
+  <meta property="og:image" content="https://gabepaier.com/assets/preview.png">
+
+  <!-- Icon, fonts and styles -->
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&family=Instrument+Serif&display=swap">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/menu.css">
+  <link rel="stylesheet" href="../css/pages.css">
+
+  <!-- Scripts. "defer" means they wait until the page has loaded. -->
+  <script src="../js/site.js" defer></script>
+  <script src="../js/shapes.js" defer></script>
+  <script src="../js/rocket.js" defer></script>
+</head>
+
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ========== Side bar and menu ==========
+  These are the same on every page. If you change a link here, change it on the other pages too. -->
+<div class="rail">
+  <button class="burger" type="button" aria-label="Open menu" aria-haspopup="dialog"><i></i><i></i></button>
+  <span class="where" aria-hidden="true">Outside work</span>
+  <a class="home" href="../index.html#top">Gabe Paier</a>
+  <a class="cv" href="../Gabriel_Paier_Resume.pdf">Resume</a>
+  <span class="done"></span>
+</div>
+
+<dialog class="menu" aria-label="Menu">
+  <nav>
+    <a href="../index.html#top" style="--i:0"><span>Home</span></a>
+    <a href="../index.html#about" style="--i:1"><span>About</span></a>
+    <a href="../index.html#experience" style="--i:2"><span>Experience</span></a>
+    <a href="../index.html#projects" style="--i:3"><span>Projects</span></a>
+    <a href="../index.html#outside" style="--i:4"><span>Outside work</span></a>
+    <a href="../index.html#contact" style="--i:5"><span>Contact</span></a>
+  </nav>
+  <p>
+    <a href="mailto:gpaier@pm.me">gpaier@pm.me</a>
+    <a href="https://www.linkedin.com/in/gabriel-paier/">LinkedIn</a>
+    <a href="../Gabriel_Paier_Resume.pdf">Resume (PDF)</a>
+  </p>
+  <button class="shut" type="button">Close</button>
+</dialog>
+
+<!-- Without JavaScript the menu cannot open and the rocket cannot be drawn, so hide them -->
+<noscript><style>.burger { visibility: hidden; } .flight { display: none; }</style></noscript>
+
+<!-- ========== Space ========== -->
+<main id="main" class="case" data-name="Outside work">
+  <h1>Space</h1>
+  <p class="lede">I grew up looking up. Now I’ve built a rocket of my own.</p>
+
+  <!-- First thing you see: a line drawing of the rocket in flight (js/rocket.js). The button in the corner stops and starts its motor. -->
+  <figure class="lead running flight">
+    <canvas class="rocket" role="img" aria-label="Moving line drawing of the rocket in flight. Its motor fires and air streams past. It has a long pointed nose, two joined body tubes and four fins."></canvas>
+    <button type="button" hidden>Stop the motor</button>
+  </figure>
+
+  <!-- Facts and specs on the left (dt is the label, dd the answer), text on the right. The specs are the kit maker's numbers. -->
+  <div class="story">
+    <div>
+      <dl>
+        <dt>Project</dt><dd>Rocket built from the <a href="https://locprecision.com/products/miss-fire">Miss Fire kit</a></dd>
+        <dt>Goal</dt><dd>Level 1 high power rocketry certification</dd>
+        <dt>Started</dt><dd>October 2025</dd>
+        <dt>Status</dt><dd>Built and primed. Paint is next, then the certification flight.</dd>
+      </dl>
+      <dl class="specs">
+        <dt>Size</dt><dd>56 inches tall, 3.1 inches wide</dd>
+        <dt>Weight</dt><dd>1,500 g with fiberglass, 1,160 g without (kit maker’s numbers)</dd>
+        <dt>Motor</dt><dd>38 mm mount, LOC 3D retainer</dd>
+        <dt>Parachute</dt><dd>36-inch ripstop nylon</dd>
+        <dt>Shock cord</dt><dd>15 feet of 3/8-inch nylon on an eyebolt</dd>
+        <dt>Fins, rings</dt><dd>1/4-inch wood (LOC-N)</dd>
+      </dl>
+    </div>
+
+    <div>
+      <h2>The rocket</h2>
+      <p>I built this rocket from a kit called Miss Fire. The wooden fins and cardboard tubes come in the box. The sanding, bonding and fiberglass work are up to the builder, and they decide how strong and straight the rocket is.</p>
+      <p>To get the fins right, I designed and 3D printed two tools of my own: an angle guide for sanding them, and a frame that holds them in line while the epoxy cures.</p>
+
+      <h2>The Level 1 flight</h2>
+      <p>I’ll fly this rocket for my Level 1 high power rocketry certification. To pass, I have to build the rocket myself, fly it on an H or I motor (160 to 640 newton-seconds of total impulse) and recover it safely. Level 1 then lets me buy and fly motors in those two classes.</p>
+    </div>
+  </div>
+
+  <!-- The rocket build, in order. To add a step, copy this whole block from <div class="step"> to its last </div>:
+
+    <div class="step">
+      <div class="step-text">
+        <h2>Title</h2>
+        <div>
+          <p class="when">Month and year</p>
+          <p>One or two sentences.</p>
+        </div>
+      </div>
+      <div class="strip">
+        <div class="row">
+          <img src="../assets/rocket/photo.jpg" alt="What the photo shows" width="1500" height="1000" style="--r:1.5" loading="lazy">
+        </div>
+      </div>
+    </div>
+
+    Set "r" to the photo's width divided by its height. -->
+  <div class="build">
+    <div class="step">
+      <div class="step-text">
+        <h2>Shaping the fins</h2>
+        <div>
+          <p class="when">October 2025</p>
+          <p>The laser-cut fins start with square edges. I beveled them with an orbital sander, using a 3D printed angle guide I made to keep all four fins consistent.</p>
+        </div>
+      </div>
+      <div class="strip">
+        <div class="row">
+          <img src="../assets/rocket/sanding.jpg" alt="A wooden fin with the black angle guide taped beside its beveled edge, next to an orbital sander" width="1500" height="1000" style="--r:1.5" loading="lazy">
+          <img src="../assets/rocket/bevel.jpg" alt="A hand holding a finished fin with beveled edges" width="750" height="1000" style="--r:0.75" loading="lazy">
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-text">
+        <h2>Building the fin section</h2>
+        <div>
+          <p class="when">Rings, fins and motor tube</p>
+          <p>I fitted everything together dry first. Notched rings locate the four fins around the motor tube, and the top ring has an eyebolt for the parachute cord.</p>
+          <p>Then I bonded it all together with epoxy. I designed and 3D printed the black frame to align the fins and hold them while the epoxy cured.</p>
+        </div>
+      </div>
+      <div class="strip">
+        <div class="row">
+          <img src="../assets/rocket/eyebolt.jpg" alt="A wooden ring with a steel eyebolt, held in a hand" width="1000" height="853" style="--r:1.172" loading="lazy">
+          <img src="../assets/rocket/dry-fit.jpg" alt="Two fins standing between two notched rings, with another fin and the eyebolt ring beside them" width="853" height="900" style="--r:0.948" loading="lazy">
+          <img src="../assets/rocket/frame.jpg" alt="Four fins around the motor tube, held in line by the black frame" width="853" height="960" style="--r:0.889" loading="lazy">
+          <img src="../assets/rocket/fin-can.jpg" alt="The bonded fin section standing beside the slotted body tube it slides into" width="853" height="1280" style="--r:0.667" loading="lazy">
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-text">
+        <h2>Into the body</h2>
+        <div>
+          <p class="when">Slots and epoxy fillets</p>
+          <p>The body tube has a slot for each fin, so the fins pass through it and bond to both the motor tube inside and the body outside.</p>
+          <p>I masked each joint with tape, then smoothed a curved strip of epoxy, called a fillet, along both sides of every fin. It spreads the load and leaves no sharp corner.</p>
+        </div>
+      </div>
+      <div class="strip">
+        <div class="row">
+          <img src="../assets/rocket/slotted-in.jpg" alt="The body tube with its fins slotted in" width="733" height="1100" style="--r:0.667" loading="lazy">
+          <img src="../assets/rocket/end-on.jpg" alt="The rocket from below, with four fins in an X and blue tape over the end" width="1280" height="853" style="--r:1.5" loading="lazy">
+          <img src="../assets/rocket/taped.jpg" alt="Blue tape on the fins and body, leaving a narrow gap along each joint" width="600" height="900" style="--r:0.667" loading="lazy">
+          <img src="../assets/rocket/fillets-done.jpg" alt="The rocket standing upright with its fillets finished" width="853" height="1280" style="--r:0.667" loading="lazy">
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-text">
+        <h2>Fiberglass</h2>
+        <div>
+          <p class="when">Fins, then the whole body</p>
+          <p>I covered the fins with fiberglass that runs from the tip of one fin, across the body, to the tip of the next. A layer of peel ply, a cloth that pulls off once the epoxy cures, leaves a smoother surface. The rough edges get trimmed afterward.</p>
+          <p>Then I joined the two body tubes with a coupler and wrapped the full length in fiberglass.</p>
+        </div>
+      </div>
+      <div class="strip">
+        <div class="row">
+          <img src="../assets/rocket/peel-ply.jpg" alt="Blue peel ply over the fins while the epoxy cures" width="760" height="620" style="--r:1.226" loading="lazy">
+          <img src="../assets/rocket/glassed.jpg" alt="The rocket held on a wooden pole, with rough-edged fiberglass over its four wooden fins" width="1280" height="853" style="--r:1.5" loading="lazy">
+          <img src="../assets/rocket/coupler.jpg" alt="The brown coupler sticking out of the lower body tube" width="667" height="1000" style="--r:0.667" loading="lazy">
+          <img src="../assets/rocket/overwrap.jpg" alt="The full-length body wrapped in fiberglass, with extra cloth at the open end" width="733" height="1100" style="--r:0.667" loading="lazy">
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-text">
+        <h2>Finished</h2>
+        <div>
+          <p class="when">Primed and ready for paint</p>
+          <p>The first two photos show the fins in bare wood, then finished. The surface is now smooth, and the fillets blend each fin into the body.</p>
+        </div>
+      </div>
+      <div class="strip">
+        <div class="row">
+          <img src="../assets/rocket/fillets.jpg" alt="Bare wooden fins joined to the body with smooth strips of epoxy" width="853" height="1280" style="--r:0.667" loading="lazy">
+          <img src="../assets/rocket/fins-finished.jpg" alt="The finished fins in white primer, smooth, with rounded joints" width="1100" height="1100" style="--r:1" loading="lazy">
+          <img src="../assets/rocket/finished.jpg" alt="The whole rocket in white primer, leaning on a wooden cabinet and standing taller than the record player on top of it" width="951" height="1702" style="--r:0.559" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photos. Set "r" to a photo's width divided by its height. -->
+  <div class="step">
+    <div class="step-text">
+      <h2>From a young age</h2>
+      <div>
+        <p>Space has been a passion of mine since I was little. In April 2012, my mom and I went to see the Space Shuttle Discovery arrive at the National Air and Space Museum near Washington, D.C. It was Discovery’s last trip, on the back of NASA’s 747, and I took this photo as it came in to land.</p>
+        <p>Five years later, my brother and I watched the 2017 solar eclipse at NASA’s Wallops Flight Facility in Virginia. We stood beside a sounding rocket, the kind NASA uses for short research flights to space.</p>
+        <p>Then I started building small kit rockets of my own. And now here we are, with a high power rocket almost ready to fly.</p>
+      </div>
+    </div>
+    <div class="strip">
+      <div class="row">
+        <img src="../assets/outside/shuttle.jpg" alt="The Space Shuttle Discovery on the back of a white NASA 747, flying low over trees with its wheels down" width="906" height="615" style="--r:1.47" loading="lazy">
+        <img src="../assets/outside/eclipse.jpg" alt="My brother and me in eclipse glasses, looking up at the sky, with a crowd and a tall sounding rocket behind them" width="1010" height="1660" style="--r:0.608" loading="lazy">
+        <img src="../assets/outside/rocket.jpg" alt="A small rocket climbing over the ocean, with someone watching from the rocks" width="916" height="1110" style="--r:0.825" loading="lazy">
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ========== Bottom of the page ========== -->
+<a class="next" data-name="Outside work" href="mountains.html">
+  More outside work
+  <h2>Mountains</h2>
+</a>
+
+<footer class="foot" data-name="Outside work">
+  <a href="../index.html#outside">All outside work</a>
+  <a href="mailto:gpaier@pm.me">gpaier@pm.me</a>
+  <a href="https://www.linkedin.com/in/gabriel-paier/">LinkedIn</a>
+</footer>
+</body>
+</html>

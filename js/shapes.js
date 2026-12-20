@@ -1,6 +1,7 @@
 /*
-  SHAPES: the tools that build the 3D line drawings of machines.
-  Loaded before the files that use it: js/hero.js on the home page and js/engine.js on the Solar Turbines page.
+  SHAPES: the tools that build the 3D line drawings of machines and the rocket.
+  Loaded before the files that use it: js/hero.js on the home page, js/engine.js on the Solar Turbines page
+  and js/rocket.js on the Space page.
 
   How it works
     Every surface is cut into small flat pieces, each filled with the background color. The far ones are

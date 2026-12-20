@@ -1,12 +1,11 @@
 /*
-  PAGES: the project pages and Outside work.
+  PAGES: the project pages and the Outside work pages.
 
   1. Top of the page   title, summary and the first picture
   2. Story             facts on the left, text on the right
-  3. Photos            four layouts: parts, steps, photos and fixes
-  4. Outside work      one block per passion
-  5. Bottom            next project and contact links
-  6. Phones            (640px and down) everything in one column
+  3. Photos            three layouts: parts, steps and fixes
+  4. Bottom            next project and contact links
+  5. Phones            (640px and down) everything in one column
 */
 
 /* ========== 1. Top of the page ========== */
@@ -32,8 +31,8 @@
   text-wrap: balance;
 }
 
-/* .lead is whatever comes first: photos (.pair), a number (.panel), or a logo and a number (.split) */
-.lead {
+/* .lead is whatever comes first: photos (.pair or .strip), a number (.panel), or a logo and a number (.split) */
+.lead, .lead.strip {
   margin-top: clamp(32px, 5vw, 72px);
 }
 
@@ -169,15 +168,34 @@
   paint-order: stroke;
 }
 
-/* The machines that open up (Solar Turbines). js/engine.js draws them in these two colors. */
-.engine {
+/* Moving line drawings: the machines (Solar Turbines, js/engine.js) and the rocket (Space, js/rocket.js).
+   They are drawn in these two colors. */
+.engine, .rocket {
   display: block;
   width: 100%;
   background: var(--deep);
   color: var(--sage);
 }
 
-/* The turbine that runs at the top of the same page (js/running.js), with its stop button beside the caption */
+.rocket {
+  aspect-ratio: 16 / 5;
+  max-height: 460px;
+}
+
+/* Its stop button sits in the corner of the drawing */
+.flight {
+  position: relative;
+}
+
+.running.flight button {
+  position: absolute;
+  right: 20px;
+  bottom: 10px;
+  color: var(--sage);
+}
+
+/* The turbine that runs at the top of the Solar Turbines page (js/running.js), with its stop button beside the caption.
+   The rocket uses the same button. */
 .running .engine {
   aspect-ratio: 3;
   max-height: 680px;
@@ -229,6 +247,25 @@
 
 .story dt:first-child {
   margin-top: 0;
+}
+
+/* .specs is a small table under the facts, with a line above each row (Space) */
+.story .specs {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  margin-top: 28px;
+  font-size: .9em;
+  border-bottom: 1px solid var(--line);
+}
+
+.story .specs > * {
+  margin: 0;
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+}
+
+.story .specs dt {
+  padding-right: 20px;
 }
 
 /* Text */
@@ -431,25 +468,6 @@
   }
 }
 
-/* Photos: a grid of three. Use .wide to fill two places (Outside work). */
-.photos {
-  grid-column: 1 / -1;
-  margin-top: 24px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-.photos img {
-  width: 100%;
-  height: clamp(260px, 42vw, 720px);
-  object-fit: cover;
-}
-
-.photos .wide {
-  grid-column: span 2;
-}
-
 /* Parts, a pair or a full photo inside a step (Redwire, NOAA) */
 .step .parts, .step .pair, .step .full, .step .split {
   margin-top: 28px;
@@ -577,33 +595,7 @@
   white-space: nowrap;
 }
 
-/* ========== 4. Outside work ========== */
-
-.passion {
-  display: grid;
-  grid-template-columns: 4fr 8fr;
-  gap: 20px 5vw;
-  padding-top: 34px;
-  margin-top: clamp(44px, 6vw, 96px);
-  border-top: 1px solid var(--line);
-  scroll-margin-top: var(--rail);
-}
-
-.passion h2 {
-  font-size: clamp(40px, 4.2vw, 78px);
-}
-
-.passion p {
-  font-size: clamp(18px, 1.4vw, 24px);
-  line-height: 1.45;
-  max-width: 34em;
-}
-
-.passion p + p {
-  margin-top: 16px;
-}
-
-/* ========== 5. Bottom ========== */
+/* ========== 4. Bottom ========== */
 
 .next {
   display: block;
@@ -636,26 +628,22 @@
   padding: 8px 0;
 }
 
-/* ========== 6. Phones ========== */
+/* ========== 5. Phones ========== */
 
 @media (max-width: 640px) {
-  .story, .pair, .parts, .step-text, .fixes, .passion, .photos, .split {
+  .story, .pair, .parts, .step-text, .fixes, .split {
     grid-template-columns: 1fr;
-  }
-
-  .photos .wide {
-    grid-column: auto;
   }
 
   .running .engine {
     aspect-ratio: 2;
   }
 
-  .running figcaption {
-    flex-direction: column;
+  .rocket {
+    aspect-ratio: 5 / 3;
   }
 
-  .photos img {
-    height: auto;
+  .running figcaption {
+    flex-direction: column;
   }
 }

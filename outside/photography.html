@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Name on the browser tab, then what search results and shared links show -->
+  <title>Photography | Gabe Paier</title>
+  <meta name="description" content="Film cameras, a Sony A6400 and a couple of different lenses.">
+  <meta property="og:title" content="Photography | Gabe Paier">
+  <meta property="og:description" content="Film cameras, a Sony A6400 and a couple of different lenses.">
+  <meta property="og:image" content="https://gabepaier.com/assets/preview.png">
+
+  <!-- Icon, fonts and styles -->
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&family=Instrument+Serif&display=swap">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/menu.css">
+  <link rel="stylesheet" href="../css/pages.css">
+
+  <!-- Scripts. "defer" means they wait until the page has loaded. -->
+  <script src="../js/site.js" defer></script>
+</head>
+
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ========== Side bar and menu ==========
+  These are the same on every page. If you change a link here, change it on the other pages too. -->
+<div class="rail">
+  <button class="burger" type="button" aria-label="Open menu" aria-haspopup="dialog"><i></i><i></i></button>
+  <span class="where" aria-hidden="true">Outside work</span>
+  <a class="home" href="../index.html#top">Gabe Paier</a>
+  <a class="cv" href="../Gabriel_Paier_Resume.pdf">Resume</a>
+  <span class="done"></span>
+</div>
+
+<dialog class="menu" aria-label="Menu">
+  <nav>
+    <a href="../index.html#top" style="--i:0"><span>Home</span></a>
+    <a href="../index.html#about" style="--i:1"><span>About</span></a>
+    <a href="../index.html#experience" style="--i:2"><span>Experience</span></a>
+    <a href="../index.html#projects" style="--i:3"><span>Projects</span></a>
+    <a href="../index.html#outside" style="--i:4"><span>Outside work</span></a>
+    <a href="../index.html#contact" style="--i:5"><span>Contact</span></a>
+  </nav>
+  <p>
+    <a href="mailto:gpaier@pm.me">gpaier@pm.me</a>
+    <a href="https://www.linkedin.com/in/gabriel-paier/">LinkedIn</a>
+    <a href="../Gabriel_Paier_Resume.pdf">Resume (PDF)</a>
+  </p>
+  <button class="shut" type="button">Close</button>
+</dialog>
+
+<!-- Without JavaScript the menu cannot open, so hide its button -->
+<noscript><style>.burger { visibility: hidden; }</style></noscript>
+
+<!-- ========== Photography ========== -->
+<main id="main" class="case" data-name="Outside work">
+  <h1>Photography</h1>
+  <p class="lede">I have a deep love for photography, especially film cameras.</p>
+
+  <!-- Photos. To add one, copy an <img> line and set "r" to its width divided by its height.
+    Start a new <div class="row"> after two or three photos. -->
+  <div class="lead strip">
+    <div class="row">
+      <img src="../assets/canyon.jpg" alt="Light falling across the curved orange walls of a slot canyon" width="1280" height="860" style="--r:1.49">
+      <img src="../assets/beach.jpg" alt="Black and white photo of a weathered piece of rock on an empty beach" width="1600" height="1060" style="--r:1.51">
+    </div>
+  </div>
+
+  <!-- Facts on the left (dt is the label, dd the answer), text on the right -->
+  <div class="story">
+    <dl>
+      <dt>Cameras</dt><dd>Film cameras and a Sony A6400</dd>
+    </dl>
+
+    <div>
+      <h2>Film and digital</h2>
+      <p>Film is my favorite, but I also have a lot of fun with my Sony A6400 and a couple of different lenses.</p>
+      <p>There are two more of my photos on the <a href="space.html">Space page</a>: a Space Shuttle riding on the back of NASA’s 747, and a rocket launching over the water.</p>
+    </div>
+  </div>
+</main>
+
+<!-- ========== Bottom of the page ========== -->
+<a class="next" data-name="Outside work" href="space.html">
+  More outside work
+  <h2>Space</h2>
+</a>
+
+<footer class="foot" data-name="Outside work">
+  <a href="../index.html#outside">All outside work</a>
+  <a href="mailto:gpaier@pm.me">gpaier@pm.me</a>
+  <a href="https://www.linkedin.com/in/gabriel-paier/">LinkedIn</a>
+</footer>
+</body>
+</html>
