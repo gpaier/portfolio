@@ -180,7 +180,7 @@ html:has(.menu[open]) .burger i + i {
   font: 400 min(12.2vh, 17vw)/1.06 var(--serif);
   letter-spacing: -.035em;
   text-decoration: none;
-  opacity: .34;
+  opacity: .5;
   transition: opacity .3s;
 }
 
@@ -190,7 +190,7 @@ html:has(.menu[open]) .burger i + i {
 }
 
 .menu nav:has(a:hover) a:not(:hover) {
-  opacity: .34;
+  opacity: .5;
 }
 
 /* Email, LinkedIn and resume at the bottom */
@@ -306,9 +306,9 @@ html:has(.menu[open]) .burger i + i {
   clip-path: inset(0);
 }
 
-/* Its links rise one after another */
+/* Its links rise one after another. The space at the top is for the outline when you use the keyboard. */
 .motion .menu nav a {
-  clip-path: inset(0 -.1em -.2em);
+  clip-path: inset(-.1em -.1em -.2em);
 }
 
 .motion .menu nav span {

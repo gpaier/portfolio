@@ -122,8 +122,9 @@
   display: flex;
 }
 
+/* Narrow enough that the first two jobs fit beside it */
 .sideways .jobs-intro {
-  width: 50vw;
+  width: 40vw;
   padding: 6vh var(--gut);
   display: flex;
   flex-direction: column;

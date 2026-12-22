@@ -22,6 +22,7 @@
   color: var(--paper);
   min-height: calc(100vh - var(--rail));
   min-height: calc(100svh - var(--rail));
+  scroll-margin-top: var(--rail);   /* so links to the top do not hide the first line under the bar */
   padding: 26px var(--gut) 24px;
   display: flex;
   flex-direction: column;

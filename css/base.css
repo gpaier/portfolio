@@ -96,8 +96,8 @@ h2 {
   letter-spacing: -.035em;
 }
 
-/* The "Skip to content" link moves here, so it needs no outline */
-main:focus {
+/* The "Skip to content" link moves here, or to a section of the home page (js/sideways.js), so they need no outline */
+main:focus, [tabindex="-1"]:focus {
   outline: 0;
 }
 

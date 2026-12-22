@@ -106,22 +106,47 @@ function measure() {
 
 /* ========== 4. Turning it on and off ========== */
 
+// The section you are at, so turning a tablet or resizing the window does not lose your place
+let place = null;
+let resizing = 0;   // a timer that runs while the window is changing size
+
+function notePlace() {
+  if (resizing) return;   // the layout is in between, so keep the last good place
+  const atEnd = !active && scrollY > 0 && scrollY + innerHeight >= root.scrollHeight - 2;
+  place = atEnd ? sections.at(-1) : sections.findLast(section => active
+    ? Math.min(startOf(section), maxScroll) <= scrollY + 2
+    : section.getBoundingClientRect().top <= innerHeight * .3) || sections[0];
+}
+
 function chooseLayout() {
   active = wideScreen.matches;
   root.classList.toggle('sideways', active);
-  if (active) return measure();
+
+  if (active) {
+    measure();
+    if (place) goTo(place);
+    position = clamp(scrollY, 0, maxScroll);
+    placeRow();
+    return;
+  }
 
   // Back to the normal layout: undo everything above
   cancelAnimationFrame(nextFrame);
   nextFrame = maxScroll = position = 0;
   stage.style.height = track.style.transform = '';
   wipe.style.removeProperty('--cut');
+  if (place) place.scrollIntoView();
   showPaintOnScroll();
   updateBarOnScroll();
 }
 
 addEventListener('scroll', startGliding, { passive: true });
 addEventListener('scroll', showPaintOnScroll, { passive: true });
+addEventListener('scroll', notePlace, { passive: true });
+addEventListener('resize', () => {
+  clearTimeout(resizing);
+  resizing = setTimeout(() => { resizing = 0; notePlace(); }, 300);
+});
 addEventListener('resize', measure);
 addEventListener('resize', showPaintOnScroll);
 new ResizeObserver(measure).observe(track);
@@ -130,12 +155,11 @@ wideScreen.addEventListener('change', chooseLayout);
 
 /* ========== 5. Links and keyboard ========== */
 
-// Scrolls to a section, such as #projects. Returns false if there is no such section.
-function goTo(hash) {
-  const section = hash.length > 1 && document.getElementById(hash.slice(1));
-  if (!section) return false;
+// The section a link such as #projects points to, or null
+const sectionFor = hash => document.getElementById(hash.slice(1));
+
+function goTo(section) {
   scrollTo(0, clamp(startOf(section), 0, maxScroll));
-  return true;
 }
 
 // Links to a section of this page
@@ -143,10 +167,21 @@ document.addEventListener('click', event => {
   const link = event.target.closest('a[href^="#"]');
   if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return; // leave "open in new tab" alone
   menu.close();
-  if (!active || !goTo(link.hash)) return;
+  const section = sectionFor(link.hash);
+  if (!active || !section) return;
   event.preventDefault();
-  if (location.hash !== link.hash) history.pushState(null, '', link.hash);
-  if (link.classList.contains('skip')) document.getElementById('main').focus({ preventScroll: true });
+  // Add to the history before moving, so Back returns to where you were
+  if (location.hash !== link.hash) history.pushState({ byLink: true }, '', link.hash);
+  goTo(section);
+  // The next Tab carries on from the section
+  section.tabIndex = -1;
+  section.focus({ preventScroll: true });
+});
+
+// A #section typed into the address bar. The browser handles Back and the links above by itself.
+addEventListener('hashchange', () => {
+  const section = sectionFor(location.hash);
+  if (active && section && !history.state?.byLink) goTo(section);
 });
 
 // Keep whatever the Tab key lands on in view
@@ -199,7 +234,8 @@ chooseLayout();
 
 // Open at the #section in the address, but let Back and Reload return to where you were
 const firstVisit = performance.getEntriesByType('navigation')[0]?.type === 'navigate';
-if (active && firstVisit && location.hash && goTo(location.hash)) {
+if (active && firstVisit && sectionFor(location.hash)) {
+  goTo(sectionFor(location.hash));
   position = clamp(scrollY, 0, maxScroll);
   placeRow();
 }

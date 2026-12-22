@@ -27,7 +27,8 @@ To preview it, double-click `index.html`. Save a file, refresh the browser, and 
 | `js/engine.js` | Gas turbine and gas compressor that open up as you scroll on the Solar Turbines page |
 | `js/rocket.js` | Rocket in flight at the top of the High power rocketry page, and a calmer one for it in the home page's Projects list |
 | `assets/` | Photos and logos the site uses |
-| `assets/preview.png` | The picture people see when a link to the site is shared. Some project pages use their own photo instead. |
+| `assets/preview.png` | The picture people see when a link to the site is shared |
+| `assets/preview/` | The same for project pages that have their own, 1200 x 630 pixels |
 | `assets/*-line.svg` | Line drawings for the Projects list (stove, mill, car, bolted joint), each with a little movement that stops for people who asked for less motion |
 | `assets/favicon.svg`, `favicon.png` | The "GP" tab icon. The PNG is a 48px copy for browsers that can’t show the SVG. |
 | `assets/apple-touch-icon.png` | "Gabe Paier" on green, 180px: what an iPhone shows when someone saves the site to the home screen |

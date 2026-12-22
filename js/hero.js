@@ -20,7 +20,9 @@ const VIEW = { side: .52, down: .2, middle: 4.4 };
 
 // The casing goes around from the first angle to the last. What is left out is the quarter cut away.
 const CUT = { start: TURN * .27, turn: TURN * .68 };
-const ROUND = 56;    // flat pieces around the big parts. More makes a smoother curve.
+// Phones and small tablets are slower, so they get fewer pieces, and 30 frames a second instead of 60
+const smallScreen = matchMedia('(max-width: 1023px)').matches;
+const ROUND = smallScreen ? 32 : 56;    // flat pieces around the big parts. More makes a smoother curve.
 
 // The open inlet at the front. Each point is [x, radius].
 const INLET = {
@@ -262,6 +264,10 @@ function startHero() {
   let inView = false;
 
   function run(time) {
+    if (smallScreen && inView && time - before < 30) {   // too soon for the next picture
+      frameId = requestAnimationFrame(run);
+      return;
+    }
     const step = Math.min(.05, (time - before) / 1000);   // seconds since the last frame
     before = time;
     clock += step;
@@ -288,7 +294,7 @@ function startHero() {
   new ResizeObserver(() => {
     w = heroCanvas.clientWidth;
     h = heroCanvas.clientHeight;
-    const sharp = Math.max(2, devicePixelRatio);   // at least 2, because the lines are fine
+    const sharp = 2;   // twice the size on every screen: the lines are fine, and more would only be slower
     heroCanvas.width = w * sharp;
     heroCanvas.height = h * sharp;
     pen.scale(sharp, sharp);
