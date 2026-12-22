@@ -322,7 +322,7 @@
 
 /* ========== 8. Outside work ========== */
 
-/* Five items. With more, make both of these numbers smaller so the list still fits. */
+/* Sized for up to five items (there are four now). With more, make both of these numbers smaller so the list still fits. */
 .sideways .outside .list {
   grid-auto-rows: 15.6vh;
 }

@@ -5,14 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- Name on the browser tab, then what search results and shared links show -->
-  <title>Space | Gabe Paier</title>
-  <meta name="description" content="A rocket build, a Space Shuttle and a launch over the water.">
-  <meta property="og:title" content="Space | Gabe Paier">
-  <meta property="og:description" content="A rocket build, a Space Shuttle and a launch over the water.">
+  <title>High power rocketry | Gabe Paier</title>
+  <meta name="description" content="A high power rocket for Level 1 certification, from OpenRocket simulation to a fiberglass build.">
+  <meta property="og:title" content="High power rocketry | Gabe Paier">
+  <meta property="og:description" content="A high power rocket for Level 1 certification, from OpenRocket simulation to a fiberglass build.">
   <meta property="og:image" content="https://gabepaier.com/assets/preview.png">
 
-  <!-- Icon, fonts and styles -->
+  <!-- Icons (the tab icon as a PNG for older browsers, the same as an SVG, and the phone home-screen icon), fonts and styles -->
+  <link rel="icon" href="../assets/favicon.png" type="image/png" sizes="48x48">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&family=Instrument+Serif&display=swap">
@@ -34,7 +36,7 @@
   These are the same on every page. If you change a link here, change it on the other pages too. -->
 <div class="rail">
   <button class="burger" type="button" aria-label="Open menu" aria-haspopup="dialog"><i></i><i></i></button>
-  <span class="where" aria-hidden="true">Outside work</span>
+  <span class="where" aria-hidden="true">Projects</span>
   <a class="home" href="../index.html#top">Gabe Paier</a>
   <a class="cv" href="../Gabriel_Paier_Resume.pdf">Resume</a>
   <span class="done"></span>
@@ -60,9 +62,11 @@
 <!-- Without JavaScript the menu cannot open and the rocket cannot be drawn, so hide them -->
 <noscript><style>.burger { visibility: hidden; } .flight { display: none; }</style></noscript>
 
-<!-- ========== Space ========== -->
-<main id="main" class="case" data-name="Outside work">
-  <h1>Space</h1>
+<!-- ========== High power rocketry ========== -->
+<main id="main" class="case" data-name="Projects">
+  <!-- Back to this page's section of the home page -->
+  <a class="back" href="../index.html#projects" aria-label="Back to Projects"><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M34 6H1M6 1L1 6l5 5"/></svg>Projects</a>
+  <h1>High power rocketry</h1>
   <p class="lede">I grew up looking up. Now I’ve built a rocket of my own.</p>
 
   <!-- First thing you see: a line drawing of the rocket in flight (js/rocket.js). The button in the corner stops and starts its motor. -->
@@ -249,16 +253,19 @@
       </div>
     </div>
   </div>
+
+  <!-- The same back link again, so you don't have to scroll to the top -->
+  <a class="back end" href="../index.html#projects" aria-label="Back to Projects"><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M34 6H1M6 1L1 6l5 5"/></svg>Projects</a>
 </main>
 
 <!-- ========== Bottom of the page ========== -->
-<a class="next" data-name="Outside work" href="mountains.html">
-  More outside work
-  <h2>Mountains</h2>
+<a class="next" data-name="Projects" href="peakheat.html">
+  Next project
+  <h2>PeakHeat camping stove</h2>
 </a>
 
-<footer class="foot" data-name="Outside work">
-  <a href="../index.html#outside">All outside work</a>
+<footer class="foot" data-name="Projects">
+  <a href="../index.html#projects">All projects</a>
   <a href="mailto:gpaier@pm.me">gpaier@pm.me</a>
   <a href="https://www.linkedin.com/in/gabriel-paier/">LinkedIn</a>
 </footer>

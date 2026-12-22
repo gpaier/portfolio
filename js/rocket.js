@@ -1,12 +1,16 @@
 /*
-  ROCKET: the line drawing of a rocket in flight at the top of the Space page.
-  Loaded by outside/space.html only, after js/shapes.js, which has the tools it is built with.
+  ROCKET: the line drawing of a rocket in flight at the top of the High power rocketry page,
+  and a smaller one for High power rocketry in the Projects list on the home page.
+  Loaded by projects/high-power-rocketry.html and index.html, after js/shapes.js, which has the tools it is built with.
 
   How it works
     The motor lights, then the rocket flies while it turns slowly. The rocket itself stays in place:
     air rushing past makes it look like it is moving.
     The button in the corner stops and starts the motor.
     For people who asked for less movement it is a still picture until they press the button.
+
+    The home page's drawing is calmer: the motor has burned out, and the rocket coasts upward
+    through slower air. It has no button, so for people who asked for less movement it stays still.
 
     The length, width and motor size are the kit's real ones. The other proportions are measured from photos.
 
@@ -128,6 +132,7 @@ function turnsRight(points) {
 const AIR_FROM = TIP + 9, AIR_TO = -16;   // where the air comes in, ahead of the nose, and where it leaves
 const AIR_REACH = 8;                      // how far out from the rocket you see the air move
 const AIR_SPEED = 30;
+const COAST = .35;                        // how fast the home page's rocket flies, from 0 to 1
 
 const between = (from, to) => from + Math.random() * (to - from);
 const keep = number => Math.max(0, Math.min(1, number));   // keeps a number between 0 and 1
@@ -152,9 +157,8 @@ const pushed = (far, x) => Math.hypot(far, bodyAt(x) * 1.12);
 
 /* ========== 4. Drawing ========== */
 
-function startRocket(figure) {
-  const canvas = figure.querySelector('canvas');
-  const button = figure.querySelector('button');
+// card is true for the home page's smaller, calmer drawing
+function startRocket(canvas, button, card = false) {
   const pen = canvas.getContext('2d');
   let w = 0, h = 0;        // size of the canvas
   let climb = 0;           // how much the nose points up
@@ -183,12 +187,14 @@ function startRocket(figure) {
     const tools = makeTools(ROCKET_VIEW);
     buildRocket(tools, spin);
 
-    // The rocket sits to the right, so there is room for the flame behind it
+    // The rocket sits to the right, so there is room for the flame behind it. The home page's sits in the middle.
     const [left, right, top, bottom] = edges;
-    const scale = Math.min(w * .68 / (right - left), h * .78 / (bottom - top));
+    const room = card ? [.9, .88] : [.68, .78];   // how much of the width and height it can fill
+    const scale = Math.min(w * room[0] / (right - left), h * room[1] / (bottom - top));
     const shake = fire * scale * .018 * Math.sin(clock * 83);
     const drift = speed * scale * .16 * Math.sin(clock * 1.3);
-    const across = point => w * .93 + (tilt(point)[0] - right) * scale + shake;
+    const [fromX, toX] = card ? [w * .5, (left + right) / 2] : [w * .93, right];
+    const across = point => fromX + (tilt(point)[0] - toX) * scale + shake;
     const down = point => h * .47 + (tilt(point)[1] - (top + bottom) / 2) * scale + shake + drift;
 
     const colors = getComputedStyle(canvas);
@@ -249,8 +255,9 @@ function startRocket(figure) {
   let lastFrame = 0;
   let inView = false;
 
-  // The still picture shows it in the middle of its flight
-  if (!on) fire = speed = 1;
+  // The still picture shows it in the middle of its flight. The home page's rocket always coasts.
+  if (card) speed = COAST;
+  else if (!on) fire = speed = 1;
 
   function frame(time) {
     const step = Math.min(.05, (time - lastFrame) / 1000);   // seconds since the last frame
@@ -258,10 +265,12 @@ function startRocket(figure) {
     clock += step;
 
     // The motor lights quickly. The rocket takes longer to speed up, and coasts for a while when it stops.
-    const burning = on && clock > litAt ? 1 : 0;
-    fire += (burning - fire) * (1 - Math.exp(-step / .18));
-    speed += (burning - speed) * (1 - Math.exp(-step / (burning ? 1 : 1.5)));
-    if (!on && speed < .01) speed = fire = 0;
+    if (!card) {
+      const burning = on && clock > litAt ? 1 : 0;
+      fire += (burning - fire) * (1 - Math.exp(-step / .18));
+      speed += (burning - speed) * (1 - Math.exp(-step / (burning ? 1 : 1.5)));
+      if (!on && speed < .01) speed = fire = 0;
+    }
 
     spin += step * (.12 + .5 * speed);
     for (const streak of wind) {
@@ -269,7 +278,8 @@ function startRocket(figure) {
       if (streak.x < AIR_TO) Object.assign(streak, { x: AIR_FROM, far: between(.15, AIR_REACH), angle: Math.random() * TURN });
     }
 
-    paint();
+    // Skips the drawing while it is hidden, such as when you point at another project on the home page
+    if (getComputedStyle(canvas).visibility !== 'hidden') paint();
     nextFrame = inView && (on || speed) ? requestAnimationFrame(frame) : 0;
   }
 
@@ -279,16 +289,19 @@ function startRocket(figure) {
     nextFrame = requestAnimationFrame(frame);
   }
 
-  button.hidden = false;
-  const label = () => { button.textContent = on ? 'Stop the motor' : 'Start the motor'; };
-  label();
-  button.addEventListener('click', () => {
-    on = !on;
-    started = true;
-    litAt = 0;
+  // The home page's drawing has no button
+  if (button) {
+    button.hidden = false;
+    const label = () => { button.textContent = on ? 'Stop the motor' : 'Start the motor'; };
     label();
-    wake();
-  });
+    button.addEventListener('click', () => {
+      on = !on;
+      started = true;
+      litAt = 0;
+      label();
+      wake();
+    });
+  }
 
   new ResizeObserver(() => {
     w = canvas.clientWidth;
@@ -299,7 +312,7 @@ function startRocket(figure) {
     canvas.height = h * sharp;
     pen.scale(sharp, sharp);
     pen.lineJoin = pen.lineCap = 'round';
-    climb = Math.atan2(h, w) * .5;   // steeper in a taller box
+    climb = Math.atan2(h, w) * (card ? .8 : .5);   // steeper in a taller box
     measure();
     paint();
     wake();
@@ -312,4 +325,6 @@ function startRocket(figure) {
   }).observe(canvas);
 }
 
-startRocket(document.querySelector('.flight'));
+// The High power rocketry page has one with a stop button. The home page has one in its Projects list.
+document.querySelectorAll('.flight').forEach(figure => startRocket(figure.querySelector('canvas'), figure.querySelector('button')));
+document.querySelectorAll('.shot .rocket').forEach(canvas => startRocket(canvas, null, true));

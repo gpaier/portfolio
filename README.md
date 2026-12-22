@@ -9,8 +9,8 @@ To preview it, double-click `index.html`. Save a file, refresh the browser, and 
 | File or folder | What it does |
 | --- | --- |
 | `index.html` | Home page: intro, about, experience, skills, projects, Datsun, outside work, contact |
-| `projects/` | One page per project. Solar Turbines and Redwire open from Experience, not the Projects list |
-| `outside/` | One page per Outside work item: photography, space, mountains, water, making things |
+| `projects/` | One page per project. Solar Turbines, Redwire and the NOAA sampler open from Experience, not the Projects list |
+| `outside/` | One page per Outside work item: photography, mountains, water, pottery (making.html) |
 | `css/base.css` | Colors, fonts and basic text. **Start here to change the look.** |
 | `css/menu.css` | Side bar and menu |
 | `css/home.css` | Home page, normal layout (phones and tablets) |
@@ -25,9 +25,11 @@ To preview it, double-click `index.html`. Save a file, refresh the browser, and 
 | `js/board.js` | 3D board that turns as you scroll on the Microcontrollers page |
 | `js/running.js` | Gas turbine that runs at the top of the Solar Turbines page |
 | `js/engine.js` | Gas turbine and gas compressor that open up as you scroll on the Solar Turbines page |
-| `js/rocket.js` | Rocket in flight at the top of the Space page |
+| `js/rocket.js` | Rocket in flight at the top of the High power rocketry page, and a calmer one for it in the home page's Projects list |
 | `assets/` | Photos and logos the site uses |
 | `assets/preview.png` | The picture people see when a link to the site is shared. Some project pages use their own photo instead. |
+| `assets/favicon.svg`, `favicon.png` | The "GP" tab icon. The PNG is a 48px copy for browsers that can’t show the SVG. |
+| `assets/apple-touch-icon.png` | "Gabe Paier" on green, 180px: what an iPhone shows when someone saves the site to the home screen |
 | `images/` | Original photos. No page uses these. |
 | `Gabriel_Paier_Resume.pdf` | The resume every "Resume" link opens |
 | `CNAME` | Tells GitHub the site's address. Leave it alone. |
@@ -92,7 +94,7 @@ in Preview, choose Tools > Show Inspector, open the GPS tab and click Remove Loc
 
 - **Outside work:** put it in `assets/outside/`, then copy an `<img>` inside a `<div class="row">`. Set `--r` to
   the photo's width divided by its height. Rocket photos go in `assets/rocket/`. To add a step to the
-  rocket build, copy the block in the comment in `outside/space.html`.
+  rocket build, copy the block in the comment in `projects/high-power-rocketry.html`.
 - **CAD pictures and diagrams:** add `class="drawing"` to the `<figure>` or the box around it. They get a white
   background and nothing is cropped.
 - **Datsun build:** put it in `assets/datsun/`, then copy an `<img>` inside a `<div class="row">`. Set `--r` to

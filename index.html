@@ -11,8 +11,10 @@
   <meta property="og:description" content="Mechanical engineer at Solar Turbines, developing suppliers for gas turbine and gas compressor parts. Projects in space hardware, ocean sampling, racing and restoration.">
   <meta property="og:image" content="https://gabepaier.com/assets/preview.png">
 
-  <!-- Icon, fonts and styles -->
+  <!-- Icons (the tab icon as a PNG for older browsers, the same as an SVG, and the phone home-screen icon), fonts and styles -->
+  <link rel="icon" href="assets/favicon.png" type="image/png" sizes="48x48">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&family=Instrument+Serif&display=swap">
@@ -26,6 +28,7 @@
   <script src="js/sideways.js" defer></script>
   <script src="js/shapes.js" defer></script>
   <script src="js/hero.js" defer></script>
+  <script src="js/rocket.js" defer></script>
   <script src="js/drawing.js" defer></script>
   <script src="js/sketches.js" defer></script>
 </head>
@@ -235,15 +238,16 @@
           Pictures: <img>                      a photo, cropped to fit
                     <img class="mark-art">     a logo, shown whole
                     <span class="shot panel">  one strong number, if there is no photo
+                    <canvas class="rocket">    the moving line drawing of the rocket (js/rocket.js)
                     <span class="credit">      who took the photo, if it was not Gabe -->
         <section id="projects" class="work" data-name="Projects">
           <h2 class="rise"><span>Projects</span></h2>
           <ul class="list" style="--rows:6">
             <li>
-              <a href="projects/noaa-edna-sampler.html">
-                <span class="name rise" style="--i:0"><span>NOAA sampler</span></span>
-                <span class="kind">First place ocean eDNA capstone</span>
-                <span class="shot"><img src="assets/noaa/sampler.jpg" alt=""></span>
+              <a href="projects/high-power-rocketry.html">
+                <span class="name rise" style="--i:0"><span>High power rocketry</span></span>
+                <span class="kind">Fiberglass rocket for Level 1 certification</span>
+                <span class="shot"><canvas class="rocket" aria-hidden="true"></canvas></span>
               </a>
             </li>
             <li>
@@ -263,7 +267,7 @@
             <li>
               <a href="projects/microcontrollers.html">
                 <span class="name rise" style="--i:3"><span>Microcontrollers</span></span>
-                <span class="kind">ESP32 creations</span>
+                <span class="kind">ESP32 creations, in progress</span>
                 <span class="shot" style="background: var(--deep)"><img src="assets/esp32-s3.svg" alt="" style="object-position: 0 50%"></span>
               </a>
             </li>
@@ -315,27 +319,21 @@
                 </a>
               </li>
               <li>
-                <a href="outside/space.html" data-draw="rocket">
-                  <span class="name rise" style="--i:1"><span>Space</span></span>
-                  <span class="kind">A rocket build and the Shuttle</span>
-                </a>
-              </li>
-              <li>
                 <a href="outside/mountains.html" data-draw="mountain">
-                  <span class="name rise" style="--i:2"><span>Mountains</span></span>
+                  <span class="name rise" style="--i:1"><span>Mountains</span></span>
                   <span class="kind">Climbing, hiking, mountaineering</span>
                 </a>
               </li>
               <li>
                 <a href="outside/water.html" data-draw="water">
-                  <span class="name rise" style="--i:3"><span>Water</span></span>
+                  <span class="name rise" style="--i:2"><span>Water</span></span>
                   <span class="kind">Sailing, surfing, scuba diving</span>
                 </a>
               </li>
               <li>
                 <a href="outside/making.html" data-draw="pot">
-                  <span class="name rise" style="--i:4"><span>Making things</span></span>
-                  <span class="kind">From a CNC mill to a pottery wheel</span>
+                  <span class="name rise" style="--i:3"><span>Pottery</span></span>
+                  <span class="kind">Hands-on work at the wheel</span>
                 </a>
               </li>
             </ul>

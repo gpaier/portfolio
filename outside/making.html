@@ -5,14 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- Name on the browser tab, then what search results and shared links show -->
-  <title>Making things | Gabe Paier</title>
-  <meta name="description" content="Hands-on work, from a CNC mill to a pottery wheel.">
-  <meta property="og:title" content="Making things | Gabe Paier">
-  <meta property="og:description" content="Hands-on work, from a CNC mill to a pottery wheel.">
+  <title>Pottery | Gabe Paier</title>
+  <meta name="description" content="Hands-on work at the pottery wheel.">
+  <meta property="og:title" content="Pottery | Gabe Paier">
+  <meta property="og:description" content="Hands-on work at the pottery wheel.">
   <meta property="og:image" content="https://gabepaier.com/assets/preview.png">
 
-  <!-- Icon, fonts and styles -->
+  <!-- Icons (the tab icon as a PNG for older browsers, the same as an SVG, and the phone home-screen icon), fonts and styles -->
+  <link rel="icon" href="../assets/favicon.png" type="image/png" sizes="48x48">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&family=Instrument+Serif&display=swap">
@@ -58,35 +60,21 @@
 <!-- Without JavaScript the menu cannot open, so hide its button -->
 <noscript><style>.burger { visibility: hidden; }</style></noscript>
 
-<!-- ========== Making things ========== -->
+<!-- ========== Pottery ==========
+  The file is still called making.html so links to it keep working. -->
+
+
 <main id="main" class="case" data-name="Outside work">
-  <h1>Making things</h1>
-  <p class="lede">I love hands-on work, whether that means a CNC mill or a pottery wheel.</p>
+  <!-- Back to this page's section of the home page -->
+  <a class="back" href="../index.html#outside" aria-label="Back to Outside work"><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M34 6H1M6 1L1 6l5 5"/></svg>Outside work</a>
+  <h1>Pottery</h1>
+  <p class="lede">I love hands-on work, including time at the pottery wheel.</p>
 
-  <!-- Photos. To add one, copy an <img> line and set "r" to its width divided by its height.
-    Start a new <div class="row"> after two or three photos. -->
-  <div class="lead strip">
-    <div class="row">
-      <img src="../assets/datsun-finished.jpg" alt="A 1973 Datsun 240Z finished in deep metallic blue" width="956" height="672" style="--r:1.42">
-      <img src="../assets/lathe.jpg" alt="Manual lathe turning a thin brass-colored part" width="964" height="1286" style="--r:0.75">
-      <img src="../assets/haas-cutting.jpg" alt="End mill cutting a small block held in a vise" width="1179" height="1233" style="--r:0.956">
-    </div>
-  </div>
+  <!-- Pottery photos go here once there are some. Copy the <div class="lead strip"> block from
+    photography.html and swap in the new pictures. -->
 
-  <!-- Facts on the left (dt is the label, dd the answer), text on the right -->
-  <div class="story">
-    <dl>
-      <dt>Read more</dt>
-      <dd><a href="../projects/datsun-240z.html">The Datsun restoration</a></dd>
-      <dd><a href="../projects/machining.html">Manual and CNC machining</a></dd>
-      <dd><a href="space.html">The rocket build</a></dd>
-    </dl>
-
-    <div>
-      <h2>The Datsun</h2>
-      <p>The biggest example is my <a href="../projects/datsun-240z.html">1973 Datsun 240Z</a>. I did the engine, bodywork, interior and wiring.</p>
-    </div>
-  </div>
+  <!-- The same back link again, so you don't have to scroll to the top -->
+  <a class="back end" href="../index.html#outside" aria-label="Back to Outside work"><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M34 6H1M6 1L1 6l5 5"/></svg>Outside work</a>
 </main>
 
 <!-- ========== Bottom of the page ========== -->

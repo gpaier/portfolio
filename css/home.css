@@ -401,6 +401,15 @@ html:not(.sideways) .hero svg {
   background: var(--green);
 }
 
+/* Line drawing of the rocket, made by js/rocket.js in these two colors */
+.shot .rocket {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--deep);
+  color: var(--sage);
+}
+
 /* Photo credit in the corner */
 .shot .credit {
   position: absolute;

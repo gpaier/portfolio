@@ -6,6 +6,7 @@
   3. Side bar        copies the color and name of the section beside it, and shows progress
   4. Reveals         text that rises into place the first time you see it
   5. Videos          play while you can see them
+  6. Back link       the arrows above a project's title and at the bottom of the page
 
   The home page also loads sideways.js, which uses root, calm, menu, rail, updateBar and
   updateBarOnScroll from this file, and drawing.js.
@@ -166,3 +167,20 @@ const player = new IntersectionObserver(entries => {
 }, { threshold: .4 });
 
 document.querySelectorAll('video').forEach(video => player.observe(video));
+
+
+/* ========== 6. Back link ========== */
+
+// The links above a project's title and at the bottom of the page go to its section of the home page.
+// If you came from the home page, they go back instead, so you land exactly where you were.
+document.querySelectorAll('.back').forEach(back => back.addEventListener('click', event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; // leave "open in new tab" alone
+  if (!document.referrer || history.length < 2) return;
+
+  // The home page can be /index.html or just /
+  const page = url => url.origin + url.pathname.replace(/index\.html$/, '');
+  if (page(new URL(document.referrer)) !== page(new URL(back.href))) return;
+
+  event.preventDefault();
+  history.back();
+}));

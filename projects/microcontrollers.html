@@ -10,8 +10,10 @@
   <meta property="og:title" content="Microcontroller displays | Gabe Paier">
   <meta property="og:description" content="A round touch display and an E-ink calendar, each run by an ESP32 microcontroller.">
 
-  <!-- Icon, fonts and styles -->
+  <!-- Icons (the tab icon as a PNG for older browsers, the same as an SVG, and the phone home-screen icon), fonts and styles -->
+  <link rel="icon" href="../assets/favicon.png" type="image/png" sizes="48x48">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&family=Instrument+Serif&display=swap">
@@ -60,8 +62,12 @@
 
 <!-- ========== Project ========== -->
 <main id="main" class="case" data-name="Projects">
+  <!-- Back to this page's section of the home page -->
+  <a class="back" href="../index.html#projects" aria-label="Back to Projects"><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M34 6H1M6 1L1 6l5 5"/></svg>Projects</a>
   <h1>Microcontroller displays</h1>
   <p class="lede">A round touch display and an E-ink calendar, each run by an ESP32 microcontroller.</p>
+  <!-- Take this line out when the page is finished -->
+  <p class="wip">Still a work in progress. More to be added soon.</p>
 
   <!-- On the left, a 3D line drawing that turns as you scroll (js/board.js) and the facts
        (dt is the label, dd the answer). On the right, the text. -->
@@ -98,6 +104,9 @@
       <p>Self-taught, mostly by breaking things and figuring out why.</p>
     </div>
   </div>
+
+  <!-- The same back link again, so you don't have to scroll to the top -->
+  <a class="back end" href="../index.html#projects" aria-label="Back to Projects"><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M34 6H1M6 1L1 6l5 5"/></svg>Projects</a>
 </main>
 
 <!-- ========== Bottom of the page ========== -->

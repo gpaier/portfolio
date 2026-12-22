@@ -1,8 +1,8 @@
 /*
   PAGES: the project pages and the Outside work pages.
 
-  1. Top of the page   title, summary and the first picture
-  2. Story             facts on the left, text on the right
+  1. Top of the page   back link, title, summary and the first picture
+  2. Story            facts on the left, text on the right
   3. Photos            three layouts: parts, steps and fixes
   4. Bottom            next project and contact links
   5. Phones            (640px and down) everything in one column
@@ -11,7 +11,41 @@
 /* ========== 1. Top of the page ========== */
 
 .case {
-  padding: clamp(44px, 7vw, 110px) var(--gut) clamp(56px, 8vw, 120px);
+  padding: clamp(20px, 2.6vw, 44px) var(--gut) clamp(56px, 8vw, 120px);
+}
+
+/* Back link above the title, with an arrow that slides left when you point at it.
+   It goes to this page's section of the home page. js/site.js makes it go back instead when you came from there. */
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: clamp(24px, 4.4vw, 72px);
+  padding: 10px 0;
+  color: var(--soft);
+  text-decoration: none;
+}
+
+.back:hover {
+  color: var(--deep);
+}
+
+.back svg {
+  flex: none;
+  width: 34px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  transition: transform .4s var(--ease);
+}
+
+.back:hover svg {
+  transform: translateX(-8px);
+}
+
+/* The same link again at the bottom of the page, after everything else */
+.back.end {
+  margin: clamp(40px, 6vw, 96px) 0 0;
 }
 
 .case h1 {
@@ -29,6 +63,27 @@
   max-width: 30em;
   margin-top: 28px;
   text-wrap: balance;
+}
+
+/* A small note under the summary for a page that isn't finished yet */
+.wip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+  padding: 7px 16px;
+  border: 1px dashed var(--soft);
+  border-radius: 999px;
+  color: var(--soft);
+  font-size: 15px;
+}
+
+.wip::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
 }
 
 /* .lead is whatever comes first: photos (.pair or .strip), a number (.panel), or a logo and a number (.split) */

@@ -139,56 +139,135 @@ const sketches = {
     return lines;
   },
 
-  // UC Santa Barbara: the NOAA sampler on its buoy, riding the waves
+  // UC Santa Barbara: the NOAA sampler on its buoy, riding the waves.
+  // Drawn from the team photo: a rounded float with the plate set inside it, 30 samplers around the edge,
+  // the rotary table in the middle carrying the ethanol tank and the beam, the rail with its motor at the
+  // end of the beam, two solar panels, and the counterweight pipe below. The beam turns from sampler to sampler.
   buoy(t) {
     const lines = [];
     const tilt = .06 * Math.sin(t * 1.25);
     const bob = .03 * Math.sin(t * 1.7 + 1);
 
     // Moves a point of the buoy with the water
-    const ride = ([x, y]) => [x * Math.cos(tilt) - y * Math.sin(tilt), .14 + bob + x * Math.sin(tilt) + y * Math.cos(tilt)];
+    const ride = ([x, y]) => [x * Math.cos(tilt) - y * Math.sin(tilt), .12 + bob + x * Math.sin(tilt) + y * Math.cos(tilt)];
     const oval = (wide, y, x = 0, flat = .24) => Array.from({ length: 49 }, (_, i) => {
       const angle = i / 48 * Math.PI * 2;
       return ride([x + wide * Math.cos(angle), y + wide * flat * Math.sin(angle)]);
     });
-    const wave = level => ({
-      points: Array.from({ length: 61 }, (_, i) => {
-        const x = -1 + i / 30;
-        const size = .012 + .03 * level;
-        return [x, level + size * (Math.sin(x * 7 - t * 1.6 + level * 11) + .4 * Math.sin(x * 13 + t * 1.1))];
-      }),
-      faint: true,
-    });
+    // The near half of an upright cylinder, from its bottom edge round to its top edge, closed
+    const cylinder = (wide, bottom, top, x = 0) => {
+      const low = oval(wide, bottom, x), high = oval(wide, top, x);
+      return [...low.slice(0, 25), ...high.slice(24, 49), low[0]];
+    };
+    const box = (left, right, low, high) => [[left, low], [left, high], [right, high], [right, low], [left, low]].map(ride);
 
-    for (const level of [.08, .15, .23]) lines.push(wave(level));
+    // The sea. Each line has its own length, and most trail off in a short dash, so the water has no hard edge.
+    const swell = (x, level) => level + (.012 + .03 * level) * (Math.sin(x * 7 - t * 1.6 + level * 11) + .4 * Math.sin(x * 13 + t * 1.1));
+    const stretch = (from, to, level) => {
+      const steps = Math.ceil((to - from) * 30);
+      return {
+        points: Array.from({ length: steps + 1 }, (_, i) => {
+          const x = from + (to - from) * i / steps;
+          return [x, swell(x, level)];
+        }),
+        faint: true,
+      };
+    };
+    const wave = (level, from, to) => {
+      lines.push(stretch(from, to, level));
+      if (from > -1) lines.push(stretch(from - .09 - level * .12, from - .04, level));
+      if (to < 1) lines.push(stretch(to + .04, to + .1 + level * .1, level));
+    };
 
-    // The float: a thick round disc
-    const bottom = oval(.6, .17), top = oval(.6, 0);
-    lines.push({ points: [...bottom.slice(0, 25), ...top.slice(24, 49), bottom[0]], solid: true });
-    lines.push({ points: top, solid: true });
-    lines.push({ points: oval(.47, -.012), faint: true });
+    // Water behind the buoy
+    wave(.04, -.74, .62);
+    wave(.12, -1.1, .86);
+    wave(.2, -.9, 1.1);
 
-    // A ring of bolts
-    for (let n = 0; n < 14; n++) {
-      const angle = (n + .5) / 14 * Math.PI * 2;
-      lines.push({ points: oval(.012, -.006 + .535 * .24 * Math.sin(angle), .535 * Math.cos(angle), .6), faint: true });
+    // The counterweight pipe, hanging under the water
+    lines.push({ points: [[-.05, .14], [-.05, .9]].map(ride), faint: true });
+    lines.push({ points: [[.05, .14], [.05, .9]].map(ride), faint: true });
+
+    // The float: a thick ring with a rounded top edge
+    lines.push({ points: cylinder(.6, .15, 0), solid: true });
+    lines.push({ points: oval(.6, 0), solid: true });
+    lines.push({ points: oval(.565, -.01), faint: true });
+    lines.push({ points: oval(.6, .105).slice(0, 25), faint: true });   // where the black band starts
+
+    // The aluminum plate, set down inside the ring
+    lines.push({ points: oval(.5, .012) });
+
+    // The beam turns on the rotary table, one sampler at a time: it stops, the carriage runs down
+    // and back up the rail, then the beam turns on to the next of the 30 samplers.
+    const step = Math.PI * 2 / 30, start = .5;
+    const cycle = t / 2.4, stop = Math.floor(cycle), into = (cycle - stop) * 2.4;
+    const turn = into < 1.6 ? 0 : (1 - Math.cos((into - 1.6) / .8 * Math.PI)) / 2;
+    const dip = into < 1.6 ? Math.sin(into / 1.6 * Math.PI) : 0;
+    const arm = start + (stop + turn) * step;
+    // A point on the plate (or raised above it), from its distance out, its angle and its offset sideways
+    const flat = (out, angle, side = 0, up = 0) => ride([
+      out * Math.cos(angle) - side * Math.sin(angle),
+      .012 - up + .24 * (out * Math.sin(angle) + side * Math.cos(angle)),
+    ]);
+
+    // The 30 samplers in a ring near the edge of the plate, the far ones first
+    const samplers = Array.from({ length: 30 }, (_, n) => start + n * step)
+      .sort((one, two) => Math.sin(one) - Math.sin(two));
+    for (const angle of samplers) {
+      const [x, y] = [.44 * Math.cos(angle), .012 + .44 * .24 * Math.sin(angle)];
+      lines.push({ points: box(x - .012, x + .012, y, y - .045), solid: true });
     }
 
-    // Housing under the solar panel, then the panel with its cells
-    lines.push({ points: [[-.24, .02], [-.24, -.2], [.06, -.2], [.06, .02], [-.24, .02]].map(ride), solid: true });
-    const panel = (along, across) => ride([-.46 + along * .62 + across * .14, -.11 - along * .13 - across * .15]);
-    lines.push({ points: [panel(0, 0), panel(1, 0), panel(1, 1), panel(0, 1), panel(0, 0)], solid: true });
-    for (const along of [.2, .4, .6, .8]) lines.push({ points: [panel(along, 0), panel(along, 1)], faint: true });
-    lines.push({ points: [panel(0, .5), panel(1, .5)], faint: true });
+    // The rotary table in the middle, then the beam reaching out from it
+    lines.push({ points: cylinder(.14, .012, -.025), solid: true });
+    lines.push({ points: oval(.14, -.025), solid: true });
+    // The beam has some depth: its near side first, then its end if that faces us, then its top
+    const near = Math.cos(arm) > 0 ? .045 : -.045;
+    lines.push({ points: [flat(.1, arm, near, .06), flat(.46, arm, near, .06), flat(.46, arm, near, .03), flat(.1, arm, near, .03), flat(.1, arm, near, .06)], solid: true });
+    if (Math.sin(arm) > 0) {
+      lines.push({ points: [flat(.46, arm, -.045, .06), flat(.46, arm, .045, .06), flat(.46, arm, .045, .03), flat(.46, arm, -.045, .03), flat(.46, arm, -.045, .06)], solid: true });
+    }
+    lines.push({
+      points: [flat(.1, arm, -.045, .06), flat(.46, arm, -.045, .06), flat(.46, arm, .045, .06), flat(.1, arm, .045, .06), flat(.1, arm, -.045, .06)],
+      solid: true,
+    });
 
-    // Tower with the motor on top, and the sampler that moves up and down on it
-    const slide = -.2 + .1 * Math.sin(t * 1.1);
-    lines.push({ points: [[.24, .05], [.24, -.46], [.36, -.46], [.36, .05], [.24, .05]].map(ride), solid: true });
-    lines.push({ points: [[.25, -.46], [.25, -.6], [.35, -.6], [.35, -.46]].map(ride), solid: true });
-    lines.push({ points: [[.3, -.43], [.3, .02]].map(ride), faint: true });
-    lines.push({ points: [[.21, slide], [.21, slide - .09], [.43, slide - .09], [.43, slide], [.21, slide]].map(ride), solid: true });
+    // The rail at the end of the beam, with the motor on top and the carriage that runs down to the sampler
+    const [tx, ty] = [.41 * Math.cos(arm), .012 - .06 + .41 * .24 * Math.sin(arm)];
+    const slide = ty - .34 + .26 * dip;
+    const rail = () => {
+      lines.push({ points: box(tx - .035, tx + .035, ty, ty - .44), solid: true });
+      lines.push({ points: [[tx, ty - .42], [tx, ty - .02]].map(ride), faint: true });
+      lines.push({ points: box(tx - .05, tx + .05, ty - .44, ty - .54), solid: true });
+      lines.push({ points: box(tx - .075, tx + .075, slide, slide - .07), solid: true });
+    };
+    const behind = Math.sin(arm) < 0;
+    if (behind) rail();
 
-    for (const level of [.46, .54, .62]) lines.push(wave(level));
+    // The ethanol tank, riding on the table
+    lines.push({ points: cylinder(.1, -.03, -.19), solid: true });
+    lines.push({ points: oval(.1, -.19), solid: true });
+
+    // Two solar panels side by side on a frame, tipped back a little, with their cells
+    const panel = (across, back) => ride([-.46 + across * .8 + back * .07, -.11 - back * .15 - across * .03]);
+    for (const across of [.15, .85]) lines.push({ points: [ride([-.46 + across * .8, .01]), panel(across, 0)], faint: true });
+    for (const [from, to] of [[0, .485], [.515, 1]]) {
+      lines.push({ points: [panel(from, 0), panel(to, 0), panel(to, 1), panel(from, 1), panel(from, 0)], solid: true });
+      for (let n = 1; n < 4; n++) {
+        const across = from + (to - from) * n / 4;
+        lines.push({ points: [panel(across, 0), panel(across, 1)], faint: true });
+      }
+      lines.push({ points: [panel(from, .5), panel(to, .5)], faint: true });
+    }
+
+    // The rail comes last when the beam points this way, so it stands in front of the panels
+    if (!behind) rail();
+
+    // Water in front: the waterline across the float, then the near swell over the pipe
+    wave(.36, -1.1, .8);
+    wave(.46, -.82, 1.1);
+    wave(.55, -1.1, .7);
+    wave(.64, -.62, 1.1);
     return lines;
   },
 };
