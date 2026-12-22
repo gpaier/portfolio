@@ -77,20 +77,20 @@
       <dt>Role</dt><dd>Team lead, five people</dd>
       <dt>When</dt><dd>September 2024 to June 2025</dd>
       <dt>Tools</dt><dd>Fusion 360, ESP32, 3D printing, fiberglass</dd>
-      <dt>Award</dt><dd>First Place Excellence Award</dd>
+      <dt>Award</dt><dd>First Place (Excellence Award)</dd>
     </dl>
 
     <div>
-      <h2>The problem</h2>
-      <p>Animals leave traces of DNA in the water around them. Collecting it shows what lives in a place without catching anything, but researchers would have to go out daily to collect the eDNA samples. We estimated that this would cost more than $900,000 a year.</p>
-      <p>Our sampler had to filter water 10 meters down for five hours, keep the sample good for 30 days, weigh under 100 pounds, and leave nothing behind in the ocean. The stretch goal was to do it every day for 30 days with nobody there.</p>
+      <h2>$900,000 a year in boat trips</h2>
+      <p>Animals leave traces of DNA in the water around them, called environmental DNA, or eDNA. Collecting it shows what lives in a place without catching anything, but researchers would have to go out every day to collect the samples. We estimated that this would cost more than $900,000 a year.</p>
+      <p>Our sampler had to filter water 10 meters down for five hours, keep the sample good for 30 days, weigh under 100 pounds and leave nothing behind in the ocean. The stretch goal was to do it every day for 30 days with nobody there.</p>
 
       <h2>What I did</h2>
       <ul>
         <li>Led a five-person team from first research to a finished prototype, handling tasks, milestones and how the parts came together.</li>
         <li>Studied the science of passive DNA capture, a method never before deployed at this scale, and turned it into an original mechanical design.</li>
         <li>Designed the gear-driven reel that lowers each filter and brings it back up.</li>
-        <li>Designed the mechanical systems in Fusion 360 and integrated them with the power system and custom software on an ESP32.</li>
+        <li>Modeled the full system in Fusion 360 and integrated it with the power system and custom software on an ESP32.</li>
         <li>Led the design and build of our own buoy when NOAA could not supply one.</li>
         <li>Kept it easy to repair, with 3D-printed and off-the-shelf parts.</li>
       </ul>
@@ -117,7 +117,7 @@
         <figcaption>2. The reel pulls it back up into a test tube. That squeezes out extra water, and the corks seal both ends.</figcaption>
       </figure>
       <figure>
-        <img src="../assets/noaa/ethanol.png" alt="Labelled sketch: an ethanol reservoir and pump feed a needle on a linear rail. It goes into the test tube next to an air release needle, and ethanol covers the sponge." loading="lazy">
+        <img src="../assets/noaa/ethanol.png" alt="Labeled sketch: an ethanol reservoir and pump feed a needle on a linear rail. It goes into the test tube next to an air release needle, and ethanol covers the sponge." loading="lazy">
         <figcaption>3. Two needles go through the top cork. One adds ethanol, which preserves the sample until a lab can process it. The other lets the air out.</figcaption>
       </figure>
     </div>
@@ -128,7 +128,7 @@
       <h2>One day first</h2>
       <div>
         <p class="when">First prototype</p>
-        <p>We built a one-day version before trying for 30, and 3D printed nearly all of it, down to the flexible corks and the gears. Then we tested what worried us: the line tangling in kelp, the corks leaking over 30 days, the reel motor stalling, and the needles piercing the corks to drip in the ethanol. The results were good, so we went for the stretch goal.</p>
+        <p>We built a one-day version before trying for 30, and 3D printed nearly all of it, down to the flexible corks and the gears. Then we tested what worried us: the line tangling in kelp, the corks leaking over 30 days, the reel motor stalling and the needles piercing the corks to drip in the ethanol. Every one of those tests passed, so we went for the stretch goal of 30.</p>
       </div>
     </div>
     <figure>
@@ -139,7 +139,7 @@
           <img src="../assets/noaa/needle-test.jpg" alt="White 3D-printed needle holder lowering two needles toward the top of a test tube" style="--r:0.907" width="800" height="882" loading="lazy">
         </div>
       </div>
-      <figcaption>The first reel, the test bench for the ethanol, and the needles about to pierce a cork</figcaption>
+      <figcaption>The first reel, the test bench for the ethanol and the needles about to pierce a cork</figcaption>
     </figure>
   </div>
 
@@ -154,7 +154,7 @@
     </div>
     <div class="pair drawing">
       <figure>
-        <img src="../assets/noaa/overview.png" alt="Labelled CAD model: electronics, ethanol, ethanol rail, alignment plate, rotary actuator, stepper motor, and reel with test tube" loading="lazy">
+        <img src="../assets/noaa/overview.png" alt="Labeled CAD model: electronics, ethanol, ethanol rail, alignment plate, rotary actuator, stepper motor and reel with test tube" loading="lazy">
         <figcaption>The full system, without the buoy</figcaption>
       </figure>
       <figure>
@@ -165,7 +165,7 @@
     <div class="strip">
       <div class="row">
         <img src="../assets/noaa/gears.jpg" alt="Close-up of two small yellow gears driving a large black gear" style="--r:1.778" width="1280" height="720" loading="lazy">
-        <img src="../assets/noaa/reel.jpg" alt="Close-up of a finished sampler: a grey bracket holding a test tube, with a black gear on its side" style="--r:0.564" width="406" height="720" loading="lazy">
+        <img src="../assets/noaa/reel.jpg" alt="Close-up of a finished sampler: a gray bracket holding a test tube, with a black gear on its side" style="--r:0.564" width="406" height="720" loading="lazy">
       </div>
     </div>
   </div>
@@ -175,7 +175,7 @@
       <h2>What went wrong</h2>
       <div>
         <p class="when">And how we fixed it</p>
-        <p>Getting every part to work together was hard. These were the main problems.</p>
+        <p>Thirty samplers, one moving beam, and everything had to line up. These four gave us the most trouble.</p>
       </div>
     </div>
     <!-- Each problem has a picture box (.views) with one or two pictures, then a title and text -->
@@ -244,8 +244,8 @@
       <h2>The buoy</h2>
       <div>
         <p class="when">Foam, fiberglass and sand</p>
-        <p>We built the buoy from a foam core with a frame inside and a fiberglass shell outside. A 6-inch pipe filled with sand hangs below as a counterweight. It puts the center of mass 0.62 feet below the center of buoyancy, so the buoy swings back upright when it tips.</p>
-        <p>The counterweight comes off and the sand pours out, which is how we stayed under the 100-pound limit. I had planned ahead for a buoy by designing mounting holes into the aluminum plate.</p>
+        <p>When NOAA couldn’t supply a buoy, we were ready: I had already designed mounting holes into the aluminum plate in case we needed our own. We built the buoy from a foam core with a frame inside and a fiberglass shell outside. A 6-inch pipe filled with sand hangs below as a counterweight. It puts the center of mass 0.62 feet below the center of buoyancy, so the buoy swings back upright when it tips.</p>
+        <p>The counterweight comes off and the sand pours out, which is how we stayed under the 100-pound limit.</p>
       </div>
     </div>
     <div class="parts">
@@ -259,7 +259,7 @@
       </figure>
       <figure>
         <img src="../assets/noaa/beach.jpg" alt="Two people holding the buoy upright on a beach" style="object-position: 50% 0" loading="lazy">
-        <figcaption>Buoy testing at the beach</figcaption>
+        <figcaption>Testing the buoy’s stability at Goleta Beach</figcaption>
       </figure>
     </div>
   </div>
@@ -271,7 +271,7 @@
         <p class="when">June 2025</p>
         <p>We won first place, and NOAA took delivery of the prototype. Building another one would cost under $3,000 and take about two weeks.</p>
         <p>With a sampler in the water, a boat only has to go out once a month to collect the samples, not every day. We estimated that would bring the cost down from more than $900,000 a year to about $32,500.</p>
-        <p>We ran out of time to test it in the ocean, so we tested it on land, where it ran the full cycle by itself.</p>
+        <p>We ran out of time to test the full sampler in the ocean, so we tested it on land, where it ran the full cycle by itself. The buoy went in the water on its own at Goleta Beach, where we checked its stability against our calculations and tested how the counterweight goes together. It was as stable as predicted.</p>
         <p>Waterproofing everything would have cost too much for a prototype. We did the cheaper parts, like greasing the steel, and listed what NOAA would need to add before it goes in the ocean: a sealed electronics box, connectors, grommets and motors.</p>
         <figure>
           <img src="../assets/noaa/team.jpg" alt="Five people standing on grass behind the finished yellow buoy, giving a thumbs up" width="1500" height="1125" loading="lazy">
@@ -286,7 +286,7 @@
       <!-- The trophy draws itself when it comes into view. pathLength="1" lets css/pages.css treat every line as the same length. -->
       <div class="panel win">
         <span class="num">1st</span>
-        <span>First Place Excellence Award, among 100 senior mechanical engineering students</span>
+        <span>First Place (Excellence Award), chosen from 100 senior mechanical engineering students</span>
         <svg viewBox="0 0 300 336" aria-hidden="true">
           <!-- Cup: rim, sides, and the curved lines that make it look round -->
           <path pathLength="1" d="M60 70a90 17 0 1 0 180 0a90 17 0 1 0-180 0"/>

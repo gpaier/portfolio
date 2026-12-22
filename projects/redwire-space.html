@@ -61,7 +61,7 @@
 <!-- ========== Project ========== -->
 <main id="main" class="case" data-name="Experience">
   <h1>Lunar Gateway solar array hardware</h1>
-  <p class="lede">Testing hardware and ground support equipment for roll-out solar arrays at Redwire Space.</p>
+  <p class="lede">At Redwire Space, I designed the hardware that tests solar wings on the ground. The wings are now slated for Mars.</p>
 
   <!-- First thing you see: a photo, a logo or a number -->
   <figure class="lead full">
@@ -84,30 +84,30 @@
       <p>Most of my work was for the solar arrays on the Power and Propulsion Element (PPE). It is the module meant to power the Lunar Gateway, NASA’s planned space station around the Moon, and move it between orbits. Two wings supply all of its power, 60 kilowatts.<sup><a href="#source-1" aria-label="Source 1">1</a></sup> Each wing is about 60 feet long and 32 feet wide.<sup><a href="#source-2" aria-label="Source 2">2</a></sup></p>
       <p>The wings launch rolled up, then unroll by themselves using energy stored in their composite booms, like a spring.<sup><a href="#source-1" aria-label="Source 1">1</a></sup></p>
 
-      <h2>The problem</h2>
-      <p>Before a solar wing can go to space, it has to be tested on the ground, and that takes hardware of its own. The wing’s delicate contacts have to be connected to test computers again and again without damage, and the whole wing has to be raised into position. Designing that testing hardware was my main job.</p>
+      <h2>Ground testing the solar arrays</h2>
+      <p>Before a solar wing can go to space, it has to be tested on the ground. The wing’s delicate contacts have to be connected to test computers again and again without damage, and the whole wing has to be raised into position. Designing the hardware to do that was my main job.</p>
 
       <h2>The test interface</h2>
-      <p>I owned the design, start to finish, of the interface that connects the solar arrays to the test computers. It hooks up to the electrical connection that comes off the panel. That connection later goes to the PPE, where Redwire hands off to the next contractor.</p>
+      <p>I owned the design of the test interface from start to finish: the hardware that connects each solar array to the test computers. It plugs into the same connection on the panel that later links the wing to the PPE.</p>
       <p>I designed its circuit board in Fusion EAGLE. The board lines up the pogo pins, which are small spring-loaded contacts, and links them to one common connector for the test box that ran all the validation.</p>
       <p>There are hundreds of connections to make, a handful to a dozen at a time depending on the setup, and the contacts are extremely delicate. The interface had to protect them while staying affordable, reliable and easy to use.</p>
 
       <h2>Designed with the people who use it</h2>
       <p>The technicians would be the ones using the test equipment, and they knew what it needed better than I did. So I asked them, made quick prototypes with 3D printing and my own circuit boards, and changed the design around what they told me.</p>
       <ul>
-        <li>Reshaped it to be easier to handle.</li>
-        <li>Modified how it mounts to the 80/20 frame that holds the solar panel.</li>
-        <li>Adjusted the spring load.</li>
-        <li>Verified the test process was quick and repeatable, since it would be used on a high volume of connections.</li>
+        <li>It was too small to hold well, and its sharp edges dug into the technicians’ palms, so I made it bigger and rounded the edges.</li>
+        <li>There was no way to attach it to the 80/20 frame holding up the wing, so I designed a mount for it.</li>
+        <li>The springs pressed much harder than the contacts needed, so I swapped in lighter ones.</li>
+        <li>I also made sure the test process was quick and repeatable, since it would be used on hundreds of connections.</li>
       </ul>
-      <p>I think working with the people who will use a product is the best way to design it.</p>
+      <p>None of those problems showed up in CAD. They showed up in the technicians’ hands.</p>
 
       <h2>The winch mount</h2>
       <p>My major ground support project was a winch mount for raising the Lunar Gateway wing into the position you see in the photo at the top of this page. Ground support equipment handles the solar array on the ground but never flies itself.</p>
       <p>The mount is a weldment, which means metal parts welded into one piece, and I made the drawings for the welders. The hardest part was learning weld callouts, the symbols on a drawing that tell the welder what to do.</p>
 
       <h2>The test structure</h2>
-      <p>My side project was the large C-shaped structure the arrays are tested on. Roll-out arrays are built for zero gravity, so if the structure is even slightly out of line, gravity pulls on the panel and spoils the test. I assembled it with the technicians, using a FARO laser tracker to line it up with gravity, then gave design feedback for the next one.</p>
+      <p>The arrays are tested on large C-shaped structures, and one of the technicians and I built the first one. Roll-out arrays are made for zero gravity, so if the structure is even slightly out of line, gravity pulls on the panel and spoils the test. We used a FARO laser tracker to line it up with gravity. Along the way I gave design feedback and worked out the best assembly methods for the second one.</p>
       <figure>
         <img src="../assets/redwire/test-structure.jpg" alt="Seen from above, a white C-shaped structure on blue posts curves around a rolled-up solar array while people in blue coats work beside it" width="1600" height="900" loading="lazy">
         <figcaption>The C-shaped structure around a rolled-up solar array. Photo: Noah Webb for Fast Company</figcaption>
@@ -117,7 +117,7 @@
       <ul>
         <li>Designed a wing transport platform and boom holder assemblies for the Lunar Gateway wings, including the structural and safety factor analysis.</li>
         <li>Redlined engineering drawings for both iROSA and the Lunar Gateway, marking where the hardware as built differed from the design.</li>
-        <li>Contributed to a few small pieces of flight hardware: bolts and dampers.</li>
+        <li>Made the drawings for a few pieces of flight hardware, bolts and dampers carried over from proven designs on earlier programs.</li>
       </ul>
 
       <!-- One result for each thing: dt is the thing, dd is how it turned out -->
@@ -125,8 +125,8 @@
       <dl>
         <dt>Test interface</dt><dd>Used on the real Gateway wings, then adopted for other programs. As far as I know, it is still in use today.</dd>
         <dt>Winch mount</dt><dd>Built and used to raise the Gateway wing into position.</dd>
-        <dt>Test structure</dt><dd>Held perpendicular to gravity within 0.0010 inch.</dd>
-        <dt>Wing transport platform and boom holders</dt><dd>Built and used. They met the safety codes and load-bearing standards.</dd>
+        <dt>Test structure</dt><dd>Held perpendicular to gravity within ±0.001 inch.</dd>
+        <dt>Wing transport platform and boom holders</dt><dd>Built and used, designed to a safety factor of at least 4.</dd>
         <dt>Drawings</dt><dd>More than 50 corrected, so NASA’s records match the hardware as built.</dd>
         <dt>The arrays themselves</dt><dd>The last iROSA pair is installed on the space station, and the Gateway wings are due to fly on a mission to Mars. There is more on both below.</dd>
       </dl>
@@ -154,7 +154,7 @@
       <h2>iROSA, on the space station</h2>
       <div>
         <p class="when">Last pair installed October 29 and November 5, 2026</p>
-        <p>Redwire’s roll-out arrays also power the International Space Station, where they are called iROSA. Each one is 60 feet long and 20 feet wide, and makes more than 20 kilowatts.<sup><a href="#source-6" aria-label="Source 6">6</a></sup> As an intern I redlined engineering drawings for the last pair, which also kept NASA’s records up to date. Those two arrays were the seventh and eighth to be installed.<sup><a href="#source-7" aria-label="Source 7">7</a>, <a href="#source-8" aria-label="Source 8">8</a></sup> Together, the eight arrays raise the station’s power from 160 to about 215 kilowatts.<sup><a href="#source-8" aria-label="Source 8">8</a></sup></p>
+        <p>Redwire’s roll-out arrays also power the International Space Station, where they are called iROSA. Each one is 60 feet long and 20 feet wide, and makes more than 20 kilowatts.<sup><a href="#source-6" aria-label="Source 6">6</a></sup> As an intern, I redlined the engineering drawings for this last pair. Those two arrays were the seventh and eighth to be installed.<sup><a href="#source-7" aria-label="Source 7">7</a>, <a href="#source-8" aria-label="Source 8">8</a></sup> Together, the eight arrays raise the station’s power from 160 to about 215 kilowatts.<sup><a href="#source-8" aria-label="Source 8">8</a></sup></p>
       </div>
     </div>
     <div class="pair">
