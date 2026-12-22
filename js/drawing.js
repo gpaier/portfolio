@@ -1,5 +1,5 @@
 /*
-  DRAWING: the line drawing in the Outside work section of the home page.
+  DRAWING: the line drawing in the Off the clock section of the home page.
   Loaded by index.html only.
 
   How it works
@@ -152,14 +152,18 @@ const shapes = {
     return [u * w, h * (.44 + .53 * n - up * .9 * fade)];
   },
 
-  // Open water: a swell that grows as it comes closer
+  // Open water with three J/105s racing (see FLEET below): 18 lines of swell, and 8 for the boats.
+  // Each boat's lines come between the waves behind it and the ones in front, so the near waves hide its waterline.
   water(n, u, w, h, t) {
-    const along = (u - .5) * (12 - 6 * n) + n * 5.5;                                     // fewer, wider waves in front
-    const crest = Math.pow((Math.sin(along - t * .9) + 1) / 2, 1.7) * 1.5 - .5;          // sharp tops, wide valleys
-    const chop = Math.sin(along * 1.7 + n * 8 + t * .6) * .3;                            // smaller waves on top
-    const level = .2 + .16 * n + .57 * n * n;                                            // lines spread out towards the front
-    const height = .008 + .07 * n;
-    return [u * w, h * (level - height * (crest + chop))];
+    const line = Math.round(n * (LINES - 1));
+    let boatLinesBefore = 0;
+    for (const sailboat of FLEET) {
+      const count = sailboat.lines;
+      if (line >= sailboat.line && line < sailboat.line + count) return boat(sailboat, line - sailboat.line, u, w, h, t);
+      if (line >= sailboat.line + count) boatLinesBefore += count;
+    }
+    const waves = LINES - FLEET.reduce((sum, sailboat) => sum + sailboat.lines, 0);
+    return [u * w, swell((line - boatLinesBefore) / (waves - 1), u, h, t)];
   },
 
   // A pot turning on the wheel: 23 rings for the pot, 3 for the wheel
@@ -191,6 +195,147 @@ const shapes = {
 
 // In these shapes the nearer lines hide the ones behind them
 const solidShapes = ['mountain', 'water'];
+
+
+/* ---------- The sea and the boats, used by "water" above ---------- */
+
+// Height of one line of swell. k is 0 for the far line and 1 for the near one.
+function swell(k, u, h, t) {
+  const along = (u - .5) * (12 - 6 * k) + k * 5.5;                              // fewer, wider waves in front
+  const crest = Math.pow((Math.sin(along - t * .9) + 1) / 2, 1.7) * 1.5 - .5;   // sharp tops, wide valleys
+  const chop = Math.sin(along * 1.7 + k * 8 + t * .6) * .3;                     // smaller waves on top
+  const level = .2 + .16 * k + .57 * k * k;                                     // lines spread out towards the front
+  const height = .0075 + .062 * k;                                              // bigger waves in front
+  return h * (level - height * (crest + chop));
+}
+
+/*
+  The boats, from the farthest to the nearest. Farther boats are smaller and cross more slowly.
+    line    the first of the drawing's 26 lines it uses. The lines before it, minus other boats', are the waves behind it.
+    lines   how many lines it uses: 4 for the near boat, 2 for the far ones (hull, and all the sails as one outline)
+    k       which line of swell it floats on: (waves behind it - .4) / 17
+    size    hull length, as a share of the drawing's height
+    speed   drawing widths per second
+    start   how far across it is at first
+    heading 1 sails right, with the waves and the wind (downwind); -1 sails left, into them (upwind)
+    puffs   when its puffs of wind come, so the boats don't fill and ease together
+*/
+const FLEET = [
+  { line: 4, lines: 2, k: 3.6 / 17, size: .13, speed: .012, start: .76, heading: -1, rig: 'upwind', puffs: 7 },
+  { line: 10, lines: 2, k: 7.6 / 17, size: .2, speed: .018, start: .13, heading: 1, rig: 'downwind', puffs: 3 },
+  { line: 15, lines: 4, k: 10.6 / 17, size: .34, speed: .025, start: .4, heading: 1, rig: 'near', puffs: 0 },
+];
+
+// How far across the drawing a boat is at time t. When it sails off one side it comes back in from the other.
+function boatAcross(sailboat, t) {
+  const travel = sailboat.speed * t;
+  return sailboat.heading > 0
+    ? -.4 + (sailboat.start + .4 + travel) % 1.8
+    : 1.4 - (1.4 - sailboat.start + travel) % 1.8;
+}
+
+/*
+  A J/105, side on, with its bow to the right (boats sailing left are drawn mirrored). Measured in hull lengths (34.5 ft):
+  x runs from the stern (-.5) to the bow (.5), and y is up from the waterline (negative is higher, as on the screen).
+  The sizes are the class's published ones, divided by 34.5 ft:
+    waterline 29.5 ft (.86)    freeboard about 3 ft (.09)
+    forestay 40.6 ft above the deck (I, 1.18), 13.5 ft in front of the mast (J, .39)
+    mainsail luff 41.5 ft (P, 1.2), boom 14.6 ft (E, .42)
+    spinnaker hoisted 42.1 ft above the deck (1.22). The bowsprit, about 6 ft (.17), is an estimate.
+  What makes it a J/105: the bowsprit that slides out of the bow, the big asymmetric spinnaker
+  set from its tip, and the tall fractional rig, with the forestay meeting the mast below its top.
+  Downwind the jib is rolled up on the forestay and the mainsail is let out, so from the side
+  its boom looks short. Upwind the bowsprit is pulled in, and the mainsail and jib are pulled in tight.
+  Each outline ends where it starts, so the page color fills it and hides the waves behind.
+  curve() bends a sail's edge from one corner to the next: positive "belly" bends it to the left
+  of the direction it runs (from the corner it starts at), negative to the right.
+*/
+const curve = (from, to, belly) => Array.from({ length: 13 }, (_, i) => {
+  const f = i / 12, bulge = belly * Math.sin(f * Math.PI);
+  const dx = to[0] - from[0], dy = to[1] - from[1], len = Math.hypot(dx, dy);
+  return [from[0] + dx * f + dy / len * bulge, from[1] + dy * f - dx / len * bulge];
+});
+
+// Hull: the deck rising gently to the bow, out along the bowsprit and back, the raked bow down to the
+// waterline, the shallow bottom (mostly under water) and the transom. Long and low, like the real one.
+const HULL = [[-.5, -.082], [-.2, -.08], [.2, -.088], [.5, -.1], [.67, -.105], [.5, -.1],
+  [.43, 0], [.38, .025], [.1, .04], [-.25, .035], [-.43, 0], [-.5, -.082]];
+const HULL_SPRIT_IN = HULL.filter((point, i) => i !== 4 && i !== 5);   // the same, with the bowsprit pulled in
+
+// Rig: up the mast, down to where the forestay meets it, along the forestay (the jib rolled up on it)
+// to the bow and back, then down the mast. Every part goes out and back, so it encloses nothing.
+const RIG = [[.11, -.09], [.11, -1.4], [.11, -1.27], [.5, -.1], [.11, -1.27], [.11, -.09]];
+
+const TACK = [.67, -.11], HEAD = [.12, -1.31], CLEW = [-.05, -.42];   // the spinnaker's three corners
+
+// A boat's outlines at time t. The sails fill and ease as puffs of wind come and go: in a puff the
+// spinnaker swells forward and the edges of the sails curve out further. Worked out once per boat per frame.
+function boatParts(sailboat, t) {
+  if (sailboat.drawnAt === t) return sailboat.parts;
+  const time = t + sailboat.puffs;
+  const puff = (1 + Math.sin(time * 1.1) * Math.sin(time * .37 + 1)) / 2;   // 0 calm to 1 full, uneven like real wind
+
+  if (sailboat.rig === 'upwind') {
+    // Up the mast, down the mainsail's back edge, along the boom (pulled in, so it looks its full length),
+    // up the mast to the forestay, down it to the bow, along the jib's foot, up its back edge, down the mast
+    sailboat.parts = [HULL_SPRIT_IN, [
+      [.11, -.09], [.11, -1.4],
+      ...curve([.11, -1.4], [-.31, -.21], -.03 - .02 * puff).slice(1),
+      [.11, -.19], [.11, -1.27], [.5, -.1],
+      ...curve([.5, -.1], [.07, -.21], .02 + .02 * puff).slice(1),
+      ...curve([.07, -.21], [.11, -1.27], -.01).slice(1),
+      [.11, -.09],
+    ]];
+  } else {
+    const main = [
+      [.1, -.19], [.1, -1.39],                                           // up the mast
+      ...curve([.1, -1.39], [-.14, -.25], -.05 - .03 * puff).slice(1),   // down the back edge
+      [.1, -.19],                                                        // along the boom, let out so it looks short
+    ];
+    const front = curve(TACK, HEAD, -.2 - .07 * puff);                   // the front edge, ballooning forward
+    const back = curve(HEAD, CLEW, -.1 - .05 * puff);                    // the back edge
+    const foot = curve(CLEW, TACK, -.07 - .04 * puff);                   // the foot, bellied down
+    // The near boat draws each part on its own line. A far one joins its sails into one outline:
+    // up the mast, around the mainsail, up the mast to the spinnaker's head, around it, and down the mast.
+    sailboat.parts = sailboat.lines === 4
+      ? [HULL, main, [...front, ...back.slice(1), ...foot.slice(1)], RIG]
+      : [HULL, [[.11, -.09], ...main, ...back, ...foot.slice(1), ...front.slice(1), [.11, -.09]]];
+  }
+  sailboat.drawnAt = t;
+  return sailboat.parts;
+}
+
+// A point "u" of the way along one of the outlines above
+function alongOutline(points, u) {
+  const lengths = points.slice(1).map((p, i) => Math.hypot(p[0] - points[i][0], p[1] - points[i][1]));
+  let left = u * lengths.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < lengths.length; i++) {
+    if (left <= lengths[i] || i === lengths.length - 1) {
+      const f = lengths[i] ? Math.min(1, left / lengths[i]) : 0;
+      return [points[i][0] + (points[i + 1][0] - points[i][0]) * f, points[i][1] + (points[i + 1][1] - points[i][1]) * f];
+    }
+    left -= lengths[i];
+  }
+}
+
+// One of a boat's outlines, sailing across and riding the swell: it rises and falls with the wave
+// and pitches with its slope
+function boat(sailboat, part, u, w, h, t) {
+  const size = Math.min(w * sailboat.size * 1.47, h * sailboat.size);   // hull length in pixels
+  const place = boatAcross(sailboat, t);
+  const centerX = w * place;
+  const span = size / 2 / w * sailboat.heading;
+  const bowY = swell(sailboat.k, place + span, h, t), sternY = swell(sailboat.k, place - span, h, t);
+  const waterline = (bowY + sternY) / 2;
+  const pitch = Math.atan2((bowY - sternY) * sailboat.heading, size) * .5;
+
+  const [x, y] = alongOutline(boatParts(sailboat, t)[part], u);
+  const across = x * size * sailboat.heading, down = y * size;
+  return [
+    centerX + across * Math.cos(pitch) - down * Math.sin(pitch),
+    waterline + across * Math.sin(pitch) + down * Math.cos(pitch),
+  ];
+}
 
 const canvas = document.querySelector('.drawing canvas');
 if (canvas) startDrawing();
@@ -231,8 +376,9 @@ function startDrawing() {
     const isSolid = solidShapes.includes(shapeName);
     const since = (time - changedAt) / 1000; // seconds since the shape changed
 
-    // The shape keeps moving gently for a few seconds after each change, then rests to save battery
-    const pace = still ? 0 : limit((7 - since) / 3);
+    // The shape keeps moving gently for a few seconds after each change, then rests to save battery.
+    // The water keeps going while it is on screen, so the boat can sail.
+    const pace = still ? 0 : shapeName === 'water' ? 1 : limit((7 - since) / 3);
     shapeTime += Math.min(.05, (time - lastFrame) / 1000) * pace;
     lastFrame = time;
 

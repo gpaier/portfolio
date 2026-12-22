@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-68 -57 136 112">
+  <!--
+    Line drawing of the bolted joint, seen from above and to the front. 1 unit is 1 mm.
+    Two steel plates overlap (a lap joint), and two small bolts with washers and nuts
+    clamp them together. The arrows are the pull that tries to slide the plates apart.
+    Sizes are a fair guess, not measured: M6 bolts 20 mm long, plates 4 mm thick and
+    32 mm wide. Every few seconds the joint comes apart into an exploded view and goes
+    back together. Made with a short script: the parts are drawn back to front, and
+    their dark fills hide the lines behind them.
+    Change the colors and line thickness here:
+  -->
+  <style>
+    path { fill: none; stroke: #bbc8b4; stroke-width: .45; stroke-linecap: round; stroke-linejoin: round }
+    .outline { stroke: #f7f8f4; stroke-width: .75 }
+    .solid { fill: #1a2416; stroke: none }
+
+    /* Shown small, as on a phone: thicker lines */
+    @media (max-width: 600px) {
+      path { stroke-width: .6 }
+      .outline { stroke-width: .95 }
+    }
+
+    /* Movement: a 12 second loop. Together with the pull arrows, then the nuts drop,
+       the bolts lift out, a pause, and it all goes back together. */
+    .bolt, .head-washer, .head-washer-back, .nut, .nut-back, .nut-washer, .nut-washer-back, .pull {
+      animation: 12s cubic-bezier(.45, 0, .25, 1) infinite;
+    }
+    .bolt { animation-name: bolt }
+    .head-washer { animation-name: head-washer }
+    .head-washer-back { animation-name: head-washer-back }
+    .nut { animation-name: nut }
+    .nut-back { animation-name: nut-back }
+    .nut-washer { animation-name: nut-washer }
+    .nut-washer-back { animation-name: nut-washer-back }
+    .pull.left { animation-name: pull-left }
+    .pull.right { animation-name: pull-right }
+
+    @keyframes bolt { 0%, 44% { transform: none } 55%, 66% { transform: translateY(-25.44px) } 77%, 100% { transform: none } }
+    @keyframes head-washer { 0%, 45% { transform: none } 55%, 66% { transform: translateY(-12.72px) } 76%, 100% { transform: none } }
+    @keyframes head-washer-back { 0%, 45% { transform: none } 55%, 66% { transform: translateY(12.72px) } 76%, 100% { transform: none } }
+    @keyframes nut { 0%, 33% { transform: none } 44%, 77% { transform: translateY(20.35px) } 89%, 100% { transform: none } }
+    @keyframes nut-back { 0%, 33% { transform: none } 44%, 77% { transform: translateY(-20.35px) } 89%, 100% { transform: none } }
+    @keyframes nut-washer { 0%, 34% { transform: none } 44%, 77% { transform: translateY(11.02px) } 87%, 100% { transform: none } }
+    @keyframes nut-washer-back { 0%, 34% { transform: none } 44%, 77% { transform: translateY(-11.02px) } 87%, 100% { transform: none } }
+    @keyframes pull-left { 0%, 100% { transform: none; opacity: 1 } 10% { transform: translate(-2.39px, -0.73px); opacity: 1 } 20% { transform: none; opacity: 1 } 28%, 88% { transform: none; opacity: 0 } }
+    @keyframes pull-right { 0%, 100% { transform: none; opacity: 1 } 10% { transform: translate(2.39px, 0.73px); opacity: 1 } 20% { transform: none; opacity: 1 } 28%, 88% { transform: none; opacity: 0 } }
+
+    /* Still, assembled, for people who turn off motion */
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important }
+    }
+  </style>
+
+  <!-- Each bolt's shank is drawn once here and reused. The clip paths keep only the part
+       of a shank that shows above a plate, washer or nut it passes through. -->
+  <defs>
+    <g id="shank1"><path class="solid" d="M-11.66 -7.48H-5.66V9.22L-6.46 9.9a2.2 1.17 0 0 1 -4.4 0L-11.66 9.22Z"/><path d="M-11.66 9.22a3 1.59 0 0 0 6 0M-11.66 8.16a3 1.59 0 0 0 6 -0.45M-11.66 7.1a3 1.59 0 0 0 6 -0.45M-11.66 6.04a3 1.59 0 0 0 6 -0.45M-11.66 4.98a3 1.59 0 0 0 6 -0.45M-11.66 3.92a3 1.59 0 0 0 6 -0.45M-11.66 2.86a3 1.59 0 0 0 6 -0.45M-11.66 1.8a3 1.59 0 0 0 6 -0.45M-11.66 0.74a3 1.59 0 0 0 6 -0.45M-11.66 -0.32a3 1.59 0 0 0 6 -0.45M-11.66 -1.38a3 1.59 0 0 0 6 -0.45"/><path class="outline" d="M-11.66 -7.48H-5.66V9.22L-6.46 9.9a2.2 1.17 0 0 1 -4.4 0L-11.66 9.22Z"/></g>
+    <clipPath id="above-plate1"><path d="M-14.66 -126.04H-2.66V-6.04H-5.66a3 1.59 0 0 1 -6 0H-14.66Z"/></clipPath>
+    <clipPath id="above-washer1"><path d="M-14.66 -127.06H-2.66V-7.06H-5.66a3 1.59 0 0 1 -6 0H-14.66Z"/></clipPath>
+    <clipPath id="above-nut1"><path d="M-14.66 -118.24H-2.66V1.76H-5.66a3 1.59 0 0 1 -6 0H-14.66Z"/></clipPath>
+    <clipPath id="above-nutwasher1"><path d="M-14.66 -119.26H-2.66V0.74H-5.66a3 1.59 0 0 1 -6 0H-14.66Z"/></clipPath>
+    <g id="shank2"><path class="solid" d="M5.66 -2.18H11.66V14.52L10.86 15.2a2.2 1.17 0 0 1 -4.4 0L5.66 14.52Z"/><path d="M5.66 14.52a3 1.59 0 0 0 6 0M5.66 13.46a3 1.59 0 0 0 6 -0.45M5.66 12.4a3 1.59 0 0 0 6 -0.45M5.66 11.34a3 1.59 0 0 0 6 -0.45M5.66 10.28a3 1.59 0 0 0 6 -0.45M5.66 9.22a3 1.59 0 0 0 6 -0.45M5.66 8.16a3 1.59 0 0 0 6 -0.45M5.66 7.1a3 1.59 0 0 0 6 -0.45M5.66 6.04a3 1.59 0 0 0 6 -0.45M5.66 4.98a3 1.59 0 0 0 6 -0.45M5.66 3.92a3 1.59 0 0 0 6 -0.45"/><path class="outline" d="M5.66 -2.18H11.66V14.52L10.86 15.2a2.2 1.17 0 0 1 -4.4 0L5.66 14.52Z"/></g>
+    <clipPath id="above-plate2"><path d="M2.66 -120.74H14.66V-0.74H11.66a3 1.59 0 0 1 -6 0H2.66Z"/></clipPath>
+    <clipPath id="above-washer2"><path d="M2.66 -121.76H14.66V-1.76H11.66a3 1.59 0 0 1 -6 0H2.66Z"/></clipPath>
+    <clipPath id="above-nut2"><path d="M2.66 -112.94H14.66V7.06H11.66a3 1.59 0 0 1 -6 0H2.66Z"/></clipPath>
+    <clipPath id="above-nutwasher2"><path d="M2.66 -113.96H14.66V6.04H11.66a3 1.59 0 0 1 -6 0H2.66Z"/></clipPath>
+  </defs>
+
+  <!-- Under the plates: shanks, nuts and washers -->
+  <!-- Bolt 1: shank, then the nut and washer underneath -->
+  <use class="bolt" href="#shank1"/>
+  <g class="nut">
+    <path class="solid" d="M-14.38 2.19L-12.21 -0.65L-6.5 -1.08L-2.94 1.33L-2.94 5.57L-5.11 8.41L-10.82 8.84L-14.38 6.43Z"/>
+    <path d="M-2.94 1.33L-6.5 -1.08L-12.21 -0.65L-14.38 2.19L-10.82 4.6L-5.11 4.17ZM-14.38 6.43L-10.82 8.84M-10.82 8.84L-5.11 8.41M-5.11 8.41L-2.94 5.57M-2.94 1.33L-2.94 5.57M-14.38 2.19L-14.38 6.43M-10.82 4.6L-10.82 8.84M-5.11 4.17L-5.11 8.41M-13.26 1.76a4.6 2.44 0 1 0 9.2 0a4.6 2.44 0 1 0 -9.2 0ZM-11.66 1.76a3 1.59 0 1 0 6 0a3 1.59 0 1 0 -6 0Z"/>
+    <path class="outline" d="M-14.38 2.19L-12.21 -0.65L-6.5 -1.08L-2.94 1.33L-2.94 5.57L-5.11 8.41L-10.82 8.84L-14.38 6.43Z"/>
+    <g clip-path="url(#above-nut1)"><g class="nut-back"><use class="bolt" href="#shank1"/></g></g>
+  </g>
+  <g class="nut-washer">
+    <path class="solid" d="M-14.86 0.74a6.2 3.29 0 0 1 12.4 0v1.02a6.2 3.29 0 0 1 -12.4 0Z"/>
+    <path d="M-14.86 0.74a6.2 3.29 0 1 0 12.4 0a6.2 3.29 0 1 0 -12.4 0ZM-12.06 0.74a3.4 1.8 0 1 0 6.8 0a3.4 1.8 0 1 0 -6.8 0Z"/>
+    <path class="outline" d="M-14.86 0.74a6.2 3.29 0 0 1 12.4 0v1.02a6.2 3.29 0 0 1 -12.4 0Z"/>
+    <g clip-path="url(#above-nutwasher1)"><g class="nut-washer-back"><use class="bolt" href="#shank1"/></g></g>
+  </g>
+  <!-- Bolt 2: shank, then the nut and washer underneath -->
+  <use class="bolt" href="#shank2"/>
+  <g class="nut">
+    <path class="solid" d="M2.94 7.49L5.11 4.65L10.82 4.22L14.38 6.63L14.38 10.87L12.21 13.71L6.5 14.14L2.94 11.73Z"/>
+    <path d="M14.38 6.63L10.82 4.22L5.11 4.65L2.94 7.49L6.5 9.9L12.21 9.47ZM2.94 11.73L6.5 14.14M6.5 14.14L12.21 13.71M12.21 13.71L14.38 10.87M14.38 6.63L14.38 10.87M2.94 7.49L2.94 11.73M6.5 9.9L6.5 14.14M12.21 9.47L12.21 13.71M4.06 7.06a4.6 2.44 0 1 0 9.2 0a4.6 2.44 0 1 0 -9.2 0ZM5.66 7.06a3 1.59 0 1 0 6 0a3 1.59 0 1 0 -6 0Z"/>
+    <path class="outline" d="M2.94 7.49L5.11 4.65L10.82 4.22L14.38 6.63L14.38 10.87L12.21 13.71L6.5 14.14L2.94 11.73Z"/>
+    <g clip-path="url(#above-nut2)"><g class="nut-back"><use class="bolt" href="#shank2"/></g></g>
+  </g>
+  <g class="nut-washer">
+    <path class="solid" d="M2.46 6.04a6.2 3.29 0 0 1 12.4 0v1.02a6.2 3.29 0 0 1 -12.4 0Z"/>
+    <path d="M2.46 6.04a6.2 3.29 0 1 0 12.4 0a6.2 3.29 0 1 0 -12.4 0ZM5.26 6.04a3.4 1.8 0 1 0 6.8 0a3.4 1.8 0 1 0 -6.8 0Z"/>
+    <path class="outline" d="M2.46 6.04a6.2 3.29 0 0 1 12.4 0v1.02a6.2 3.29 0 0 1 -12.4 0Z"/>
+    <g clip-path="url(#above-nutwasher2)"><g class="nut-washer-back"><use class="bolt" href="#shank2"/></g></g>
+  </g>
+
+  <!-- Plates: bottom one runs right, top one runs left -->
+  <path class="solid" d="M-9.32 -12.64L47.84 4.85L47.84 8.24L31.84 22.92L-25.32 5.44L-25.32 2.04Z"/>
+  <path d="M-25.32 2.04L31.84 19.53L47.84 4.85L-9.32 -12.64ZM31.84 19.53L31.84 22.92"/>
+  <path class="outline" d="M-9.32 -12.64L47.84 4.85L47.84 8.24L31.84 22.92L-25.32 5.44L-25.32 2.04Z"/>
+  <path class="solid" d="M-31.84 -22.92L25.32 -5.44L25.32 -2.04L9.32 12.64L-47.84 -4.85L-47.84 -8.24Z"/>
+  <path d="M-47.84 -8.24L9.32 9.25L25.32 -5.44L-31.84 -22.92ZM9.32 9.25L9.32 12.64"/>
+  <path class="outline" d="M-31.84 -22.92L25.32 -5.44L25.32 -2.04L9.32 12.64L-47.84 -4.85L-47.84 -8.24Z"/>
+
+  <!-- Over the plates: bolt heads and washers -->
+  <!-- Bolt 1: shank above the plate, washer, head -->
+  <g clip-path="url(#above-plate1)"><use class="bolt" href="#shank1"/></g>
+  <g class="head-washer">
+    <path class="solid" d="M-14.86 -7.06a6.2 3.29 0 0 1 12.4 0v1.02a6.2 3.29 0 0 1 -12.4 0Z"/>
+    <path d="M-14.86 -7.06a6.2 3.29 0 1 0 12.4 0a6.2 3.29 0 1 0 -12.4 0ZM-12.06 -7.06a3.4 1.8 0 1 0 6.8 0a3.4 1.8 0 1 0 -6.8 0Z"/>
+    <path class="outline" d="M-14.86 -7.06a6.2 3.29 0 0 1 12.4 0v1.02a6.2 3.29 0 0 1 -12.4 0Z"/>
+    <g clip-path="url(#above-washer1)"><g class="head-washer-back"><use class="bolt" href="#shank1"/></g></g>
+  </g>
+  <g class="bolt">
+    <path class="solid" d="M-14.42 -10.67L-11.19 -13.2L-5.43 -12.99L-2.9 -10.24L-2.9 -6.85L-6.13 -4.31L-11.89 -4.52L-14.42 -7.27Z"/>
+    <path d="M-2.9 -10.24L-5.43 -12.99L-11.19 -13.2L-14.42 -10.67L-11.89 -7.92L-6.13 -7.7ZM-14.42 -7.27L-11.89 -4.52M-11.89 -4.52L-6.13 -4.31M-6.13 -4.31L-2.9 -6.85M-2.9 -10.24L-2.9 -6.85M-14.42 -10.67L-14.42 -7.27M-11.89 -7.92L-11.89 -4.52M-6.13 -7.7L-6.13 -4.31M-13.26 -10.45a4.6 2.44 0 1 0 9.2 0a4.6 2.44 0 1 0 -9.2 0Z"/>
+    <path class="outline" d="M-14.42 -10.67L-11.19 -13.2L-5.43 -12.99L-2.9 -10.24L-2.9 -6.85L-6.13 -4.31L-11.89 -4.52L-14.42 -7.27Z"/>
+  </g>
+  <!-- Bolt 2: shank above the plate, washer, head -->
+  <g clip-path="url(#above-plate2)"><use class="bolt" href="#shank2"/></g>
+  <g class="head-washer">
+    <path class="solid" d="M2.46 -1.76a6.2 3.29 0 0 1 12.4 0v1.02a6.2 3.29 0 0 1 -12.4 0Z"/>
+    <path d="M2.46 -1.76a6.2 3.29 0 1 0 12.4 0a6.2 3.29 0 1 0 -12.4 0ZM5.26 -1.76a3.4 1.8 0 1 0 6.8 0a3.4 1.8 0 1 0 -6.8 0Z"/>
+    <path class="outline" d="M2.46 -1.76a6.2 3.29 0 0 1 12.4 0v1.02a6.2 3.29 0 0 1 -12.4 0Z"/>
+    <g clip-path="url(#above-washer2)"><g class="head-washer-back"><use class="bolt" href="#shank2"/></g></g>
+  </g>
+  <g class="bolt">
+    <path class="solid" d="M2.9 -5.37L6.13 -7.9L11.89 -7.69L14.42 -4.94L14.42 -1.55L11.19 0.99L5.43 0.78L2.9 -1.97Z"/>
+    <path d="M14.42 -4.94L11.89 -7.69L6.13 -7.9L2.9 -5.37L5.43 -2.62L11.19 -2.4ZM2.9 -1.97L5.43 0.78M5.43 0.78L11.19 0.99M11.19 0.99L14.42 -1.55M14.42 -4.94L14.42 -1.55M2.9 -5.37L2.9 -1.97M5.43 -2.62L5.43 0.78M11.19 -2.4L11.19 0.99M4.06 -5.15a4.6 2.44 0 1 0 9.2 0a4.6 2.44 0 1 0 -9.2 0Z"/>
+    <path class="outline" d="M2.9 -5.37L6.13 -7.9L11.89 -7.69L14.42 -4.94L14.42 -1.55L11.19 0.99L5.43 0.78L2.9 -1.97Z"/>
+  </g>
+
+  <!-- Pull on each end -->
+  <path class="pull left outline" d="M-43.3 -14.94L-55.43 -18.65M-50.65 -19.91L-55.43 -18.65L-52.17 -14.94"/>
+  <path class="pull right outline" d="M43.3 14.94L55.43 18.65M50.65 19.91L55.43 18.65L52.17 14.94"/>
+</svg>

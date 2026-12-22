@@ -8,7 +8,7 @@
   4. Skills and certifications
   5. Rebuilt by hand (the Datsun)
   6. Projects
-  7. Outside work
+  7. Off the clock
   8. Contact
   9. Tablets (700px and up)
   10. Movement
@@ -113,7 +113,7 @@ html:not(.sideways) .hero svg {
   object-position: 50% 30%;
 }
 
-/* "At work" and "Outside work" */
+/* "At work" and "Off the clock" */
 .about-foot {
   display: grid;
   gap: 28px;
@@ -345,7 +345,7 @@ html:not(.sideways) .hero svg {
 
 /* ========== 6. Projects ========== */
 
-/* Also used by the list in Outside work */
+/* Also used by the list in Off the clock */
 .work {
   padding: 72px var(--gut);
 }
@@ -422,7 +422,7 @@ html:not(.sideways) .hero svg {
   line-height: 1.3;
 }
 
-/* ========== 7. Outside work ========== */
+/* ========== 7. Off the clock ========== */
 
 /*
   The line drawing, made by js/drawing.js.

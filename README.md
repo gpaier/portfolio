@@ -8,19 +8,19 @@ To preview it, double-click `index.html`. Save a file, refresh the browser, and 
 
 | File or folder | What it does |
 | --- | --- |
-| `index.html` | Home page: intro, about, experience, skills, projects, Datsun, outside work, contact |
+| `index.html` | Home page: intro, about, experience, skills, projects, Datsun, off the clock, contact |
 | `projects/` | One page per project. Solar Turbines, Redwire and the NOAA sampler open from Experience, not the Projects list |
-| `outside/` | One page per Outside work item: photography, mountains, water, pottery (making.html) |
+| `outside/` | One page per item in Off the clock (the folder keeps its old name): photography, mountains, water, pottery (making.html) |
 | `css/base.css` | Colors, fonts and basic text. **Start here to change the look.** |
 | `css/menu.css` | Side bar and menu |
 | `css/home.css` | Home page, normal layout (phones and tablets) |
 | `css/home-wide.css` | Home page, sideways layout (wide screens) |
-| `css/pages.css` | Project pages and Outside work |
+| `css/pages.css` | Project pages and Off the clock pages |
 | `js/site.js` | Menu, side bar, text that rises into place, and videos |
 | `js/sideways.js` | Sideways scrolling on the home page, and the Datsun photo that changes |
 | `js/hero.js` | Gas turbine that runs beside the name on the first screen |
 | `js/shapes.js` | The 3D tools that `hero.js`, `engine.js` and `rocket.js` are built with |
-| `js/drawing.js` | Line drawing in the Outside work section |
+| `js/drawing.js` | Line drawing in the Off the clock section |
 | `js/sketches.js` | Line drawings that appear when you point at a job in Experience |
 | `js/board.js` | 3D board that turns as you scroll on the Microcontrollers page |
 | `js/running.js` | Gas turbine that runs at the top of the Solar Turbines page |
@@ -28,6 +28,7 @@ To preview it, double-click `index.html`. Save a file, refresh the browser, and 
 | `js/rocket.js` | Rocket in flight at the top of the High power rocketry page, and a calmer one for it in the home page's Projects list |
 | `assets/` | Photos and logos the site uses |
 | `assets/preview.png` | The picture people see when a link to the site is shared. Some project pages use their own photo instead. |
+| `assets/*-line.svg` | Line drawings for the Projects list (stove, mill, car, bolted joint), each with a little movement that stops for people who asked for less motion |
 | `assets/favicon.svg`, `favicon.png` | The "GP" tab icon. The PNG is a 48px copy for browsers that can’t show the SVG. |
 | `assets/apple-touch-icon.png` | "Gabe Paier" on green, 180px: what an iPhone shows when someone saves the site to the home screen |
 | `images/` | Original photos. No page uses these. |
@@ -48,7 +49,7 @@ Every CSS and JavaScript file starts with a short description and a numbered lis
 | `.motion` | the visitor has not asked their device for less movement |
 | `.sideways` | the window is wide enough for the sideways layout |
 | `.seen` | something has come into view for the first time |
-| `.now` | an item in Outside work is the one being drawn |
+| `.now` | an item in Off the clock is the one being drawn |
 
 ## Reading the CSS
 
@@ -92,7 +93,7 @@ Save the new one over `Gabriel_Paier_Resume.pdf`, with the same name.
 Phone photos can contain the place they were taken, and this repo is public. Remove that first: open the photo
 in Preview, choose Tools > Show Inspector, open the GPS tab and click Remove Location Info.
 
-- **Outside work:** put it in `assets/outside/`, then copy an `<img>` inside a `<div class="row">`. Set `--r` to
+- **Off the clock:** put it in `assets/outside/`, then copy an `<img>` inside a `<div class="row">`. Set `--r` to
   the photo's width divided by its height. Rocket photos go in `assets/rocket/`. To add a step to the
   rocket build, copy the block in the comment in `projects/high-power-rocketry.html`.
 - **CAD pictures and diagrams:** add `class="drawing"` to the `<figure>` or the box around it. They get a white
@@ -100,7 +101,7 @@ in Preview, choose Tools > Show Inspector, open the GPS tab and click Remove Loc
 - **Datsun build:** put it in `assets/datsun/`, then copy an `<img>` inside a `<div class="row">`. Set `--r` to
   the photo's width divided by its height.
 
-### Add something to the Outside work list
+### Add something to the Off the clock list
 
 Copy a page in `outside/`, rename it and change the text. Then in `index.html`, copy one `<li>` in that list and
 point it at the new page. `data-draw` picks its drawing: `aperture`, `rocket`, `mountain`, `water` or `pot`. To make a new drawing, add a function to `shapes` in `js/drawing.js`.

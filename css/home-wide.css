@@ -13,7 +13,7 @@
   5. Skills and certifications
   6. Rebuilt by hand (the Datsun)
   7. Projects
-  8. Outside work
+  8. Off the clock
   9. Contact
 
   min(5vw, 9vh) picks the smaller of the two, so text fits windows that are wide but short.
@@ -320,7 +320,7 @@
   border-color: var(--deep);
 }
 
-/* ========== 8. Outside work ========== */
+/* ========== 8. Off the clock ========== */
 
 /* Sized for up to five items (there are four now). With more, make both of these numbers smaller so the list still fits. */
 .sideways .outside .list {

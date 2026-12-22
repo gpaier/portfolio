@@ -53,7 +53,7 @@
     <a href="#about" style="--i:1"><span>About</span></a>
     <a href="#experience" style="--i:2"><span>Experience</span></a>
     <a href="#projects" style="--i:3"><span>Projects</span></a>
-    <a href="#outside" style="--i:4"><span>Outside work</span></a>
+    <a href="#outside" style="--i:4"><span>Off the clock</span></a>
     <a href="#contact" style="--i:5"><span>Contact</span></a>
   </nav>
   <p>
@@ -235,7 +235,8 @@
           To add one: copy an <li>, change its link, name, type and picture, count up the number in "i",
           and add 1 to "rows" so the names still fit on one screen.
 
-          Pictures: <img>                      a photo, cropped to fit
+          Pictures: <img>                      a photo, cropped to fit, or a line drawing (assets/*-line.svg)
+                                               on style="background: var(--deep)"
                     <img class="mark-art">     a logo, shown whole
                     <span class="shot panel">  one strong number, if there is no photo
                     <canvas class="rocket">    the moving line drawing of the rocket (js/rocket.js)
@@ -254,14 +255,14 @@
               <a href="projects/peakheat.html">
                 <span class="name rise" style="--i:1"><span>PeakHeat</span></span>
                 <span class="kind">Innovative camping stove</span>
-                <span class="shot" style="background: var(--deep)"><img class="mark-art" src="assets/peakheat-stove.png" alt=""></span>
+                <span class="shot" style="background: var(--deep)"><img src="assets/peakheat-line.svg" alt=""></span>
               </a>
             </li>
             <li>
               <a href="projects/machining.html">
                 <span class="name rise" style="--i:2"><span>Machining</span></span>
                 <span class="kind">Air motor, vise and CNC parts</span>
-                <span class="shot"><img src="assets/haas-cutting.jpg" alt=""></span>
+                <span class="shot" style="background: var(--deep)"><img src="assets/machining-line.svg" alt=""></span>
               </a>
             </li>
             <li>
@@ -275,14 +276,14 @@
               <a href="projects/formula-sae.html">
                 <span class="name rise" style="--i:4"><span>Formula SAE</span></span>
                 <span class="kind">Fiberglass rear wing and nose cone</span>
-                <span class="shot"><img src="assets/fsae-sanding.jpg" alt=""></span>
+                <span class="shot" style="background: var(--deep)"><img src="assets/fsae-line.svg" alt=""></span>
               </a>
             </li>
             <li>
               <a href="projects/bolted-joint.html">
                 <span class="name rise" style="--i:5"><span>Bolted joint</span></span>
                 <span class="kind">Highest strength-to-weight ratio</span>
-                <span class="shot"><img src="assets/bolted-joint-award.jpg" alt=""></span>
+                <span class="shot" style="background: var(--deep)"><img src="assets/bolted-joint-line.svg" alt=""></span>
               </a>
             </li>
           </ul>
@@ -303,10 +304,11 @@
           </div>
         </section>
 
-        <!-- ===== Outside work: each item opens its own page. data-draw picks the line drawing. See js/drawing.js. ===== -->
-        <section id="outside" class="work outside" data-name="Outside work">
+        <!-- ===== Off the clock: each item opens its own page. data-draw picks the line drawing. See js/drawing.js.
+          The id and the folder are still called "outside", so old links keep working. ===== -->
+        <section id="outside" class="work outside" data-name="Off the clock">
           <div class="about-side">
-            <h2 class="rise"><span>Outside<br>work</span></h2>
+            <h2 class="rise"><span>Off the<br>clock</span></h2>
             <p>Most of what I do for fun happens outdoors or at a workbench.</p>
             <div class="drawing" aria-hidden="true"><canvas></canvas></div>
           </div>
