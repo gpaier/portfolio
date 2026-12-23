@@ -68,24 +68,92 @@
   <p class="lede">Mostly film, sometimes digital.</p>
 
   <!-- Photos. To add one, copy an <img> line and set "r" to its width divided by its height.
-    Start a new <div class="row"> after two or three photos. -->
-  <div class="lead strip">
+    Start a new <div class="row"> after two or three photos.
+    On phones "stack" puts the photos one under another, and "half" puts two vertical ones side by side,
+    so use "half" on an even number of photos in each stack. -->
+  <div class="lead strip stack">
     <div class="row">
       <img src="../assets/canyon.jpg" alt="Light falling across the curved orange walls of a slot canyon" width="1280" height="860" style="--r:1.49">
+      <img class="half" src="../assets/outside/ship.jpg" alt="Looking down a long ship passageway through one oval hatch after another, with a red door and red warning lights" width="928" height="1400" style="--r:.66">
+    </div>
+    <div class="row">
+      <img src="../assets/outside/snowboard.jpg" alt="Black and white photo of a person seen from behind, holding a snowboard upright and looking out at snowy mountains above the clouds" width="1600" height="1060" style="--r:1.51">
+      <img src="../assets/outside/packing.jpg" alt="Black and white photo of a group sorting backpacks, ropes and helmets beside their cars, with rocky mountains behind" width="1600" height="1060" style="--r:1.51">
+    </div>
+    <div class="row">
+      <img class="half" src="../assets/outside/slot-canyon-bw.jpg" alt="Black and white photo looking up through a slot canyon, with bright sky between layered rock walls" width="941" height="1400" style="--r:.67">
+      <img src="../assets/outside/slot-canyon-shadow.jpg" alt="Black and white photo of a narrow gap between dark, smooth canyon walls, with a sunlit rock face beyond" width="941" height="1400" style="--r:.67">
+      <img src="../assets/outside/sunset.jpg" alt="Orange sunset over a rocky beach at low tide, with trees on a bluff and an oil platform on the horizon" width="1600" height="1061" style="--r:1.51">
+    </div>
+    <div class="row">
+      <img src="../assets/outside/burned-cars.jpg" alt="Black and white photo of a burned-out sports car and van beside a road, with charred trees behind them" width="1600" height="1081" style="--r:1.48">
       <img src="../assets/beach.jpg" alt="Black and white photo of a weathered piece of rock on an empty beach" width="1600" height="1060" style="--r:1.51">
     </div>
   </div>
 
   <!-- Facts on the left (dt is the label, dd the answer), text on the right -->
   <div class="story">
-    <dl>
-      <dt>Cameras</dt><dd>Nikon FE2 and a Sony A6400</dd>
-    </dl>
+    <div>
+      <dl>
+        <dt>Cameras</dt><dd>Nikon FE2 and a Sony A6400</dd>
+        <dt>Film</dt><dd>Ilford 400: black and white canyons, packing, burned cars</dd><dd>Kodak T-Max 100: snowboarder</dd><dd>CineStill 400D: sunset</dd>
+      </dl>
+      <figure>
+        <img src="../assets/outside/red-rocks.jpg" alt="Gabe sitting on layered red rock in low golden light, holding a camera, with a mesa in the distance" width="1068" height="1400">
+        <figcaption>With my camera on the red rocks. Photo by my brother.</figcaption>
+      </figure>
+    </div>
 
     <div>
       <h2>Film and digital</h2>
       <p>Film is my favorite, and I shoot it on a Nikon FE2. For digital I use a Sony A6400.</p>
       <p>There are two more of my photos on the <a href="../projects/high-power-rocketry.html">High power rocketry page</a>: a Space Shuttle riding on the back of NASA’s 747, and a rocket launching over the water.</p>
+      <figure>
+        <img src="../assets/outside/shooting-film.jpg" alt="Gabe pointing a film camera up from between the orange walls of a slot canyon" width="1600" height="1066">
+        <figcaption>Shooting the slot canyons on my Nikon FE2. Photo by my brother.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- Japan: all on the Sony -->
+  <div class="step">
+    <div class="step-text">
+      <h2>Japan</h2>
+      <div>
+        <p class="when">November 2025</p>
+        <p>Photos from my trip to Japan, shot on the Sony A6400.</p>
+      </div>
+    </div>
+    <div class="strip stack">
+      <div class="row">
+        <img src="../assets/outside/japan/shinjuku.jpg" alt="A train crossing a green bridge at night in Shinjuku, Tokyo, above a crowd on a crosswalk and below bright signs" width="1600" height="1066" style="--r:1.5" loading="lazy">
+        <img class="half" src="../assets/outside/japan/bar.jpg" alt="Looking into a small bar lit by gold chandeliers, with a dark statue and bottles on the counter and signed banknotes on the wall" width="933" height="1400" style="--r:.67" loading="lazy">
+      </div>
+      <div class="row">
+        <img class="half" src="../assets/outside/japan/workshop.jpg" alt="Older men helping children and a parent hammer together small wooden boxes" width="933" height="1400" style="--r:.67" loading="lazy">
+        <img src="../assets/outside/japan/alley.jpg" alt="A crowded, narrow alley at night, lit by paper lanterns under orange and red maple leaves" width="1600" height="1066" style="--r:1.5" loading="lazy">
+      </div>
+    </div>
+  </div>
+
+  <!-- China: all on the Sony -->
+  <div class="step">
+    <div class="step-text">
+      <h2>China</h2>
+      <div>
+        <p class="when">2026</p>
+        <p>Photos from my trip to China, also shot on the Sony A6400.</p>
+      </div>
+    </div>
+    <div class="strip stack">
+      <div class="row">
+        <img src="../assets/outside/china/pavilion.jpg" alt="A pavilion with a blue and gold tiled roof rising above green trees, with misty hills behind" width="1800" height="1200" style="--r:1.5" loading="lazy">
+      </div>
+      <div class="row">
+        <img class="half" src="../assets/outside/china/train.jpg" alt="Black and white photo of a station attendant, seen from behind, watching a white high-speed train arrive" width="933" height="1400" style="--r:.67" loading="lazy">
+        <img class="half" src="../assets/outside/china/lotus-pond.jpg" alt="A woman in a lilac and white traditional dress holding a parasol beside a lotus pond, with old buildings behind" width="933" height="1400" style="--r:.67" loading="lazy">
+        <img src="../assets/outside/china/gate.jpg" alt="A person in a blue shirt walking out of an arched gate in a gray brick wall, under a painted pavilion" width="933" height="1400" style="--r:.67" loading="lazy">
+      </div>
     </div>
   </div>
 

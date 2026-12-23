@@ -7,6 +7,7 @@
   4. Reveals         text that rises into place the first time you see it
   5. Videos          play while you can see them
   6. Back link       the arrows above a project's title and at the bottom of the page
+  7. Swipe arrow     shows on phones that a row of photos moves sideways
 
   The home page also loads sideways.js, which uses root, calm, menu, rail, updateBar and
   updateBarOnScroll from this file, and drawing.js.
@@ -184,3 +185,29 @@ document.querySelectorAll('.back').forEach(back => back.addEventListener('click'
   event.preventDefault();
   history.back();
 }));
+
+
+/* ========== 7. Swipe arrow ========== */
+
+// Puts "Swipe →" above the first row of photos you can swipe on a page. It is only a label, not a button.
+// It is hidden when every photo already fits, as on a computer.
+const strip = document.querySelector('.strip:not(.stack)');
+if (strip) addSwipeArrow(strip);
+
+function addSwipeArrow(strip) {
+  const label = document.createElement('div');
+  label.className = 'swipe';
+  label.setAttribute('aria-hidden', 'true'); // screen readers go through the photos without swiping
+  label.innerHTML = 'Swipe <svg viewBox="0 0 34 12"><path d="M0 6h33M28 1l5 5-5 5"/></svg>';
+  strip.before(label);
+
+  // Hidden if there is nothing to swipe, faded at the last photo
+  const update = () => {
+    const furthest = strip.scrollWidth - strip.clientWidth;
+    label.hidden = furthest < 5;
+    label.classList.toggle('faded', strip.scrollLeft > furthest - 5);
+  };
+
+  strip.addEventListener('scroll', update, { passive: true });
+  new ResizeObserver(update).observe(strip); // also runs once at the start
+}

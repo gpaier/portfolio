@@ -468,12 +468,37 @@ html:not(.sideways) .outside .list a {
   scroll-margin-top: calc(var(--rail) + 38vh + 20px);
 }
 
+/* Extra space between the last item and Contact */
+html:not(.sideways) .outside {
+  padding-bottom: 120px;
+}
+
 /* ========== 8. Contact ========== */
 
 .contact {
   background: var(--deep);
   color: var(--paper);
   padding: 64px var(--gut) 40px;
+}
+
+/* Phones and tablets: fill the last screen, so the line drawing above can scroll all the way out of view */
+html:not(.sideways) .contact {
+  min-height: calc(100vh - var(--rail));
+  min-height: calc(100svh - var(--rail));
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+/* The email starts under the links and slides down the green as you scroll, until it reaches the bottom.
+   It cannot leave .mail-path, so it never covers the links. */
+html:not(.sideways) .mail-path {
+  display: flex;
+  align-items: flex-end;
+}
+
+html:not(.sideways) .mail {
+  position: sticky;
+  bottom: 40px;
 }
 
 .contact ul {

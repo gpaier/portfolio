@@ -519,9 +519,68 @@
     flex: none;
     width: auto;
     max-width: none; /* a photo wider than the screen swipes instead of being cropped */
-    height: clamp(250px, 46vw, 440px);
+    height: min(54vw, clamp(250px, 46vw, 440px)); /* 54vw keeps a 3:2 photo narrow enough that the next one peeks in */
     scroll-snap-align: start;
   }
+
+  /* Add .stack to a strip to scroll down through the photos instead of swiping (Photography).
+     Each photo is full width. Mark vertical ones .half, in pairs, to put them side by side. */
+  .strip.stack {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-flow: dense; /* a .half photo moves up to sit beside the one before it */
+    gap: 10px;
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  .stack .row img {
+    grid-column: 1 / -1;
+    width: 100%;
+    height: auto;
+  }
+
+  .stack .row .half {
+    grid-column: auto;
+    height: 100%;
+  }
+}
+
+/* "Swipe" and an arrow above the first strip on a page. js/site.js adds it, and hides it when there is nothing to swipe. */
+.swipe {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 28px;
+  color: var(--soft);
+  font-size: 15px;
+  line-height: 1;
+  transition: opacity .3s;
+}
+
+.swipe:has(+ .lead) {
+  margin-top: clamp(32px, 5vw, 72px);
+}
+
+.swipe[hidden] {
+  display: none;
+}
+
+.swipe.faded {
+  opacity: .25;
+}
+
+.swipe svg {
+  width: 34px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+}
+
+.swipe:not([hidden]) + .strip {
+  margin-top: 12px;
 }
 
 /* Add .small to a strip for smaller pictures (Space): lined up under the text on wide screens, shorter on phones */
