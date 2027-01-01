@@ -436,10 +436,6 @@
   object-fit: cover;
 }
 
-.parts figcaption {
-  max-width: 26em;
-}
-
 /* Add .drawing for CAD pictures and diagrams: white behind them and nothing cropped (NOAA, PeakHeat) */
 .drawing img {
   object-fit: contain;
@@ -664,6 +660,12 @@
   grid-template-columns: repeat(3, 1fr);
 }
 
+/* The film's name under a grain square (Lightstruck) */
+.fixes .name {
+  margin-top: 10px;
+  color: var(--soft);
+}
+
 @media (max-width: 900px) {
   .fixes.trio {
     grid-template-columns: 1fr;
@@ -723,6 +725,634 @@
   white-space: nowrap;
 }
 
+/*
+  Lightstruck: a photo you drag across to compare digital with film (js/films.js).
+  --at is where the line is. The film photo is cut off to the left of it.
+*/
+.compare {
+  --at: 50%;
+  position: relative;
+  overflow: hidden;
+  cursor: ew-resize;
+  touch-action: pan-y; /* on phones, up and down still scrolls the page */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.compare img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  max-height: 80vh;
+  object-fit: cover;
+}
+
+.compare .over {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  clip-path: inset(0 0 0 var(--at));
+}
+
+/* The line, with a round grip in the middle */
+.handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--at);
+  width: 2px;
+  margin-left: -1px;
+  background: var(--paper);
+  pointer-events: none;
+}
+
+.handle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  transform: translate(-50%, -50%);
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+  background: rgb(26 36 22 / .45);
+}
+
+/* The range input is there for the keyboard and screen readers. The grip shows when it is selected. */
+.compare input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.compare input:focus-visible + .handle::after {
+  outline: 3px solid var(--paper);
+  outline-offset: 3px;
+}
+
+.tag {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 5px 12px;
+  background: var(--deep);
+  color: var(--paper);
+  font-size: 15px;
+  pointer-events: none;
+}
+
+.tag.film {
+  left: auto;
+  right: 0;
+}
+
+/* Buttons that pick the film */
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.choices[hidden] {
+  display: none;
+}
+
+.choices button {
+  padding: 9px 18px;
+  border: 1px solid var(--soft);
+  border-radius: 999px;
+  background: none;
+  color: var(--deep);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.choices button[aria-pressed="true"] {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--paper);
+}
+
+/* Square pictures side by side, on phones too, so you can still compare them */
+.step .pair.square {
+  grid-template-columns: 1fr 1fr;
+}
+
+.step .pair.square img {
+  aspect-ratio: 1;
+}
+
+/* A row of three under other pictures needs more room above it (Lightstruck) */
+.note + .fixes {
+  margin-top: clamp(36px, 4vw, 64px);
+}
+
+/* Four to a row, or two on phones */
+.quad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-top: 28px;
+}
+
+.quad img {
+  width: 100%;
+}
+
+/* The icon and what it means, edge to edge. The background is the icon's own black. */
+.meaning {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 24px 4vw;
+  margin: clamp(64px, 8vw, 136px) calc(var(--gut) * -1) 0;
+  padding: clamp(20px, 2.5vw, 48px) var(--gut);
+  background: rgb(17 15 14);
+  color: var(--paper);
+}
+
+.meaning img {
+  width: 100%;
+  height: auto;
+  /* Fades the last bit of glow, so the picture has no edge */
+  -webkit-mask-image: radial-gradient(closest-side, #000 78%, transparent);
+  mask-image: radial-gradient(closest-side, #000 78%, transparent);
+}
+
+.meaning h2 {
+  max-width: 8em;
+  font-size: clamp(40px, 5.2vw, 96px);
+  text-wrap: balance;
+}
+
+.meaning p {
+  max-width: 30em;
+  margin-top: 20px;
+  color: rgb(255 255 255 / .75);
+  font-size: clamp(18px, 1.35vw, 22px);
+}
+
+.owners {
+  margin-top: 24px;
+  color: var(--soft);
+  font-size: 15px;
+}
+
+@media (max-width: 640px) {
+  .meaning {
+    grid-template-columns: 1fr;
+    padding-block: 12px 56px;
+  }
+}
+
+/* What Lightstruck does, on a dark band from edge to edge */
+.pitch {
+  margin: clamp(48px, 6vw, 96px) calc(var(--gut) * -1) 0;
+  padding: clamp(48px, 6vw, 104px) var(--gut);
+  background: var(--deep);
+  color: var(--paper);
+}
+
+.pitch h2 {
+  max-width: 11em;
+  font-size: clamp(40px, 5.2vw, 96px);
+  text-wrap: balance;
+}
+
+.pitch .quad {
+  margin-top: clamp(32px, 4vw, 64px);
+}
+
+.pitch .quad img {
+  border: 1px solid var(--rule);
+  border-radius: clamp(16px, 2vw, 32px);
+}
+
+.pitch figcaption {
+  color: var(--sage);
+}
+
+.reasons, .layers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px 20px;
+  margin-top: clamp(40px, 5vw, 80px);
+  padding: 0;
+  list-style: none;
+}
+
+.reasons p, .layers p {
+  max-width: 24em;
+}
+
+.reasons h3, .layers h3 {
+  margin-bottom: 10px;
+  font-size: clamp(26px, 2vw, 36px);
+}
+
+/* The three reasons, in their own part of the dark band under a line */
+.why {
+  gap: 36px clamp(28px, 4vw, 72px);
+  margin-top: clamp(48px, 5.5vw, 96px);
+  padding-top: clamp(48px, 5.5vw, 96px);
+  border-top: 1px solid var(--rule);
+}
+
+.why h3 {
+  margin-bottom: 14px;
+  font-size: clamp(32px, 3vw, 52px);
+}
+
+.why p {
+  color: var(--sage);
+  font-size: clamp(18px, 1.35vw, 22px);
+}
+
+/* Light going through the film (js/layers.js): the photo and its light on top, the slice through the film below.
+   Without JavaScript only the photo and a still picture of the slice show.
+   --blue, --green-light and --red are the three kinds of light, everywhere in this box. */
+.light {
+  --blue: #7fb0ff;
+  --green-light: #86d97b;
+  --red: #ff7d6b;
+  margin-top: 40px;
+  padding: clamp(18px, 2.4vw, 40px);
+  background: var(--deep);
+  color: var(--paper);
+}
+
+.light h3 {
+  font-size: clamp(30px, 2.6vw, 48px);
+}
+
+.light p {
+  margin-top: 12px;
+  color: var(--sage);
+}
+
+.source {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px clamp(24px, 4vw, 64px);
+  max-width: 1000px;
+}
+
+.spots {
+  position: relative;
+  margin-top: 14px;
+}
+
+.spot {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -16px 0 0 -11px; /* puts the middle of the dot on the place */
+  padding: 5px 12px 5px 5px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(26 36 22 / .72);
+  color: var(--paper);
+  font: inherit;
+  font-size: 15px;
+  line-height: 22px;
+  cursor: pointer;
+}
+
+.spot::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+.spot[aria-pressed="true"] {
+  background: var(--paper);
+  color: var(--deep);
+}
+
+.spot[aria-pressed="true"]::before {
+  background: currentColor;
+}
+
+/* The light's spectrum: one bar per 10 nanometers */
+.spectrum {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: clamp(70px, 7vw, 110px);
+  margin-top: 14px;
+}
+
+.spectrum i {
+  flex: 1;
+  background: currentColor;
+}
+
+.light :is(i, span, text, li).blue { color: var(--blue); fill: var(--blue); }
+.light :is(i, span, text, li).green { color: var(--green-light); fill: var(--green-light); }
+.light :is(i, span, text, li).red { color: var(--red); fill: var(--red); }
+
+.light .ends {
+  display: grid;
+  grid-template-columns: 10fr 10fr 11fr; /* as many bars as each color has */
+  margin-top: 8px;
+}
+
+.light .count {
+  color: var(--paper);
+  font: 400 2em/1 var(--serif);
+}
+
+.light .how {
+  max-width: none;
+  margin: 32px 0 20px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+}
+
+.slice {
+  min-height: 200px;
+}
+
+.slice svg {
+  display: block;
+  font-size: 15px;
+}
+
+.slice .fallback {
+  width: 100%;
+}
+
+.ready .fallback, .light:not(.ready) :is(.live, .spot) {
+  display: none;
+}
+
+.band { fill: #222b1f; }
+.band.blue { fill: #1d2c4c; }
+.band.yellow { fill: #7a6a1c; }
+.band.green { fill: #1f4226; }
+.band.orange { fill: #84481a; }
+.band.red { fill: #4c2321; }
+.band.dark { fill: #2b2d2a; }
+.between { stroke: rgb(247 248 244 / .14); }
+.plates { fill: none; stroke: rgb(247 248 244 / .13); }
+
+.slice .name { fill: var(--paper); font-weight: 600; }
+.slice .name.yellow { fill: #e3cd57; }
+.slice .name.orange { fill: #f0a35e; }
+.slice .note { fill: var(--sage); font-size: 14px; }
+
+.arrive { stroke-width: 3; }
+.arrive.blue, .photon.blue { stroke: var(--blue); }
+.arrive.green, .photon.green { stroke: var(--green-light); }
+.arrive.red, .photon.red { stroke: var(--red); }
+
+.trace {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.stop {
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.mark { fill: var(--paper); stroke: var(--paper); }
+.mark.stop { stroke-width: 3; }
+.mark.other { stroke-width: 2; opacity: .45; }
+
+.photon text, .photon .paper {
+  stroke: none;
+}
+
+.photon.blue .hit, .photon.blue .dot { fill: var(--blue); }
+.photon.green .hit, .photon.green .dot { fill: var(--green-light); }
+.photon.red .hit, .photon.red .dot { fill: var(--red); }
+
+.photon .hit {
+  stroke: rgb(247 248 244 / .9);
+}
+
+.photon .dot {
+  stroke: none;
+}
+
+.photon .number {
+  fill: var(--deep);
+  font-size: 13px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.photon .words {
+  fill: var(--paper);
+}
+
+.photon .paper {
+  fill: rgb(26 36 22 / .88);
+}
+
+/* The lines draw themselves one after the other. js/layers.js adds .go. */
+.motion .trace {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.motion .photon .end {
+  opacity: 0;
+}
+
+.motion .go .trace {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset .9s calc(var(--i) * .6s) linear;
+}
+
+.motion .go .photon .end {
+  opacity: 1;
+  transition: opacity .3s calc(var(--i) * .6s + .9s);
+}
+
+/* The words for the numbers, and what the marks mean. js/layers.js adds .numbers when the picture is too narrow for words. */
+.light:not(.numbers) .marks {
+  display: none;
+}
+
+.key {
+  display: none;
+  margin: 16px 0 0;
+  padding-left: 1.4em;
+}
+
+.key li + li {
+  margin-top: 6px;
+}
+
+.numbers .key {
+  display: block;
+}
+
+.layers {
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 40px;
+}
+
+@media (max-width: 900px) {
+  .reasons {
+    grid-template-columns: 1fr;
+  }
+
+  .layers {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* A second heading further down in a step */
+.step-text.after {
+  margin-top: clamp(48px, 5vw, 80px);
+}
+
+.step-text h3 {
+  font-size: clamp(28px, 2.2vw, 40px);
+}
+
+.step-text ul {
+  max-width: 38em;
+  padding-left: 1.1em;
+}
+
+.step-text ul li + li {
+  margin-top: 8px;
+}
+
+/* The work in numbers */
+.tally {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px 20px;
+  margin-top: 40px;
+  padding: 0;
+  list-style: none;
+}
+
+.tally li {
+  max-width: 13em;
+}
+
+.tally b {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--green);
+  font: 400 clamp(56px, 6vw, 108px)/.9 var(--serif);
+  letter-spacing: -.04em;
+}
+
+/* One test in every version, next to the real thing */
+.versions {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.versions img {
+  width: 100%;
+}
+
+/* The oil rig: real film beside three versions, in rows of four */
+.rigs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px 12px;
+  margin-top: 28px;
+}
+
+.rigs img {
+  width: 100%;
+}
+
+/* The film, version by version (Lightstruck). One column each, so you can read across a row.
+   On phones each version is a row of three pictures instead. */
+.progress {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.progress li {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.progress img {
+  width: 100%;
+}
+
+.progress h4 {
+  margin: 0;
+  font: inherit;
+  font-weight: 600;
+}
+
+.progress p {
+  margin: 0;
+  color: var(--soft);
+  font-size: 15px;
+}
+
+/* Small print under the pictures of a step, about as wide as the pictures so it stays short */
+.step .note {
+  max-width: 90em;
+  margin-top: 20px;
+  color: var(--soft);
+  font-size: 15px;
+}
+
+/* Details that open when you click them */
+.step details {
+  max-width: 38em;
+  margin-top: 20px;
+  padding: 14px 0;
+  border-block: 1px solid var(--line);
+}
+
+.step summary {
+  cursor: pointer;
+}
+
+.step summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.step details p {
+  margin-top: 14px;
+}
+
+/* More detail: the long version, as wide as the pictures (Lightstruck) */
+.step .more {
+  max-width: none;
+  margin-top: clamp(36px, 4vw, 64px);
+}
+
+.more summary {
+  font-size: 19px;
+}
+
 /* ========== 4. Bottom ========== */
 
 .next {
@@ -761,6 +1391,41 @@
 @media (max-width: 640px) {
   .story, .pair, .parts, .step-text, .fixes, .split {
     grid-template-columns: 1fr;
+  }
+
+  .quad, .tally, .versions {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .source {
+    grid-template-columns: 1fr;
+  }
+
+  .versions figure:first-child { /* the real one, big above its four copies */
+    grid-column: 1 / -1;
+  }
+
+  .quad, .step .pair.square {
+    gap: 16px 10px;
+  }
+
+  .rigs {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 6px;
+  }
+
+  .progress {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .progress li {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px 6px;
+  }
+
+  .progress h4, .progress p {
+    grid-column: 1 / -1;
   }
 
   .running .engine {

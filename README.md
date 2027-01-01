@@ -26,10 +26,13 @@ To preview it, double-click `index.html`. Save a file, refresh the browser, and 
 | `js/running.js` | Gas turbine that runs at the top of the Solar Turbines page |
 | `js/engine.js` | Gas turbine and gas compressor that open up as you scroll on the Solar Turbines page |
 | `js/rocket.js` | Rocket in flight at the top of the High power rocketry page, and a calmer one for it in the home page's Projects list |
+| `js/films.js` | Photos you drag across on the Lightstruck page, to compare digital with film or one version with the next |
+| `js/layers.js` | Light moving through the layers of simulated film on the Lightstruck page |
+| `js/layers-data.js` | The paths `layers.js` draws, exported from the simulation. Not written by hand. |
 | `assets/` | Photos and logos the site uses |
 | `assets/preview.png` | The picture people see when a link to the site is shared |
 | `assets/preview/` | The same for project pages that have their own, 1200 x 630 pixels |
-| `assets/*-line.svg` | Line drawings for the Projects list (stove, mill, car, bolted joint), each with a little movement that stops for people who asked for less motion |
+| `assets/*-line.svg` | Line drawings for the Projects list (stove, mill, car, bolted joint, film), each with a little movement that stops for people who asked for less motion |
 | `assets/favicon.svg`, `favicon.png` | The "GP" tab icon. The PNG is a 48px copy for browsers that can’t show the SVG. |
 | `assets/apple-touch-icon.png` | "Gabe Paier" on green, 180px: what an iPhone shows when someone saves the site to the home screen |
 | `images/` | Original photos. No page uses these. |
@@ -109,7 +112,7 @@ point it at the new page. `data-draw` picks its drawing: `aperture`, `rocket`, `
 
 ### Change a menu link
 
-The side bar and menu are written out in every page, so make the same change in all fifteen HTML files.
+The side bar and menu are written out in every page, so make the same change in all sixteen HTML files.
 
 ## Publishing
 

@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Name on the browser tab, then what search results and shared links show -->
+  <title>Lightstruck | Gabe Paier</title>
+  <meta name="description" content="An iPhone camera that develops your photos on simulated film, built from the crystals up and tested against real film.">
+  <meta property="og:title" content="Lightstruck | Gabe Paier">
+  <meta property="og:description" content="An iPhone camera that develops your photos on simulated film, built from the crystals up and tested against real film.">
+  <meta property="og:image" content="https://gabepaier.com/assets/preview/lightstruck.jpg">
+
+  <!-- Icons (the tab icon as a PNG for older browsers, the same as an SVG, and the phone home-screen icon), fonts and styles -->
+  <link rel="icon" href="../assets/favicon.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&family=Instrument+Serif&display=swap">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/menu.css">
+  <link rel="stylesheet" href="../css/pages.css">
+
+  <!-- Scripts. "defer" means they wait until the page has loaded. -->
+  <script src="../js/site.js" defer></script>
+  <script src="../js/films.js" defer></script>
+  <script src="../js/layers-data.js" defer></script>
+  <script src="../js/layers.js" defer></script>
+</head>
+
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ========== Side bar and menu ==========
+  These are the same on every page. If you change a link here, change it on the other pages too. -->
+<div class="rail">
+  <button class="burger" type="button" aria-label="Open menu" aria-haspopup="dialog"><i></i><i></i></button>
+  <span class="where" aria-hidden="true">Projects</span>
+  <a class="home" href="../index.html#top">Gabe Paier</a>
+  <a class="cv" href="../Gabriel_Paier_Resume.pdf">Resume</a>
+  <span class="done"></span>
+</div>
+
+<dialog class="menu" aria-label="Menu">
+  <nav>
+    <a href="../index.html#top" style="--i:0"><span>Home</span></a>
+    <a href="../index.html#about" style="--i:1"><span>About</span></a>
+    <a href="../index.html#experience" style="--i:2"><span>Experience</span></a>
+    <a href="../index.html#projects" style="--i:3"><span>Projects</span></a>
+    <a href="../index.html#outside" style="--i:4"><span>Off the clock</span></a>
+    <a href="../index.html#contact" style="--i:5"><span>Contact</span></a>
+  </nav>
+  <p>
+    <a href="mailto:gpaier@pm.me">gpaier@pm.me</a>
+    <a href="https://www.linkedin.com/in/gabriel-paier/">LinkedIn</a>
+    <a href="../Gabriel_Paier_Resume.pdf">Resume (PDF)</a>
+  </p>
+  <button class="shut" type="button">Close</button>
+</dialog>
+
+<!-- Without JavaScript the menu cannot open, so hide its button -->
+<noscript><style>.burger { visibility: hidden; }</style></noscript>
+
+<!-- ========== Lightstruck ==========
+  Up to date as of December 31, 2026: pictures from version 7.2 of the simulation (Portra and T-Max are the same as in 7.1), app screens with version 7.2 in it.
+  Things that will change: the version numbers in the text, the app screens, and the note that the app isn't for sale yet.
+  Order: what it is, the idea, why use it, how it works, what went wrong and the fixes, results, the app.
+  Keep it short: about 1,500 words without opening More detail. The long history lives in there. -->
+<main id="main" class="case" data-name="Projects">
+  <!-- Back to this page's section of the home page -->
+  <a class="back" href="../index.html#projects" aria-label="Back to Projects"><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M34 6H1M6 1L1 6l5 5"/></svg>Projects</a>
+  <h1>Lightstruck</h1>
+  <p class="lede">An iPhone camera that shoots on film. The film is simulated, one crystal at a time.</p>
+  <p class="wip">Not on the App Store yet</p>
+
+  <!-- One photo, digital on the left and film on the right. Drag to compare. js/films.js runs it.
+    Each button names its film's picture in data-film. The buttons stay hidden without JavaScript. -->
+  <figure class="lead films">
+    <div class="compare">
+      <img src="../assets/lightstruck/lake-digital.jpg" alt="Wooden boats on a mountain lake, as an ordinary digital photo" width="1800" height="1200">
+      <img class="over" src="../assets/lightstruck/lake-cinestill400d.jpg" alt="The same photo on simulated CineStill 400D" width="1800" height="1200">
+      <span class="tag">Digital</span>
+      <span class="tag film">CineStill 400D</span>
+      <input type="range" min="0" max="100" value="50" aria-label="How much of the photo is digital, from the left" hidden>
+      <i class="handle" aria-hidden="true"></i>
+    </div>
+    <div class="choices" role="group" aria-label="Film" hidden>
+      <button type="button" aria-pressed="true" data-film="../assets/lightstruck/lake-cinestill400d.jpg">CineStill 400D</button>
+      <button type="button" aria-pressed="false" data-film="../assets/lightstruck/lake-portra400.jpg">Portra 400</button>
+      <button type="button" aria-pressed="false" data-film="../assets/lightstruck/lake-tmax100.jpg">T-Max 100</button>
+    </div>
+    <figcaption>Drag to compare. This is the same raw file, as a digital photo and on simulated film.</figcaption>
+  </figure>
+
+  <!-- Facts on the left (dt is the label, dd the answer), text on the right -->
+  <div class="story">
+    <dl>
+      <dt>Type</dt><dd>Personal project, started December 2026</dd>
+      <dt>Films</dt><dd>Modeled on CineStill 400D, Kodak Portra 400 and Kodak T-Max 100. In the app they’re called Cinema 400, Portrait 400 and Mono T100.</dd>
+      <dt>My part</dt><dd>The idea, the direction, the design, the raw photos and 40 lab scans of my own film</dd>
+      <dt>Code</dt><dd>Written by Claude, an AI</dd>
+    </dl>
+
+    <div>
+      <h2>The idea</h2>
+      <p>I shoot film, and I wanted my digital photos to have what it has. My first version was a filter: colors tuned by eye and laid over a finished photo. It worked, but it was still a filter.</p>
+      <p>So I started over with a different question. What if the raw photo was the light, and the film itself was simulated, down to the rays and the crystals? I had seen that an app could do it, but not how, so I built my own from scratch.</p>
+    </div>
+  </div>
+
+  <!-- What it does, for someone who might want to use it. Screens are from the iPhone simulator: don't call them photos from the phone. -->
+  <section class="pitch">
+    <h2>It doesn’t add a film look. It develops your photo.</h2>
+    <div class="quad">
+      <figure>
+        <img src="../assets/lightstruck/app-negative.jpg" alt="App screen with the lake photo as an orange negative. The progress bar says 7.3 of 100.6 billion crystals." width="640" height="1389" loading="lazy">
+        <figcaption>Your photo starts as a negative</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/lightstruck/app-halfway.jpg" alt="The same screen halfway, with the picture brown and faint" width="640" height="1389" loading="lazy">
+        <figcaption>The print comes up</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/lightstruck/app-nearly.jpg" alt="The same screen near the end, with the lake in color" width="640" height="1389" loading="lazy">
+        <figcaption>Nearly there</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/lightstruck/app-print.jpg" alt="The finished lake photo, with switches for the film, the frame, and print, negative or original" width="640" height="1389" loading="lazy">
+        <figcaption>Done, and still the same raw</figcaption>
+      </figure>
+    </div>
+
+    <!-- Three reasons to use it, in their own part under a line -->
+    <ul class="reasons why">
+      <li><h3>Light that glows</h3><p>Bright light bounces off the back of the simulated film and comes back red. That’s how CineStill gets its glow, too.</p></li>
+      <li><h3>Grain that belongs</h3><p>There’s no grain layer. A full frame exposes at least 47 billion crystals, and the grain is what they leave behind.</p></li>
+      <li><h3>Nothing to learn</h3><p>Pick a film and press the shutter. No dials, no editing, and the app takes care of the raw file.</p></li>
+    </ul>
+  </section>
+
+  <div class="step">
+    <div class="step-text">
+      <h2>What I did</h2>
+      <div>
+        <p>Color film is a stack of layers, each far thinner than a hair, and most are full of silver crystals. I rebuilt what happens to a real frame, in the same order.</p>
+        <ol class="stages">
+          <li><b>Raw to light.</b> Each pixel becomes a mix of wavelengths, which is what film reacts to.</li>
+          <li><b>Light into film.</b> Photons travel through the layers until something stops them.</li>
+          <li><b>Crystals.</b> Each one has its own position, size and sensitivity. Once light has formed four silver atoms in it, it can develop.</li>
+          <li><b>Development.</b> Each developed crystal leaves a small cloud of dye, and together those clouds make the picture.</li>
+          <li><b>Scan and print.</b> Light shines through the negative, and a simulated scanner makes the print.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Light going through the film. js/layers.js draws it from js/layers-data.js. The places in data-place are in that file, and --x and --y put the dots on the photo. -->
+    <div class="light">
+      <h3>Follow the light into the film</h3>
+      <div class="source">
+        <div>
+          <p>Pick a place in the raw photo.</p>
+          <div class="spots">
+            <img src="../assets/lightstruck/lake-digital.jpg" alt="" width="1800" height="1200" loading="lazy">
+            <button class="spot" type="button" data-place="sky" aria-pressed="true" style="--x:66%; --y:9%">Sky</button>
+            <button class="spot" type="button" data-place="trees" aria-pressed="false" style="--x:70%; --y:43%">Trees</button>
+            <button class="spot" type="button" data-place="boat" aria-pressed="false" style="--x:58.5%; --y:69.5%">Boat</button>
+          </div>
+        </div>
+        <div class="live">
+          <p>The light from there is a mix of colors.</p>
+          <div class="spectrum" aria-hidden="true"></div>
+          <p class="ends" aria-hidden="true"><span class="blue">Blue</span><span class="green">Green</span><span class="red">Red</span></p>
+          <p><b class="count">801</b> photons of it land on each square micron of film.</p>
+          <p class="fate" aria-live="polite"></p>
+        </div>
+      </div>
+      <p class="how">Each line is one photon, drawn in the color of its light. <span class="marks">A bright bar is the crystal that caught it, and a cross is where dye stopped it. The faint bars are other crystals.</span></p>
+      <div class="slice">
+        <img class="fallback" src="../assets/lightstruck/film-layers.jpg" alt="A slice through the simulated film. Blue, green and red light are each caught in their own layers, and some light bounces off the back." width="1190" height="642" loading="lazy">
+      </div>
+      <!-- Phones show numbers in the picture, and these are the words -->
+      <ol class="key">
+        <li class="blue">Caught by a crystal in the blue layers.</li>
+        <li class="blue">Stopped by the yellow filter, so blue stays out of the layers below.</li>
+        <li class="green">Caught in the green layers.</li>
+        <li class="green">Bounces off the back, then the orange mask stops it.</li>
+        <li class="red">Caught in the red layers.</li>
+        <li class="red">Bounces off the back and is caught further over. This is the red glow.</li>
+      </ol>
+    </div>
+    <p class="note">These are six paths out of the millions the simulation followed. The makers don’t publish layer thicknesses or crystal sizes, so those are my estimates. The real base is much thicker.</p>
+
+    <div class="step-text after">
+      <h3>From light to picture</h3>
+      <p>Tracing every photon would take far too long, so I trace them in a small patch and use that spread for the whole frame. The crystals get no such shortcut. All 47 to 101 billion, depending on the film, are exposed one by one.</p>
+    </div>
+    <div class="parts">
+      <figure>
+        <img src="../assets/lightstruck/crystals.jpg" alt="Hundreds of overlapping green circles, each one a simulated crystal" width="764" height="764" loading="lazy">
+        <figcaption>Crystals in a speck 0.012 mm wide</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/lightstruck/developed.jpg" alt="The same circles, with many of them now black" width="764" height="764" loading="lazy">
+        <figcaption>After light, the developed ones are black</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/lightstruck/dye.jpg" alt="A soft orange blur with slightly darker patches" width="764" height="764" loading="lazy">
+        <figcaption>The same spot in dye</figcaption>
+      </figure>
+    </div>
+    <div class="pair">
+      <figure>
+        <img src="../assets/lightstruck/negative.jpg" alt="Orange-brown negative of the boats on the lake" width="1196" height="796" loading="lazy">
+        <figcaption>The simulated negative</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/lightstruck/print.jpg" alt="The lake photo in normal colors" width="1196" height="796" loading="lazy">
+        <figcaption>The print made from it</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-text">
+      <h2>Where grain comes from</h2>
+      <p>No grain is added on top. It’s what’s left when some crystals develop and their neighbors don’t, so each film gets its own. These squares are just under 4 mm of film.</p>
+    </div>
+    <div class="parts">
+      <figure>
+        <img src="../assets/lightstruck/grain-cinestill.jpg" alt="Close-up of the front boat in color, with visible grain" width="636" height="636" loading="lazy">
+        <figcaption>CineStill 400D</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/lightstruck/grain-portra.jpg" alt="The same boat in slightly warmer color, with visible grain" width="636" height="636" loading="lazy">
+        <figcaption>Portra 400</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/lightstruck/grain-tmax.jpg" alt="The same boat in black and white" width="636" height="636" loading="lazy">
+        <figcaption>T-Max 100</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-text">
+      <h2>What went wrong</h2>
+      <div>
+        <p class="when">And how I fixed it</p>
+        <p>I followed the physics, and the first photos still didn’t look like film. So I compared them with 40 lab scans of my own film, and looked for the cause each time something was off. These were the six clearest faults.</p>
+      </div>
+    </div>
+    <!-- Before and after: drag across each one, as in the photo at the top -->
+    <div class="fixes">
+      <div>
+        <div class="compare">
+          <img src="../assets/lightstruck/glow-before.jpg" alt="Corner of a lit garage door with a yellow-brown glow" width="960" height="640" loading="lazy">
+          <img class="over" src="../assets/lightstruck/glow-after.jpg" alt="The same corner on version 7.2, with a red glow" width="960" height="640" loading="lazy">
+          <span class="tag">Without the mask</span>
+          <span class="tag film">Version 7.2, now</span>
+          <input type="range" min="0" max="100" value="50" aria-label="How much of the photo is without the orange mask, from the left" hidden>
+          <i class="handle" aria-hidden="true"></i>
+        </div>
+        <h3>Yellow glow</h3>
+        <p>Most color films have a dark layer that stops light from bouncing off the back. CineStill has almost none, so it glows red. Mine glowed yellow. Once I added the film’s orange mask, it turned red by itself.</p>
+      </div>
+      <div>
+        <div class="compare">
+          <img src="../assets/lightstruck/rim-before.jpg" alt="Two people standing against a pale sky, printed dark red" width="716" height="476" loading="lazy">
+          <img class="over" src="../assets/lightstruck/silhouettes-v72.jpg" alt="The same two people on version 7.2, now neutral black silhouettes" width="716" height="476" loading="lazy">
+          <span class="tag">Version 3</span>
+          <span class="tag film">Version 7.2, now</span>
+          <input type="range" min="0" max="100" value="50" aria-label="How much of the photo is version 3, from the left" hidden>
+          <i class="handle" aria-hidden="true"></i>
+        </div>
+        <h3>Red silhouettes</h3>
+        <p>Light was creeping sideways through the film and turned dark shapes red. I added dye to the gelatin, which soaks it up.</p>
+      </div>
+      <div>
+        <div class="compare">
+          <img src="../assets/lightstruck/squares-before.jpg" alt="Lanterns at night with faint square patches of red around them" width="956" height="636" loading="lazy">
+          <img class="over" src="../assets/lightstruck/squares-v72.jpg" alt="The same lanterns on version 7.2, each with a round red glow" width="956" height="636" loading="lazy">
+          <span class="tag">Version 3</span>
+          <span class="tag film">Version 7.2, now</span>
+          <input type="range" min="0" max="100" value="50" aria-label="How much of the photo is version 3, from the left" hidden>
+          <i class="handle" aria-hidden="true"></i>
+        </div>
+        <h3>Square glows</h3>
+        <p>The glow stopped at the edge of a square, so I made it fade out in a circle. The shadows are brightened here so you can see it.</p>
+      </div>
+      <div>
+        <div class="compare">
+          <img src="../assets/lightstruck/sky-before.jpg" alt="Two silhouettes against a yellowish sky" width="716" height="476" loading="lazy">
+          <img class="over" src="../assets/lightstruck/silhouettes-v72.jpg" alt="The same silhouettes on version 7.2, against a pale blue-gray sky" width="716" height="476" loading="lazy">
+          <span class="tag">Version 4</span>
+          <span class="tag film">Version 7.2, now</span>
+          <input type="range" min="0" max="100" value="50" aria-label="How much of the photo is version 4, from the left" hidden>
+          <i class="handle" aria-hidden="true"></i>
+        </div>
+        <h3>Khaki skies</h3>
+        <p>Pale blue skies came out khaki. I was reading the raw files for 6500 K daylight, and daylight film is made for 5500 K.</p>
+      </div>
+      <div>
+        <div class="compare">
+          <img src="../assets/lightstruck/discs-before.jpg" alt="Paper lanterns at night, each in a solid red disc" width="1120" height="800" loading="lazy">
+          <img class="over" src="../assets/lightstruck/discs-v72.jpg" alt="The same lanterns on version 7.2, with a softer glow that goes from orange to red" width="1120" height="800" loading="lazy">
+          <span class="tag">Version 5</span>
+          <span class="tag film">Version 7.2, now</span>
+          <input type="range" min="0" max="100" value="50" aria-label="How much of the photo is version 5, from the left" hidden>
+          <i class="handle" aria-hidden="true"></i>
+        </div>
+        <h3>Solid red lanterns</h3>
+        <p>Lanterns sat in flat red discs. Now a little light scatters close to the lamp, and the glow fades from orange to red.</p>
+      </div>
+      <div>
+        <div class="compare">
+          <img src="../assets/lightstruck/dusk-before.jpg" alt="A dusk sky over dark dunes, tinted mint green" width="1120" height="800" loading="lazy">
+          <img class="over" src="../assets/lightstruck/dusk-v72.jpg" alt="The same sky on version 7.2, in pale gray-blue with yellow at the horizon" width="1120" height="800" loading="lazy">
+          <span class="tag">Version 5</span>
+          <span class="tag film">Version 7.2, now</span>
+          <input type="range" min="0" max="100" value="50" aria-label="How much of the photo is version 5, from the left" hidden>
+          <i class="handle" aria-hidden="true"></i>
+        </div>
+        <h3>Green dusk</h3>
+        <p>Dusk skies came out mint green. My daylight setting was up to 13% short of blue, so now I use the one Sony measured for each camera.</p>
+      </div>
+    </div>
+    <p class="note">Drag to compare. The yellow glow is version 7.2 without the mask.</p>
+  </div>
+
+  <div class="step">
+    <div class="step-text">
+      <h2>The oil rig</h2>
+      <div>
+        <p class="when">The hardest test</p>
+        <p>Version 6 looked close until I put it next to my own scan of an oil rig at night. The glow was too yellow, and the grain was about twice as coarse as it should be. A noise filter would have been the easy fix. I ruled it out, because noise looks too predictable.</p>
+        <p>So I made the crystals smaller and used 101 billion of them instead of 43. The grain got finer, but that overshot too: the ring came out pink. In version 7.2 the red is back, all the way around.</p>
+      </div>
+    </div>
+    <div class="rigs">
+      <figure>
+        <img src="../assets/lightstruck/rig-short-real.jpg" alt="Oil rig lights at night on real film: white lamps, then pink, then a red ring" width="640" height="640" loading="lazy">
+        <figcaption><b>Real CineStill 400D</b></figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/lightstruck/rig-short-v6.jpg" alt="The rig on version 6, with a yellow and orange glow and coarse grain" width="640" height="640" loading="lazy">
+        <figcaption>Version 6</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/lightstruck/rig-short-v71.jpg" alt="The rig on version 7.1, with a pink glow" width="640" height="640" loading="lazy">
+        <figcaption>Version 7.1</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/lightstruck/rig-short-v72.jpg" alt="The rig on version 7.2, with an orange-red ring close to the real one" width="640" height="640" loading="lazy">
+        <figcaption><b>Version 7.2</b></figcaption>
+      </figure>
+    </div>
+    <p class="note">I matched the lamps and the haze to this scan, so it shows how close the film can get. The spikes on the real one come from the lens.</p>
+  </div>
+
+  <div class="step">
+    <div class="step-text">
+      <h2>The result</h2>
+      <div>
+        <p>I had an AI judge score the simulation against my scans, in four rounds. Each round ended with a list of faults, and that list became the next version. I kept eight scans out of most of the tuning as a fairer check.</p>
+        <p>When I slipped in real scans without telling it, it marked those down too. So the scores told me where to look, and measurements and my own eyes decided.</p>
+        <p>Grain is the easiest thing to compare. Each square is 1 mm of film, with a real scan on the left and the simulation on the right.</p>
+      </div>
+    </div>
+    <!-- Real grain and simulated grain. Drag across each square. -->
+    <div class="fixes trio">
+      <div>
+        <div class="compare">
+          <img src="../assets/lightstruck/real-cinestill.jpg" alt="Grain in 1 mm of a real CineStill 400D scan" width="640" height="640" loading="lazy">
+          <img class="over" src="../assets/lightstruck/same-cinestill.jpg" alt="Simulated CineStill 400D in the same color, with very similar grain" width="640" height="640" loading="lazy">
+          <span class="tag">Real</span>
+          <span class="tag film">Simulated</span>
+          <input type="range" min="0" max="100" value="50" aria-label="How much of the square is real CineStill 400D, from the left" hidden>
+          <i class="handle" aria-hidden="true"></i>
+        </div>
+        <p class="name">CineStill 400D</p>
+      </div>
+      <div>
+        <div class="compare">
+          <img src="../assets/lightstruck/real-portra.jpg" alt="Grain in 1 mm of a real Portra 400 scan" width="640" height="640" loading="lazy">
+          <img class="over" src="../assets/lightstruck/same-portra.jpg" alt="Simulated Portra 400 in the same color, with very similar grain" width="640" height="640" loading="lazy">
+          <span class="tag">Real</span>
+          <span class="tag film">Simulated</span>
+          <input type="range" min="0" max="100" value="50" aria-label="How much of the square is real Portra 400, from the left" hidden>
+          <i class="handle" aria-hidden="true"></i>
+        </div>
+        <p class="name">Portra 400</p>
+      </div>
+      <div>
+        <div class="compare">
+          <img src="../assets/lightstruck/real-tmax.jpg" alt="Grain in 1 mm of a real T-Max 100 scan" width="640" height="640" loading="lazy">
+          <img class="over" src="../assets/lightstruck/same-tmax.jpg" alt="Simulated T-Max 100 in the same color, with very similar grain" width="640" height="640" loading="lazy">
+          <span class="tag">Real</span>
+          <span class="tag film">Simulated</span>
+          <input type="range" min="0" max="100" value="50" aria-label="How much of the square is real T-Max 100, from the left" hidden>
+          <i class="handle" aria-hidden="true"></i>
+        </div>
+        <p class="name">T-Max 100</p>
+      </div>
+    </div>
+    <p class="note">Drag to compare. The match is best in medium tones like these, and not as close in very dark or bright areas.</p>
+    <div class="strip stack">
+      <div class="row">
+        <img src="../assets/lightstruck/sunset.jpg" alt="Orange sun over a hazy city skyline on simulated CineStill 400D" width="1600" height="1066" style="--r:1.5" loading="lazy">
+        <img src="../assets/lightstruck/lanterns.jpg" alt="Close-up of paper lanterns at night on simulated CineStill 400D, each with a soft red glow" width="1120" height="800" style="--r:1.4" loading="lazy">
+      </div>
+    </div>
+    <p class="note">Two of my digital photos on simulated CineStill 400D.</p>
+    <ul class="tally">
+      <li><b>9</b> versions of the film, up to 7.2</li>
+      <li><b>40</b> scans of real film to test against</li>
+      <li><b>4</b> rounds of scoring</li>
+      <li><b>9 min</b> per photo in the first simulation, now about 40 seconds on my phone</li>
+    </ul>
+    <div class="step-text after">
+      <h3>Not solved yet</h3>
+      <ul>
+        <li>The oil rig’s red ring ends too softly.</li>
+        <li>Backlit photos like the sunset come out hazy, with no real black.</li>
+        <li>A real test needs the same scene on film and digital, side by side. I don’t have that yet.</li>
+      </ul>
+    </div>
+    <!-- The long version, folded away until someone opens it -->
+    <details class="more">
+      <summary>More detail: every version and the technical notes</summary>
+    <!-- The same three spots on every version. New version: add an li here, with its three pictures. -->
+    <div class="step-text after">
+      <h3>Version by version</h3>
+      <p>The same two photos on simulated CineStill 400D each time. Look at the glow around the lantern, the color of the sky, and the grain on the edge of the boat.</p>
+    </div>
+    <ol class="progress">
+      <li>
+        <h4>Version 2</h4>
+        <img src="../assets/lightstruck/step-v2-glow.jpg" alt="Lantern and bulb at night with a wide red glow" width="380" height="380" loading="lazy">
+        <img src="../assets/lightstruck/step-v2-color.jpg" alt="Boats on the lake under a gray sky" width="380" height="380" loading="lazy">
+        <img src="../assets/lightstruck/step-v2-grain.jpg" alt="Close-up of the boat’s edge and the water, with soft, coarse grain" width="380" height="380" loading="lazy">
+        <p>The oldest one I can still run. The glow is already red, but pale skies print gray.</p>
+      </li>
+      <li>
+        <h4>Version 3</h4>
+        <img src="../assets/lightstruck/step-v3-glow.jpg" alt="Lantern and bulb at night with a shorter red glow" width="380" height="380" loading="lazy">
+        <img src="../assets/lightstruck/step-v3-color.jpg" alt="Boats on the lake under a pale gray sky" width="380" height="380" loading="lazy">
+        <img src="../assets/lightstruck/step-v3-grain.jpg" alt="Close-up of the boat’s edge and the water, with soft, coarse grain" width="380" height="380" loading="lazy">
+        <p>A shorter glow and new crystal sizes for each film. The glow ends in faint squares.</p>
+      </li>
+      <li>
+        <h4>Version 4</h4>
+        <img src="../assets/lightstruck/step-v4-glow.jpg" alt="Lantern and bulb at night with a round red glow" width="380" height="380" loading="lazy">
+        <img src="../assets/lightstruck/step-v4-color.jpg" alt="Boats on the lake under a pinkish gray sky" width="380" height="380" loading="lazy">
+        <img src="../assets/lightstruck/step-v4-grain.jpg" alt="Close-up of the boat’s edge and the water, with soft, coarse grain" width="380" height="380" loading="lazy">
+        <p>Glows are round, edges are crisper, and black areas have some grain.</p>
+      </li>
+      <li>
+        <h4>Version 5</h4>
+        <img src="../assets/lightstruck/step-v5-glow.jpg" alt="Lantern and bulb at night with a solid red glow" width="380" height="380" loading="lazy">
+        <img src="../assets/lightstruck/step-v5-color.jpg" alt="Boats on the lake under a cooler, pale sky" width="380" height="380" loading="lazy">
+        <img src="../assets/lightstruck/step-v5-grain.jpg" alt="Close-up of the boat’s edge and the water, with soft, coarse grain" width="380" height="380" loading="lazy">
+        <p>Raw photos are read for the right daylight, so the yellow cast is gone.</p>
+      </li>
+      <li>
+        <h4>Version 6</h4>
+        <img src="../assets/lightstruck/step-v6-glow.jpg" alt="Lantern and bulb at night with a glow that starts yellow" width="380" height="380" loading="lazy">
+        <img src="../assets/lightstruck/step-v6-color.jpg" alt="Boats on the lake under a slightly lilac sky" width="380" height="380" loading="lazy">
+        <img src="../assets/lightstruck/step-v6-grain.jpg" alt="Close-up of the boat’s edge and the water, with soft, coarse grain" width="380" height="380" loading="lazy">
+        <p>The glow has orange and yellow in it, but too much. Skies lean lilac.</p>
+      </li>
+      <li>
+        <h4>Version 7.1</h4>
+        <img src="../assets/lightstruck/step-v71-glow.jpg" alt="Lantern and bulb at night with a soft red glow" width="380" height="380" loading="lazy">
+        <img src="../assets/lightstruck/step-v71-color.jpg" alt="Boats on the lake under a light blue sky" width="380" height="380" loading="lazy">
+        <img src="../assets/lightstruck/step-v71-grain.jpg" alt="Close-up of the boat’s edge and the water, with fine grain" width="380" height="380" loading="lazy">
+        <p>Finer grain from more than twice the crystals. A red glow again, and blue skies.</p>
+      </li>
+      <li>
+        <h4>Version 7.2</h4>
+        <img src="../assets/lightstruck/step-v72-glow.jpg" alt="Lantern and bulb at night with a deeper red glow" width="380" height="380" loading="lazy">
+        <img src="../assets/lightstruck/step-v72-color.jpg" alt="Boats on the lake under a light blue sky" width="380" height="380" loading="lazy">
+        <img src="../assets/lightstruck/step-v72-grain.jpg" alt="Close-up of the boat’s edge and the water, with fine grain" width="380" height="380" loading="lazy">
+        <p>A deeper red around lamps, and grain that clumps more in dark areas.</p>
+      </li>
+    </ol>
+    <p class="note">The grain squares are 1.3 mm of film. Version 7.1 is version 7 with slightly stronger Portra colors and calmer color speckle on CineStill. Only CineStill changed in 7.2.</p>
+    <div class="step-text after">
+      <h3>The glow, version by version</h3>
+      <p>Most color films have a dark layer that stops light from bouncing off the back. CineStill has almost none. The orange mask soaks up green light on its way back, so mostly red returns. Its strength is matched to this scan of a lit garage door.</p>
+    </div>
+    <div class="versions">
+      <figure>
+        <img src="../assets/lightstruck/door-real.jpg" alt="Corner of a brightly lit garage door at night on real film, with a thin red glow along its edge" width="640" height="640" loading="lazy">
+        <figcaption><b>Real CineStill 400D</b></figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/lightstruck/door-v2.jpg" alt="Simulated corner with a wide, dark red glow" width="640" height="640" loading="lazy">
+        <figcaption>Version 2</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/lightstruck/door-v3.jpg" alt="Simulated corner with a shorter glow and a blacker night" width="640" height="640" loading="lazy">
+        <figcaption>Version 3</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/lightstruck/door-v5.jpg" alt="Simulated corner with a thin, deep red glow" width="640" height="640" loading="lazy">
+        <figcaption>Version 5</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/lightstruck/door-v72.jpg" alt="Simulated corner with a thin red glow, close to the real one" width="640" height="640" loading="lazy">
+        <figcaption><b>Version 7.2, now</b></figcaption>
+      </figure>
+    </div>
+    <p class="note">The corner of a lit garage door at night. The light on the door was matched to my scan for each version, so what differs is the film. Version 2 missed the brightness around the edge by 4.9 steps out of 255 on average, version 5 by 3.0, version 6 by 2.8 and version 7.2 by 1.9.</p>
+    <div class="step-text after">
+      <h3>The oil rig, longer exposure</h3>
+      <p>In 7.1 the scanner’s color step took green out of the glow but left the blue in, which made it pink. Version 7.2 gives the glow around lamps its own color step, matched to both scans. The last random noise in the simulated scanner is gone too, so all the grain comes from crystals.</p>
+    </div>
+    <div class="rigs">
+      <figure>
+        <img src="../assets/lightstruck/rig-long-real.jpg" alt="The same rig on real film with a longer exposure and a wider, paler ring" width="640" height="640" loading="lazy">
+        <figcaption><b>Real</b>, longer exposure</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/lightstruck/rig-long-v6.jpg" alt="The longer exposure on version 6, with a pale yellow glow that trails off" width="640" height="640" loading="lazy">
+        <figcaption>Version 6</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/lightstruck/rig-long-v71.jpg" alt="The longer exposure on version 7.1, with a large white center and a pink ring" width="640" height="640" loading="lazy">
+        <figcaption>Version 7.1</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/lightstruck/rig-long-v72.jpg" alt="The longer exposure on version 7.2, with a red ring all the way around" width="640" height="640" loading="lazy">
+        <figcaption><b>Version 7.2</b></figcaption>
+      </figure>
+    </div>
+    <div class="step-text after">
+      <h3>What each layer does</h3>
+    </div>
+    <ul class="layers">
+      <li><h3>Blue layers</h3><p>They’re on top, because every silver crystal reacts to blue.</p></li>
+      <li><h3>Yellow filter</h3><p>It keeps leftover blue out of the layers below.</p></li>
+      <li><h3>Green and red layers</h3><p>Big crystals pick up the shadows, and small ones handle the highlights.</p></li>
+      <li><h3>Orange mask and base</h3><p>Light bounces off the base and back up. The mask stops most of the green, so the glow is red.</p></li>
+    </ul>
+    <div class="step-text after">
+      <h3>Technical notes</h3>
+      <div>
+        <p><b>Photons.</b> Tracing every photon across a whole photo would take far too long. They’re traced in a small patch, and the spread measured there is applied to the full frame. The crystals get no such shortcut.</p>
+        <p><b>Layers.</b> Each color has three: fast ones with big crystals for the shadows, slow ones with small crystals for the highlights. T-Max has no dye, so its picture is the silver itself.</p>
+        <p><b>Measured and estimated.</b> The steps are physical, but many of the numbers inside them are tuned. Portra and T-Max start from Kodak’s data sheets. CineStill publishes no curves, so Kodak Vision3 250D stands in for it. Grain, black level and scanner color are fitted to my scans, and the crystal sizes and layer thicknesses are estimates.</p>
+        <p><b>Scans.</b> 22 CineStill, 11 Portra and 7 T-Max.</p>
+        <p><b>Grain.</b> One recipe can’t match every CineStill scan. In the oil rig’s dark sky it’s about a fifth too weak, and in dark parts of a daytime photo it’s too strong.</p>
+      </div>
+    </div>
+    </details>
+  </div>
+
+  <!-- The app. All screens are from the iPhone simulator. Don't call them photos from the phone. -->
+  <div class="step">
+    <div class="step-text">
+      <h2>The app today</h2>
+      <div>
+        <p>All of it runs on the phone itself. So far that’s only my iPhone 15. A full frame on CineStill develops in about 40 seconds.</p>
+        <p>You pick a film and a frame, then press the shutter. Photos develop in the background, or wait in the album until you want to spend the battery. Any photo can be developed again on another film.</p>
+      </div>
+    </div>
+    <div class="quad">
+      <figure>
+        <img src="../assets/lightstruck/app-camera.jpg" alt="Camera screen with a lake in the viewfinder, a small light meter, and switches for the film and the frame above the shutter button" width="640" height="1388" loading="lazy">
+        <figcaption>Film, frame, shutter</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/lightstruck/app-half.jpg" alt="Camera screen set to half frame" width="640" height="1388" loading="lazy">
+        <figcaption>Half frame, for bigger grain</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/lightstruck/app-waiting.jpg" alt="Album with two photos marked with an hourglass and a button that says Develop 2 photos" width="640" height="1388" loading="lazy">
+        <figcaption>Waiting to be developed</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/lightstruck/app-album.jpg" alt="Album with four finished photos: a lake, a redwood, a sunset and dunes at dusk" width="640" height="1389" loading="lazy">
+        <figcaption>The album</figcaption>
+      </figure>
+    </div>
+    <p class="note">Screens from the iPhone simulator, with the lake photo in place of a live picture. My phone runs the same version, 7.2.</p>
+  </div>
+
+  <div class="step">
+    <div class="step-text">
+      <h2>How the design got here</h2>
+      <div>
+        <p>I wanted it clean and minimal, with some of Leica, Fuji and my Nikon FE2 in it, but made for now.</p>
+        <p><b>No dials.</b> The first design took that literally, with engraved lettering and dials for exposure and glow. I didn’t want to be forced into manual controls, so they became optional, and then I cut them. What’s left is the film, the frame and the shutter.</p>
+        <p><b>Developing you can watch.</b> A progress bar alone would do the job. But waiting for a photo is part of shooting film, so the negative shows up first and the print comes up from it.</p>
+        <p><b>Built with AI.</b> Claude wrote the code. I decided what to build, compared every version with my own film and said what had to change. It took three days from the first filter to an app on my phone.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- The icon, which is where the name comes from. The background is the icon's own black, so its edges don't show. -->
+  <section class="meaning">
+    <img src="../assets/lightstruck/crystal.jpg" alt="Lightstruck’s icon: a white hexagon on black with a yellow, magenta and cyan glow" width="1024" height="1024" loading="lazy">
+    <div>
+      <h2>One crystal, struck by light</h2>
+      <p>That’s the name and the icon. The white shape is a silver crystal at the moment light hits it. Yellow, magenta and cyan are the three dyes that make every color in film, and they spread out like the glow around a bright lamp.</p>
+    </div>
+  </section>
+  <p class="owners">CineStill, Kodak, Portra and T-Max are their owners’ names. Lightstruck isn’t connected to or endorsed by them.</p>
+
+  <!-- The same back link again, so you don't have to scroll to the top -->
+  <a class="back end" href="../index.html#projects" aria-label="Back to Projects"><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M34 6H1M6 1L1 6l5 5"/></svg>Projects</a>
+</main>
+
+<!-- ========== Bottom of the page ========== -->
+<a class="next" data-name="Projects" href="datsun-240z.html">
+  Next project
+  <h2>1973 Datsun 240Z restoration</h2>
+</a>
+
+<footer class="foot" data-name="Projects">
+  <a href="../index.html#projects">All projects</a>
+  <a href="mailto:gpaier@pm.me">gpaier@pm.me</a>
+  <a href="https://www.linkedin.com/in/gabriel-paier/">LinkedIn</a>
+</footer>
+</body>
+</html>

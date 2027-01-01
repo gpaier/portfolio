@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-29 -26.5 58 53">
+  <!--
+    Line drawing of a strip of 35mm film for the Lightstruck project. 1 unit is 1 mm, and the sizes are
+    the real ones: the strip is 35 mm tall, each frame is 36 x 24 mm, and there are 8 holes per frame,
+    4.75 mm apart. The middle frame holds the lake photo from the page. The frames beside it show crystals.
+    The boat bobs, the water drifts and the crystals develop one after another.
+    For people who asked for less movement it is a still picture.
+    Change the colors, line thickness and speeds here:
+  -->
+  <style>
+    path, rect, circle { fill: none; stroke: #bbc8b4; stroke-width: .13; stroke-linecap: round; stroke-linejoin: round }
+    .outline { stroke: #f7f8f4; stroke-width: .22 }
+    .solid { fill: #1a2416 }
+    .faint { opacity: .5 }
+    .dark { fill: #bbc8b4; fill-opacity: 0 }
+
+    /* Shown small, as on a phone: thicker lines */
+    @media (max-width: 600px) {
+      path, rect, circle { stroke-width: .18 }
+      .outline { stroke-width: .3 }
+    }
+
+    /* Movement, only for people who have not asked for less */
+    @media (prefers-reduced-motion: no-preference) {
+      .boat { animation: bob 5s ease-in-out infinite }
+      .water { animation: drift 9s ease-in-out infinite }
+      .dark { animation: develop 9s ease-in-out infinite }
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateY(-.15px) rotate(-.8deg) }
+      50% { transform: translateY(.25px) rotate(.8deg) }
+    }
+    @keyframes drift {
+      0%, 100% { transform: translateX(-.5px) }
+      50% { transform: translateX(.5px) }
+    }
+    @keyframes develop {
+      0%, 15% { fill-opacity: 0 }
+      45%, 80% { fill-opacity: .55 }
+      100% { fill-opacity: 0 }
+    }
+  </style>
+
+  <defs>
+    <rect id="hole" x="-1.4" y="-1" width="2.8" height="2" rx=".5"/>
+    <g id="holes">
+      <use xlink:href="#hole" x="-26.125"/><use xlink:href="#hole" x="-21.375"/><use xlink:href="#hole" x="-16.625"/>
+      <use xlink:href="#hole" x="-11.875"/><use xlink:href="#hole" x="-7.125"/><use xlink:href="#hole" x="-2.375"/>
+      <use xlink:href="#hole" x="2.375"/><use xlink:href="#hole" x="7.125"/><use xlink:href="#hole" x="11.875"/>
+      <use xlink:href="#hole" x="16.625"/><use xlink:href="#hole" x="21.375"/><use xlink:href="#hole" x="26.125"/>
+    </g>
+    <!-- Crystals, for the frames on each side. The .dark ones develop. -->
+    <g id="crystals">
+      <circle cx="22.3" cy="-9.6" r="1.5"/><circle class="dark" cx="25" cy="-8.8" r="1.8"/><circle cx="27.8" cy="-10" r="1.3"/>
+      <circle class="dark" style="animation-delay: 1.2s" cx="22.6" cy="-6.2" r="1.7"/><circle cx="26" cy="-5.6" r="1.4"/>
+      <circle cx="28.3" cy="-6.8" r="1.6"/><circle cx="21.9" cy="-2.9" r="1.2"/>
+      <circle class="dark" style="animation-delay: 2s" cx="24.4" cy="-2.5" r="1.9"/><circle cx="27.4" cy="-2.6" r="1.5"/>
+      <circle cx="22.5" cy=".6" r="1.6"/><circle cx="25.5" cy=".9" r="1.3"/>
+      <circle class="dark" style="animation-delay: .6s" cx="28" cy=".7" r="1.6"/><circle cx="23.2" cy="3.9" r="1.8"/>
+      <circle class="dark" style="animation-delay: 2.8s" cx="26.4" cy="3.8" r="1.6"/><circle cx="28.6" cy="5" r="1.2"/>
+      <circle class="dark" style="animation-delay: 1.6s" cx="22" cy="6.8" r="1.4"/><circle cx="24.8" cy="6.9" r="1.5"/>
+      <circle cx="27.6" cy="7.9" r="1.7"/><circle cx="22.9" cy="9.9" r="1.5"/>
+      <circle class="dark" style="animation-delay: .3s" cx="25.7" cy="9.8" r="1.4"/>
+    </g>
+  </defs>
+
+  <!-- The strip and its holes -->
+  <path class="outline" d="M-40 -17.5H40M-40 17.5H40"/>
+  <use xlink:href="#holes" y="-14.5"/>
+  <use xlink:href="#holes" y="14.5"/>
+
+  <!-- The frames beside this one -->
+  <path d="M40 -12H20V12H40M-40 -12H-20V12H-40"/>
+  <use xlink:href="#crystals"/>
+  <use xlink:href="#crystals" transform="scale(-1 1)"/>
+
+  <!-- The lake: sun, mountains, hills, far shore, water and boats -->
+  <circle cx="-9" cy="-7.4" r="1.7"/>
+  <path d="M-18 -4.6L-15.5 -5.4L-13 -4.9L-10 -4.2L-7 -3.6L-4.5 -4.4L-1.5 -5.2L1 -6.2L3.2 -7.4L5 -8.8L6.6 -8.2L8 -9.6L9.6 -8.7L11.4 -7.3L13.2 -6.6L15.4 -5.2L18 -4.4"/>
+  <path class="faint" d="M5 -8.8L4.4 -7L5.2 -5.6M8 -9.6L8.6 -7.4L7.8 -5.8L8.8 -4.4M11.4 -7.3L10.8 -5.8M1 -6.2L1.6 -4.8"/>
+  <path class="solid" d="M-6.5 .2Q-6 -1.6 -4.6 -1.4Q-3.8 -3 -2.2 -2.4Q-.8 -3.6 .8 -2.6Q2.4 -3.2 3.6 -2.2Q5.4 -3.8 7.4 -3Q9.4 -5 11.8 -4.4Q14 -6.4 18 -6.2V.2Z"/>
+  <path d="M-18 .2H18"/>
+  <g class="water">
+    <path class="faint" d="M-15.5 2.4h5M-6.5 3h4.5M6 2.6h6M-14 5.4h3.5M9.5 5.2h5.5M-16 8.6h6M-7 9.8h4.5M6.8 8.4h5M10.5 10.4h4.5M1.5 10.8h4"/>
+  </g>
+  <path d="M-14.5 1.1h3.4l-.6 .7h-2.2zM-8 1.3h2.8l-.5 .6h-1.8zM9.6 1.1h3.8l-.6 .7h-2.5z"/>
+  <g class="boat">
+    <path class="outline solid" d="M-4.6 4.6L5 4.2Q4 7.8 1.6 8.2H-2.4Q-4.2 7 -4.6 4.6Z"/>
+    <path d="M-4.6 4.6Q0 3 5 4.2M-3.9 6.1Q0 6.2 4.4 5.8M-1.8 3.9V4.6M1.7 3.7V4.4"/>
+  </g>
+
+  <rect class="outline" x="-18" y="-12" width="36" height="24"/>
+</svg>
