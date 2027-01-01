@@ -59,6 +59,6 @@ choices.addEventListener('click', async event => {
   if (button.getAttribute('aria-pressed') !== 'true') return; // another film was chosen meanwhile
 
   film.src = next.src;
-  film.alt = `The same photo on simulated ${button.textContent}`;
+  film.alt = `The same photo on ${button.textContent.replace('Simulated', 'simulated')}`;
   filmName.textContent = button.textContent;
 });

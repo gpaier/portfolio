@@ -810,6 +810,14 @@
   right: 0;
 }
 
+/* On a phone, smaller, so a long name stays clear of the line in the middle */
+@media (max-width: 600px) {
+  .films .tag {
+    padding: 5px 8px;
+    font-size: 13px;
+  }
+}
+
 /* Buttons that pick the film */
 .choices {
   display: flex;
